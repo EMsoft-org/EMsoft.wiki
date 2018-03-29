@@ -16,6 +16,7 @@
 	* STEM-DCI
 * [[EMsoftWorkbench]]
 * [[Utility Programs]]
+	* [[Orientation Sampling]]
 * IDL scripts
 	* [[IDL Visualization Scripts]]
 	* [[Virtual Machine Apps]]
