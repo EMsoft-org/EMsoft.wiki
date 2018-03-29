@@ -5,7 +5,7 @@ EMsampleRFZ -t
 ```
 The letters "RFZ" in the program name stand for "Rodrigues Fundamental Zone". This is the volume in Rodrigues space that contains all the unique orientations for a given crystallographic symmetry.
 
-Before we delve into the name list entries, let us briefly review the three different modes in which the program can be operated:
+Before we delve into the name list entries, let us briefly review the two different modes in which the program can be operated (there are additional modes but they are experimental and may not produce correct results):
 
 1. a uniform sampling of a Rodrigues fundamental zone (FZ);
 2. a uniform sampling of orientations at less than a given misorientation from a given orientation.
