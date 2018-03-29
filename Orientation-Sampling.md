@@ -39,7 +39,7 @@ The cubochoric space is a cube with edge length pi^(2/3) and origin (the identit
 For sampling mode 1, the user has the option to offset the cubochoric grid from the origin by half a grid unit.  In that case, the grid will have a maximum of 8N^3 grid points, and the identity rotation will **not** be part of the sample.  The total number of points inside the Rodrigues FZ will then be approximately 8N^3 /M.
 
 ## Misorientation sampling ##
-For sampling modes 2 and 3, the user must provide a reference orientation in the form of an Euler angle triplet (Bunge convention); this orientation will be used as the reference orientation around which the misorientation sampling will be computed.  The output of all three sampling modes will be in the orientation representation selected by the user.  Multiple orientation output files can be generated in one program execution.
+For sampling mode 2, the user must provide a reference orientation in the form of an Euler angle triplet (Bunge convention); this orientation will be used as the reference orientation around which the misorientation sampling will be computed.  The output of both sampling modes will be in the orientation representation selected by the user.  Multiple orientation output files can be generated in one program execution.
 
 ## Template file description ##
 The default entries in the template name list file are as follows:
@@ -87,7 +87,7 @@ The default entries in the template name list file are as follows:
 ```
 For mode 1 sampling, set the *samplemode* to RFZ, set the *xtalname* to the correct crystal structure file name, define the number N of steps along the semi-edge of the cubochoric cube (variable *nsteps*), enter the grid offset parameter (0 represents no offset, 1 shifts the whole grid by half a grid box), and then set all of the filenames corresponding to the orientation representations that you desire.
 
-##Example 1##
+## Example 1 ##
 Let us assume that you need a uniform orientation sampling in quaternion form for Nickel (cubic symmetry), and you want to have about 1.5° average step size in all directions in orientation space; we call this angle theta. The number of sampling points N that will get you approximately this average step size is then given by *nint(131.9705 / (theta-0.0373))*, where theta is entered in degrees and *nint* is the nearest integer. For theta=1.5°, we find N = 90. So, we generate the following name list (all unnecessary lines have been removed):
 ```fortran
  &RFZlist
@@ -111,7 +111,7 @@ qu
 ```
 The first line indicates the orientation representation (qu for quaternions), the next line has the total number of quaternions in the sampling set, and then each line has a single quaternion, with the scalar part in the first position. This type of text file can be used by many other programs in the *EMsoft* package, for instance **EMEBSD** and the dictionary indexing programs.
 
-##Example 2##
+## Example 2 ##
 In the example, we assume that the user requires a uniform sampling inside a ball with a certain radius (say 5°) around a given orientation, represented as a Rodrigues vector.  We pick the following orientation: 45°@[110].  The name list file then looks as follows:
 ```fortran
  &RFZlist
