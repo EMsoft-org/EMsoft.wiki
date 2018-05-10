@@ -21,7 +21,9 @@ Here is the list of input parameters (not necessarily in the order they appear i
 ! template file for the EMEBSD program
 !
 ! DETECTOR PARAMETERS
-! tilt angle of the camera (positive below horizontal, [degrees])
+! distance between scintillator and illumination point [microns]
+ L = 15000.0,
+ ! tilt angle of the camera (positive below horizontal, [degrees])
  thetac = 10.0,
 ! CCD pixel size on the scintillator surface [microns]
  delta = 50.0,
@@ -30,8 +32,6 @@ Here is the list of input parameters (not necessarily in the order they appear i
  numsy = 480,
 ! binning mode (1, 2, 4, or 8)
  binning = 1,
-! distance between scintillator and illumination point [microns]
- L = 15000.0,
 ! pattern center coordinates in units of pixels
  xpc = 0.0,
  ypc = 0.0,
@@ -53,7 +53,15 @@ Here is the list of input parameters (not necessarily in the order they appear i
  energymin = 5.0,
  energymax = 20.0,
 !
+! include a realistic intensity background or not ...
+ includebackground = 'y',
+!
 ! input Euler angles 
+! if anglefiletype = 'orpcdef' then each line in the euler input file should look like this: (i.e., 15 floats)
+!   55.551210  58.856774  325.551210  0.0  0.0  15000.0  1.00 0.00 0.00 0.00 1.00 0.00 0.00 0.00 1.00
+!   <-   Euler angles  (degrees)  ->  <- pat. ctr.   ->  <- deformation tensor in column-major form->
+!
+ anglefiletype = 'orientations',
 ! name of angle file (euler angles or quaternions); path relative to EMdatapathname
  anglefile = 'testeuler.txt',
 ! 'tsl' or 'hkl' Euler angle convention parameter
@@ -89,6 +97,22 @@ Here is the list of input parameters (not necessarily in the order they appear i
 ! gamma correction factor
  gammavalue = 1.0,
 !
+!=======================
+! if the 'makedictionary' parameter is 'n', then we have the normal execution of the program
+! if set to 'y', then all patterns are pre-processed using the other parameters below, so that
+! the resulting dictionary can be used for static indexing in the EMEBSDDI program...
+! these parameters must be taken identical to the ones in the EMEBSDDI.nml input file to have
+! optimal indexing...
+ makedictionary = 'n',
+! should a circular mask be applied to the data? 'y', 'n'
+ maskpattern = 'n',
+ ! mask radius (in pixels, AFTER application of the binning operation)
+ maskradius = 240,
+! hi pass filter w parameter; 0.05 is a reasonable value
+ hipassw = 0.05,
+! number of regions for adaptive histogram equalization
+ nregions = 10,
+
 ! OpenMP threading parameter
 ! number of threads (default = 1)
  nthreads = 1,
@@ -112,3 +136,5 @@ eu
 90.0, 20.0, 15.0
 ```
 The first line tells the program that the data is in Euler angle format (Bunge convention), the second line defines how many orientation triplets are contained in the file, and this is followed by the actual triplets in degrees and separated by commas.
+
+Recently we have added a second euler angle input file type, namely a file with 15 entries per line instead of just 3.  By changing *anglefiletype* from *orientations* to *orpcdef* (stands for orientation, pattern center, and deformation), you can give each computed pattern its own pattern center and deformation state. This might be useful if you want to compare patterns for a distorted sample with simulations.  Note that the present approach implements the distortion during the pattern interpolation from the master pattern, so things are not completely realistic;  all the zone axes will be at the correct locations, but higher order Laue zone lines and such will not be correct (that would require computing the pattern for a general triclinic unit cell, which would be quite time consuming).

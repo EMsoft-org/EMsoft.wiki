@@ -4,10 +4,11 @@
 * SEM
 	* [[Monte Carlo Simulations]]
 	* [[EBSD Master Pattern Simulations]]
-	* [[ECP Master Pattern Simulations]]
-	* [[TKD Master Pattern Simulations]]
 	* [[EBSD Pattern Simulations]]
+	* [[EBSD Dictionary Indexing]]
+	* [[ECP Master Pattern Simulations]]
 	* [[ECP Pattern Simulations]]
+	* [[TKD Master Pattern Simulations]]
 	* [[TKD Pattern Simulations]]
 	* [[ECCI Defect Image Simulations]]
 * TEM
