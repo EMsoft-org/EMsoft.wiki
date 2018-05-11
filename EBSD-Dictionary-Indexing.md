@@ -1,7 +1,5 @@
 ## EBSD Dictionary Indexing
 
-**This help file is in progress (May 10, 2018)**
-
 Dictionary Indexing, or DI for short, is a recently developed technique for diffraction pattern indexing that employs the complete pattern instead of extracting features from the pattern.  In the traditional Hough-based indexing for EBSD patterns, individual Kikuchi band orientations and locations are extracted from the pattern and then processed to extract interplanar or interzonal angles that are then compared against a lookup table.  In the DI approach, no feature extraction is performed and complete patterns are compared to simulated patterns; hence the need for a good forward model to predict patterns.
 
 In the sections below, we attempt to describe the complete process of taking experimental patterns and indexing them using the **EMEBSDDI** program.  This process is somewhat involved since there are a lot of input parameters needed to make things work.
@@ -127,6 +125,8 @@ The parameters in this block are common to dynamic and static indexing modes.  S
  gammavalue = 1.0,
 !
 ```
+In this block we define the detector parameters and the orientation sampling.  The *ncubochoric* parameter defines the angular step size in orientation space; typically aa value of 100 will produce good results.  The detector parameters are L (distance to detector), thetac (detector tilt from vertical), CCD pixel size, the number of pixels along x and y, the pattern center in units of pixel size (for definition, see the EBSD patterns simulation help page), omega (sample misalignment along RD axis), the energy range to be used in the pattern interpolation, beam current and dwell time (values don't really matter for indexing, as long as they are both non-zero), binning, scalingmode (typically you would use gamma scaling), and the gamma value (0.33 is a good value).  The parameters *energyaverage* and *spatialaverage* are experimental and should not be used; they will be removed in a later version.
+
 
 ```fortran
 !###################################################################
@@ -144,7 +144,7 @@ The parameters in this block are common to dynamic and static indexing modes.  S
  HDFstrings = '' '' '' '' '' '' '' '' '' '',
 !
 ```
-
+Next we have information about the pattern input file.  There are several types (described above) and the correct type should be entered in the *inputtype* variable.  The filename goes in the *exptfile* parameter (along with the appropriate partial path).  If the input file is an HDF5 file, then you must define the complete path inside this file.  For instance, if the pattern data set is called **EBSDpatterns**, and it is located inside a nested group **Scan 1/data/EBSD**, then you would enter four strings for *HDFstrings*: 'Scan 1', 'data', 'EBSD', and the last one is the data set name 'EBSDpatterns'. Note that these strings are all case sensitive, so make sure you get them right.  You can use the HDFView program from the HDF Group to figure out what the correct strings are.  Leave the other strings (there are 10 in total) empty.
 ```fortran
 !###################################################################
 ! OTHER FILE PARAMETERS: COMMON TO 'STATIC' AND 'DYNAMIC'
@@ -164,6 +164,7 @@ The parameters in this block are common to dynamic and static indexing modes.  S
 ! euler angle input file
  eulerfile = 'undefined'
 ```
+This block defines where all the results and temporary files will be kept. The indexing program uses a temporary file with the pre-processed patterns in the standard tmp folder (usually in the .config/EMsoft/tmp folder in your user home directory).  You need to define the name of this temporary file in the *tmpfile* variable (no path necessary); it is important to pick a unique name if you are running multiple simultaneous indexing runs.  You can keep the file is you want by setting *keeptmpfile* to 'y'.  The indexing output is stored in two files: *datafile* is an HDF5 output file that has all the program output in it, whereas *ctffile* is a standard Oxford .ctf output file that can be read by most EBSD analysis programs. If you define the *avctffile* parameter (optional), the program will also generate a .ctf file with the averaged orientations, using the top *nnav* best matches). In a future version we will also have the option to output an EDAX/TSL .ang file.  If you set the *eulerfile* parameter to anything other than 'undefined', then the program will use the orientations in that file instead of the cubochoric sampling of orientations controlled by the *ncubochoric* parameter.  This can be useful if you know that all the orientations are clustered around some orientation; you can then use the **EMsampleRFZ** program to generate a uniform sampling around that orientation instead of sampling the complete Rodrigues fundamental zone.
 ```fortran
 !###################################################################
 ! ONLY IF INDEXINGMODE IS STATIC
@@ -172,7 +173,7 @@ The parameters in this block are common to dynamic and static indexing modes.  S
  dictfile = 'undefined',
 !
 ```
-
+In static indexing mode, this is where you define the file that has the complete dictionary in it.  Dictionary files can get very, very large, so be careful if you decide to use static indexing.  It can be useful for serial sectioning data sets, where you use the same dictionary for all consecutive slices.  In our experience, it is usually best to use the dynamic indexing mode.
 ```fortran
 !###################################################################
 ! ONLY IF INDEXINGMODE IS DYNAMIC
@@ -182,6 +183,7 @@ The parameters in this block are common to dynamic and static indexing modes.  S
  masterfile = 'undefined',
 !
 ```
+In this block you define the master pattern file from which all the dictionary patterns are computed.
 ```fortran
 !###################################################################
 ! SYSTEM PARAMETERS: COMMON TO 'STATIC' AND 'DYNAMIC'
@@ -203,12 +205,37 @@ The parameters in this block are common to dynamic and static indexing modes.  S
  usenumd = 0,
  /
 ```
+This final block controls the computational resources. Dictionary indexing requires a GPU (graphical processing unit); use the **EMOpenCLinfo** program to figure out the platform and device IDs for the GPU that you intend to use for indexing.  In the present version of the code, only one single GPU can be used, but the namelist file already allows for multiple devices.  If the GPU you want to use is part of platform 2, and is device number 4 (you should be so lucky...) then set *platid* to 2 and *devid* to 4; also, put *usenumd* to 1 and the first entry of *multidevid* to the same number as *devid*. The *nthreads* parameter defines how many CPU cores (threads) you wish to use for the pattern computations; the GPU takes care of computing the pattern dot products while the threads do their thing.  Finally, the *numdictsingle* and *numexptsingle* parameters define how big the memory chunks are that the program will send to the GPU; for optimal performance, this number must be a multiple of 16.  If you set these parameters too large, then the GPU will not have sufficient global memory to perform the computations, and the program will likely abort with an error message.  So it can take a bit of experimenting to figure out what the best values are; it is suggested that you keep both numbers set to the same value.  If your pattern size is 640 by 480, then the patterns will be organized as 1D vectors of length 640x480=307,200 and the GPU will receive two arrays of single precision floating point numbers of dimensions 307,200 by numdictsingle.
 
+## Note regarding the temporary files
+It should be noted that the temporary pattern files that are generated by the indexing program can become very large, in some cases tens to hundreds of Gb, depending on your pattern size and how many patterns you have (obviously).  If for some reason the indexing program aborts, or you decide to cancel the run, then this file will likely not be deleted. So, sporadically, you may want to make sure that the $HOME/.config/EMsoft/tmp folder on your drive is emptied, just so you won't run out of disk space.  It is very easy to fill entire hard drives with these indexing runs...
 
 
 ## Format for optional mask file
+You can define your own pattern mask by generating a text file with the mask defined by strings of 1s and 0s.  Let's assume that your patterns are 16 by 16 pixels (unlikely to happen, but this is just an example); then you generate a text file that has 16 strings of 16 characters each, with character 0 meaning no intensity will be allowed in that pixel, and 1 the opposite.  So, your text file will look something like this:
+```fortran
+0000001111000000
+0000001111000000
+0000001111000000
+0000001111000000
+0000001111000000
+0000001111000000
+1111111111111111
+1111111111111111
+1111111111111111
+1111111111111111
+0000001111000000
+0000001111000000
+0000001111000000
+0000001111000000
+0000001111000000
+0000001111000000
+```
+This mask consists of a horizontal and a vertical band, each 4 pixels wide.  You can play around with these masks to see how much pattern information you can remove and still be able to index the patterns.  Obviously, the mask must have the correct size for your patterns (after binning).
 
-
-
-
-
+## Executing the indexing program
+Once you have set up the name list file, you can run the program in the usual way:
+```fortran
+EMEBSDDI inputfile.nml
+```
+Indexing runs can take a long time, and produces only a little bit of output; the dictionary is divided into chunks of *numdictsingle* patterns, and the GPU then computes the dot products between all experimental patterns and this chunk of the dictionary.  When that is completed, a single line of output is produced that shows the largest dot product found for this chunk.  Every ten chunks, an update of the 'time remaining' is shown as well.  At the end of the run, all the requested output files are generated.  At this point in time, it is not possible to interrupt the program and have it restart from where it was interrupted; this would obviously be a useful feature to have, but it is actually rather difficult to implement, given the complexity of the GPU + multi-threads coding.
