@@ -33,7 +33,7 @@ Since this is the first time you build the package, you must create a Build fold
 You will also need a folder to keep all the data files that you will generate with the EMsoft package, so you can create a second folder for that:
 
 		mkdir EMData
-Next, you have two options; pick one or the other, depending on how you want to organize things:  
+Next, you have two options; pick one or the other, depending on how you want to organize things:
 1. If you only want to create a complete build of the package, and you are not going to develop additional code, then you should execute the following command inside the *EMsoftBuild* folder:
 
 		cmake -DEMsoft_SDK=/SDKfolder -DCMAKE_BUILD_TYPE=Release ../EMsoftPublic
@@ -54,6 +54,6 @@ where \# is the number of cores you want to use for the compilation; if you type
         make -j
 After completion, you will have two versions of the executables, one in Release mode, the other in Debug mode.
 
-
+Once your build process has completed, you can add the location of the Bin folder inside the Build folder to your PATH variable in the shell setup file, so that you can easily access all of the programs.
 
 
