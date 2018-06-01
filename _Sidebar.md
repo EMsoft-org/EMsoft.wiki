@@ -31,13 +31,7 @@
 
 **Developers**
 
-* System Requirements
-	* Mac OS X
-	* Linux
-	* Windows
-* SDK installation
-	* Mac OS X
-	* Linux
-	* Windows 
-* EMsoftConfig.json file
-* Package Compilation
+* [[System Requirements]]
+* [[SDK Installation]]
+* [[Package Compilation]]
+* [[Package Configuration]]
