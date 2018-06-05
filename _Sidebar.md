@@ -35,4 +35,4 @@
 * [[SDK Installation]]
 * [[Package Compilation]]
 * [[Package Configuration]]
-* [[Successfull Installation Examples]]
+* [[Successful Installation Examples]]

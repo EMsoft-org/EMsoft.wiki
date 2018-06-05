@@ -1,4 +1,4 @@
-# Examples of Successfull Installations ##
+# Examples of Successful Installations ##
 In this document, we describe a number of EMsoft installations that involve non-standard environments or hardware. EMsoft has been installed on many platforms, and the CMake build files provide installation/configuration instructions for the more commonly available operating systems:
 
 + **Mac OS X**: EMsoft has been installed on a variety of Apple laptops, as well as on iMacs and Mac Pros with OS versions starting around 10.10 or so.  The CMake configuration files should be able to handle all these minor variations in hardware and OS versions.
