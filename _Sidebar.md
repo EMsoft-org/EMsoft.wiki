@@ -18,8 +18,9 @@
 * [[EMsoftWorkbench]]
 * [[Utility Programs]]
 	* [[Orientation Sampling]]
-* IDL scripts
-	* [[IDL Visualization Scripts]]
+* [[IDL Scripts]]
+	* [[SEMDisplay]]
+	* [[Efit]]
 	* [[Virtual Machine Apps]]
 
 **Examples**
