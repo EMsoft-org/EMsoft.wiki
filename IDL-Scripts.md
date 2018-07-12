@@ -16,5 +16,5 @@ make -j EMsoftLib
 ```
 This will recompile the sources if necessary and generate a dynamic library called *EMsoftLib.dylib* or XXX. Then, rerun the ccmake command above and set *BUILD_SHARED_LIBS* to *OFF*.
 
-Finally, make sure that the *EMsoftLibraryLocation8 parameter in the configuration file is set to the Bin folder than contains the dynamic library.
+Finally, make sure that the *EMsoftLibraryLocation* parameter in the configuration file is set to the Bin folder than contains the dynamic library.
 
