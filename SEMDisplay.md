@@ -1,3 +1,3 @@
-##SEMDisplay Script
+## SEMDisplay Script
 
 to be written
