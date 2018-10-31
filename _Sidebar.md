@@ -1,6 +1,8 @@
 **Users**
 
 * [[Home]]
+* General Parameter Definitions
+	* [[Foil Defect Configuration Definitions]]
 * SEM
 	* [[Monte Carlo Simulations]]
 	* [[EBSD Master Pattern Simulations]]
