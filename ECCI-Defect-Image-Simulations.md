@@ -93,7 +93,7 @@ Zone Axis :[  0  0  1]
  --> Note that the first of these vectors is by default the horizontal direction in
      any diffraction pattern or image simulation. All reference frames are right-handed.
 ```
-This tells the user that the vertical Kikuchi band corresponds to the (100) planes (regardless of whether or not the structure factor vanishes) and this sets the scale of the coordinate grid on the ECP. The other pieces of information listed have to do with pattern symmetries for Convergent Beam Electron Diffraction (CBED); the symmetry of the ECP zone axis pattern corresponds to the Bright Field Symmetry listed.
+This tells the user that the vertical Kikuchi band corresponds to the (100) planes (regardless of whether or not the structure factor vanishes) and this sets the scale of the coordinate grid on the ECP. The other pieces of information listed have to do with pattern symmetries for Convergent Beam Electron Diffraction (CBED); the symmetry of the ECP zone axis pattern corresponds to the Whole Pattern Symmetry listed.
 
 For the remaining input parameters listed above, we make the following remarks: *dmin* determines the smallest lattice spacing taken into account in the simulations; the parameters starting with the letters 'DF_' have to do with the size of the image that will be generated (*DF_npix* by *DF_npiy*), and the magnification, set by the pixel size *DF_L* in nm, which corresponds to the column width in the column approximation.  Finally, the *DF_slice* parameter sets the slice thickness for the scattering matrix formalism; values of 0.5 or 1.0 nm are appropriate (the smaller the value, the longer the simulation takes).
 
