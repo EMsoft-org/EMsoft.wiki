@@ -174,6 +174,9 @@ The *EMECCI.nml* input file has the following parameters:
  DF_slice = 1.0
  /
 ```
-Execution of this program will generate an array of 113 ECCI images centered around the [001] zone axis. The image montage is shown below, and the full size montage file can be downloaded from this URL.
+Execution of this program will generate an array of 113 ECCI images centered around the [001] zone axis. A small portion of the full image montage is shown below; the complete montage file can be downloaded from [this URL](http://vbff.materials.cmu.edu/wp-content/uploads/2018/11/ECCImontage.jpeg).
+
+![20 keV ECCI images for faults in GaP; [001] orientation](images/ECCIexampleGaP.jpeg)
+
 
 
