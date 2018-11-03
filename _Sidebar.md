@@ -5,16 +5,16 @@
 	* [[Foil Defect Configuration Definitions]]
 
 <details>
-* <summary>SEM</summary>
-	* [[Monte Carlo Simulations]]
-	* [[EBSD Master Pattern Simulations]]
-	* [[EBSD Pattern Simulations]]
-	* [[EBSD Dictionary Indexing]]
-	* [[ECP Master Pattern Simulations]]
-	* [[ECP Pattern Simulations]]
-	* [[TKD Master Pattern Simulations]]
-	* [[TKD Pattern Simulations]]
-	* [[ECCI Defect Image Simulations]]
+<summary>SEM</summary>
+	+ [[Monte Carlo Simulations]]
+	+ [[EBSD Master Pattern Simulations]]
+	+ [[EBSD Pattern Simulations]]
+	+ [[EBSD Dictionary Indexing]]
+	+ [[ECP Master Pattern Simulations]]
+	+ [[ECP Pattern Simulations]]
+	+ [[TKD Master Pattern Simulations]]
+	+ [[TKD Pattern Simulations]]
+	+ [[ECCI Defect Image Simulations]]
 	</details>
 
 * TEM
