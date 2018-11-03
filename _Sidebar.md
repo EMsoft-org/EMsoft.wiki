@@ -39,4 +39,5 @@
 * [[SDK Installation]]
 * [[Package Compilation]]
 * [[Package Configuration]]
+* [[GPU Information]]
 * [[Successful Installation Examples]]
