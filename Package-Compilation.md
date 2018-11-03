@@ -1,9 +1,9 @@
 # Package Compilation #
 
 ## Obtaining the source code ##
-The latest EMsoft public release can be obtained from GitHub by cloning the develop branch from [https://github.com/marcdegraef/EMsoft] using the following command:
+The latest EMsoft public release can be obtained from GitHub. Make sure you have your own GitHub user account; log in, and fork the develop branch from [https://github.com/EMsoft-org/EMsoft] into your own GitHub account. Then, on your own local computer, use the following command:
 
-		git clone -b develop https://github.com/marcdegraef/EMsoft EMsoftPublic
+		git clone -b develop https://github.com/YOUR-USER-NAME/EMsoft EMsoftPublic
 The final argument can be used to set the name of the folder that will contain the source code; if omitted, the default *EMsoft* will be used. You can use a full path name to direct the source code to the correct location, or create the folder inside the folder from which you execute this command. The cloning operation should take about 30 seconds or so, and will install the source code and related resources; the following folders will be created:
 
 + **IDL**: contains a number of useful routines for users who have an IDL (Interactive Data Language) license;

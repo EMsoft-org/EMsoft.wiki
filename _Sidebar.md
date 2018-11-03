@@ -3,7 +3,9 @@
 * [[Home]]
 * General Parameter Definitions
 	* [[Foil Defect Configuration Definitions]]
-* SEM
+
+<details>
+* <summary>SEM</summary>
 	* [[Monte Carlo Simulations]]
 	* [[EBSD Master Pattern Simulations]]
 	* [[EBSD Pattern Simulations]]
@@ -13,6 +15,8 @@
 	* [[TKD Master Pattern Simulations]]
 	* [[TKD Pattern Simulations]]
 	* [[ECCI Defect Image Simulations]]
+	</details>
+
 * TEM
 	* PED
 	* CBED
