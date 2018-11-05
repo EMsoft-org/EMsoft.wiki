@@ -4,16 +4,20 @@ On this page, we cover an explicit example of an EBSD pattern simulation, from t
 
 ### Monte Carlo Simulation
 To set up the simulation parameters, go to the folder where you wish to keep the data and type
+
 ```fortran
 EMMCOpenCL -t
 ```
+
 Rename the resulting template file to whatever name you prefer to use, and make sure to use the extension *.nml*. Edit the *filename.nml* file with the correct parameters for a Ni EBSD run: set the *mode* to *full*, set the *xtalname* variable to *Ni.xtal*, set the sample tilt angle (typically 70°), set the GPU platform and device IDs, set the incident beam energy to 20 (in keV) and the energy below which not to consider any electrons (10), along with the energy bin size (1), set the maximum depth from which to consider BSEs along with the depth bin size, and set the name of the output file.  Make sure that you follow the convention for file pathnames followed in *EMsoft*.  Save the namelist file. It is recommended that output filenames have the form *Ni-master-20kV.h5*, i.e., the compound name followed by master and the microscope accelerating voltage.
 
 Then execute the program as follows:
+
 ```fortran
 EMMCOpenCL filename.nml
 ```
 This will produce a lot of output; after the standard program header and information about the crystal structure, the OpenCL portion of the program will start with the following output (the numbers are just examples and do not necessarily represent the output for the Ni run):
+
 ```fortran
 .......
 Density, avZ, avA =   8.91125  28.00000,  58.69340
@@ -54,10 +58,12 @@ As an example, here are the Monte Carlo output profiles for the 19 kV energy bin
 
 ### EBSD Master Pattern Computation
 Generate the template files:
+
 ```fortran
 EMEBSDmaster -t
 ```
 rename the files with the *.nml* extension, and edit the contents; the default values are reasonable, and you can use as many threads as you have available.  For the *energyfile* parameter, you should use the name of the Monte Carlo output file, i.e., *Ni-master-20kV.h5*. You should also rename the *BetheParameters.template* file to *BetheParameters.nml*. Upon executing the program (in this case with 24 threads), you should see the following output:
+
 ```fortran
 ...
  total number of BSE electrons in MC data set    2000000000.0000000     
@@ -96,10 +102,12 @@ Below is an example master pattern for energy bin 19 keV in both the square Lamb
 
 ### EBSD Pattern Simulation
 Now that we have a completed master file, we can compute individual EBSD patterns or sets of patterns for a given detector geometry and orientation set. To get the template parameter file, execute the following command:
+
 ```fortran
 EMEBSD -t
 ```
 which generates an *EMEBSD.template* file in your current folder. Rename the file as needed with .nml extension and edit its contents.
+
 ```fortran
  &EBSDdata
 ! template file for the EMEBSD program
@@ -162,6 +170,7 @@ which generates an *EMEBSD.template* file in your current folder. Rename the fil
  /
 ```
 There are many parameters in this file, as described in detail in the help page for the **EMEBSD** program. For the *anglefile* parameter, you will need to generate a file that contains one or more Euler angle triplets (in the Bunge convention); a typical input file looks like this:
+
 ```fortran
 eu
 2
@@ -171,6 +180,7 @@ eu
 The first line tells the program that the input orientations are in Euler format, the second line states the number of orientations, and then each orientation is entered in degrees and separated by commas.
 
 Executing the program is as simple as typing:
+
 ```fortran
 EMEBSD filename.nml
 ```
