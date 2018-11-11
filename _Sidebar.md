@@ -22,7 +22,6 @@
 	* [[Foil Defect Configuration Definitions]]
 </details>
 <details><summary>[[EMsoftWorkbench]]</summary>
-    &nbsp; &nbsp; - [[Orientation Sampling]]
 </details>
 <details><summary>[[Utility Programs]]</summary>
     &nbsp; &nbsp; - [[Orientation Sampling]]
