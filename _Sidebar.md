@@ -1,31 +1,39 @@
-**Users**
+**Information for Users**
 
-* [[Home]]
-* General Parameter Definitions
+[[Home]]
+
+<details><summary>SEM Modalities</summary>
+    &nbsp; &nbsp; - [[Monte Carlo Simulations]]<br>
+    &nbsp; &nbsp; - [[EBSD Master Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[EBSD Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[EBSD Dictionary Indexing]]<br>
+    &nbsp; &nbsp; - [[ECP Master Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[TKD Master Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[TKD Pattern Simulations]]<br>
+    &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>
+</details>
+<details><summary>TEM Modalities</summary>
+    &nbsp; &nbsp; - PED<br>
+    &nbsp; &nbsp; - CBED<br>
+    &nbsp; &nbsp; - STEM-DCI<br>
+</details>
+<details><summary>General Parameter Definitions</summary>
 	* [[Foil Defect Configuration Definitions]]
-* SEM
-	* [[Monte Carlo Simulations]]
-	* [[EBSD Master Pattern Simulations]]
-	* [[EBSD Pattern Simulations]]
-	* [[EBSD Dictionary Indexing]]
-	* [[ECP Master Pattern Simulations]]
-	* [[ECP Pattern Simulations]]
-	* [[TKD Master Pattern Simulations]]
-	* [[TKD Pattern Simulations]]
-	* [[ECCI Defect Image Simulations]]
-* TEM
-	* PED
-	* CBED
-	* STEM-DCI
-* [[EMsoftWorkbench]]
-* [[Utility Programs]]
-	* [[Orientation Sampling]]
-* [[IDL Scripts]]
-	* [[SEMDisplay]]
-	* [[Efit]]
-	* [[Virtual Machine Apps]]
+</details>
+<details><summary>[[EMsoftWorkbench]]</summary>
+    &nbsp; &nbsp; - [[Orientation Sampling]]
+</details>
+<details><summary>[[Utility Programs]]</summary>
+    &nbsp; &nbsp; - [[Orientation Sampling]]
+</details>
+<details><summary>[[IDL Scripts]]</summary>
+    &nbsp; &nbsp; - [[SEMDisplay]]
+    &nbsp; &nbsp; - [[Efit]]
+    &nbsp; &nbsp; - [[Virtual Machine Apps]]
+</details>
 
-**Examples**
+**Complete Examples**
 
 1. [[Crystal Data Entry Example]]
 2. [[EBSD Example]]
@@ -33,7 +41,7 @@
 4. [[TKD Example]]
 5. [[ECCI Example]]
 
-**Developers**
+**Information for Developers**
 
 * [[System Requirements]]
 * [[SDK Installation]]
