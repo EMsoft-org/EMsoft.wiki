@@ -4,14 +4,16 @@ In this section, we briefly review the Monte Carlo programs used for the simulat
 
 The forward models used in `EMsoft` for the simulation of EBSD, ECP, and TKD patterns require knowledge of the energy, depth, and directional distributions of back scattered electrons (BSEs) for a given incident electron energy and sample type and orientation.
 
-The underlying Monte Carlo code is based on David Joy's implementation of the Continuous Slowing Down Approximation (due to Bethe); for detailed information we refer to D. Joy, *Monte Carlo Modeling for Electron Microscopy and Microanalysis*, Oxford University Press, USA, 1995.  The code is executed on a GPU using OpenCL, and consists of a fortran-90 program that initializes simulation, handles communication with the GPU and creates the HDF5 output file.  On a GTX 1080 gaming card, a two-billion electron simulation takes about 4 minutes.
+The underlying Monte Carlo code is based on David Joy's implementation of the Continuous Slowing Down Approximation (due to Bethe); for detailed information we refer to D. Joy, *Monte Carlo Modeling for Electron Microscopy and Microanalysis*, Oxford University Press, USA, 1995.  The code is executed on a GPU using OpenCL, and consists of a fortran-90 program that initializes simulation, handles communication with the GPU and creates the HDF5 output file.  On a GTX 1080 gaming card, a two-billion electron simulation takes about 4 minutes.  A more advanced version of the Monte Carlo code, using a Discrete Losses Approximation, is currently under development.
 
 ### Preparation for the Monte Carlo Simulation
 Since the main Monte Carlo program employs OpenCL to address a Graphical Processing Unit or GPU, you should make sure that the OpenCL environment is properly installed on your computer.  On the command line, enter the following command:
+
 ```fortran
 EMOpenCLinfo
 ```
 This program will query the OpenCL platform and device configurations on your computer and list some information about the device capabilities. On a 2015 MacBook Pro, this program produces the following output:
+
 ```fortran
 Number of Platforms: 1
 --------
@@ -33,8 +35,10 @@ Num GPU Devices:  2
  Device (# 2, CU/MWGS/MWIS/GMS/MAS:   10/ 256/ 256, 256, 256/  2, 512) -  AMD Radeon R9 M370X Compute Engine
   
  [CU = Compute Units; MWGS = Maximum Work Group Size; MWIS = Maximum Work Item Sizes (3D); GMS = Global Memory Size (Gb); MAS = Maximum Allocatable Memory Size (Mb)]
+
 --------
 ```
+
 There is a single configured OpenCL platform that has a single CPU device, consisting of 8 compute units with the stated Global Memory Size of 16 Gb, as well as two GPU devices (Iris Pro, which drives the laptop screen, and an AMD Radeon Compute Engine with 10 compute units). You should use the second GPU device for your computation on this computer (platform ID = 1, device ID = 2). Your configuration will likely be different; it is possible that the CPUs do not show up as an OpenCL device, and there may be multiple OpenCL platforms.  If no platform is listed, or if the program fails to produce any output, then this is a sign that OpenCL is either not installed or incorrectly installed on your computer; in that case the **EMMCOpenCL** program described in the next section will not function properly.
 
 
@@ -42,10 +46,12 @@ There is a single configured OpenCL platform that has a single CPU device, consi
 The first step in any EBSD/ECPpattern simulation is the Monte Carlo program **EMMCOpenCL**; this program performs a Monte Carlo simulation using the Bethe Continuous Slowing Down Approximation along with the scattering cross section for Rutherford scattering, and produces histograms for the depth, directional, and energy distributions of the back-scattered electrons (BSEs). This version of the program employs a GPU (Graphical Processing Unit) for the main part of the program; if you do not have a GPU card, then you can run the older **EMMC** program instead, but you should be aware that this will be much, much slower than on the GPU.
 
 To set up the simulation parameters, go to the folder where you wish to keep the data and type
+
 ```fortran
 EMMCOpenCL -t
 ```
 The -t option forces the program to create a template file without performing any simulations. The file will have the same name as the program name, with extension *.template*. Rename the file to whatever name you prefer to use, and make sure to use the extension *.nml*, which stands for **n**a**m**e **l**ist file, the standard fortran-90 mechanism for IO of name-value pairs. Edit the file, which contains the following default content:
+
 ```fortran
  &MCCLdata
 ! only bse1, full or Ivol simulation
@@ -100,13 +106,19 @@ The output of the program is stored in an HDF5-formatted file *dataname*; the Mo
 Note that for the ECP modality, the *mode* parameter must be set to *bse1*, while the for EBSD one should use *full*.  
 
 Edit the namelist file (see Example 2), then execute the program as follows:
+
 ```fortran
 EMMCOpenCL filename.nml
 ```
 The **EMMCOpenCL** program will create an HDF5-formatted output file that serves as one of the inputs for the EBSD master pattern simulation.
 
-### Monte Carlo Simulations for TKD
+###Note for low voltage EBSD simulations
+The parameters listed above for the voltage step size and the integration thickness and step size are adequate for conventional SEM voltages between 15 and 30 kV.  If a simulation at a lower voltage is needed, in particular below 10 kV, then one must be careful to set the step sizes to smaller values. For instance, for a simulation at 3 kV, one should reduce the *Ebinsize* parameter to 0.25, and set *Ehistmin* to 1.5 or 1.0 kV.  Since the penetration depth decreases substantially at lower voltages, the *depthmax* should be set to 10 or 20 nm, and the *depthstep* value to 0.1 nm; this will cause the subsequent master pattern simulation to be a little slower, but it should produce reliable master pattern results.  The use of larger values for the step sizes may result in an incorrect computation of the master pattern (in some test cases, negative intensities were found in the master pattern array, rendering the pattern useless).
+
+
+###Monte Carlo Simulations for TKD
 For the TKD modality, a separate Monte Carlo is used: **EMMCfoil**. The main reason for a separate program is the fact that the geometry for TKD is quite different from that for EBSD and ECP. The scattered electrons emerge from the bottom surface of the sample, and the sample tilt is in the opposite direction, so that the bottom surface faces the detector; the sample tilt angle must hence be a negative quantity. The name list file for the **EMMCfoil** program contains the following entries
+
 ```fortran
 &MCCLfoildata
 ! name of the crystal structure file
