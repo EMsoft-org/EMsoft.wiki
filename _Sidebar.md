@@ -34,6 +34,7 @@
 </details>
 
 <br>
+
 **Complete Examples**
 
 1. [[Crystal Data Entry Example]]
