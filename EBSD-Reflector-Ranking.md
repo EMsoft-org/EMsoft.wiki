@@ -6,15 +6,11 @@ When using the standard Hough-based indexing algorithms provided by EBSD vendors
 
 The *EMsoft* package provides the tools to compute a dynamical EBSD master pattern (MP).  Once the MP is available, the integrated intensity of each Kikuchi band can be determined using the following relation:
 
-\\[
-\beta_{hkl} = \frac{1}{4\pi \sin\theta_B}\int_0^{2\pi}\!\!\!\mathrm{d}\varphi \int_{-\theta_B}^{+\theta_B}\!\!\!\mathrm{d}\theta\,\cos\theta\, 
-    \bar{I}_{\text{BSE}}(\varphi,\theta; q_{hkl}),
-\\]
+![](Images/EMEBSDref1.png|width=200)
 where
-\\[
-	\bar{I}_{\text{BSE}}(\varphi,\theta) = \frac{I_{\text{BSE}}(\varphi,\theta) - m}{\sigma}
-\\]
-is the normalized master pattern intensity on the Kikuchi sphere, with \\(m\\) the average intensity and \\(\sigma\\) the standard deviation.  The integration is carried out over a band of width \\(2\theta_B\\) with \\(\theta_B\\) the Bragg angle.  The quaternion \\(q_{hkl}\\) rotates the \\((hkl)\\) Kikuchi band to the equatorial plane so that the integration can be carried out.  This results in a list of dynamical integrated Kikuchi band intensities, which we refer to as beta parameters.  A simple ranking of the beta parameters then results in a dynamical reflector ranking. 
+![](Images/EMEBSDref2.png|width=100)
+
+is the normalized master pattern intensity on the Kikuchi sphere, with *m* the average intensity and *sigma* the standard deviation.  The integration is carried out over a band of width *2theta_B* with *theta_B* the Bragg angle.  The quaternion *q_hkl* rotates the *(hkl)* Kikuchi band to the equatorial plane so that the integration can be carried out.  This results in a list of dynamical integrated Kikuchi band intensities, which we refer to as beta parameters.  A simple ranking of the beta parameters then results in a dynamical reflector ranking. 
 
 For a complete description of the algorithm as well as a series of example rankings for nickel, silicon, rutile, and forsterite, we refer to the following paper:  S.I. Wright, S. Singh, and M. De Graef. "Reflector Selection for the Indexing of Electron Back-Scatter Diffraction Patterns". Microscopy and Microanalysis (2018, under review).
 
