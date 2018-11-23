@@ -38,7 +38,7 @@ The *EMEBSDreflectors* program uses a short name list as input:
  nthreads = 1,
  /
 ```
-The output can be generated in \\(\LaTeX\\) format, as a .csv file, or as a markdown (.md) file; the parameter *listfile* is the filename without extension, and the extension will be added automatically depending on the *outputformat* setting.
+The output can be generated in latex format, as a .csv file, or as a markdown (.md) file; the parameter *listfile* is the filename without extension, and the extension will be added automatically depending on the *outputformat* setting.
 
 ## Examples
 
@@ -59,7 +59,7 @@ Using a master pattern file for fcc nickel at 20 kV, and *numlist* set to 10, th
 
 The column labeled **beta_hkl** contains the ranked integrated intensities, and the last column has kinematical intensities, including absorption (i.e., complex valued electron scattering factors with absorptive form factors).  Note that the ranking order is nearly identical, with only a few switches.
 
-A similar compputation for the tetragonal rutile crystal structure (TiO\\(_2\\)) results in the following table (listing the top 15 reflectors):
+A similar computation for the tetragonal rutile crystal structure (TiO_2) results in the following table (listing the top 15 reflectors):
 
 |\# | (hkl) | beta_hkl | Ikin+abs |
 |---|-------|----------|----------|
