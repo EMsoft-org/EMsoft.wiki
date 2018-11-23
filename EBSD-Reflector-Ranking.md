@@ -6,9 +6,11 @@ When using the standard Hough-based indexing algorithms provided by EBSD vendors
 
 The *EMsoft* package provides the tools to compute a dynamical EBSD master pattern (MP).  Once the MP is available, the integrated intensity of each Kikuchi band can be determined using the following relation:
 
-![Equation for beta parameters](Images/EMEBSDref1.jpeg)
+![Equation for beta parameters](images/EMEBSDref1.jpeg)
+
 where
-![Equation for normalized master pattern intensity](Images/EMEBSDref2.jpeg)
+
+![Equation for normalized master pattern intensity](images/EMEBSDref2.jpeg)
 
 is the normalized master pattern intensity on the Kikuchi sphere, with *m* the average intensity and *sigma* the standard deviation.  The integration is carried out over a band of width *2theta_B* with *theta_B* the Bragg angle.  The quaternion *q_hkl* rotates the *(hkl)* Kikuchi band to the equatorial plane so that the integration can be carried out.  This results in a list of dynamical integrated Kikuchi band intensities, which we refer to as beta parameters.  A simple ranking of the beta parameters then results in a dynamical reflector ranking. 
 
