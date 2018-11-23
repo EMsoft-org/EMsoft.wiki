@@ -1,20 +1,20 @@
-#EBSD Reflector Ranking#
+# EBSD Reflector Ranking
 
 When using the standard Hough-based indexing algorithms provided by EBSD vendors, a list of possible reflectors must be selected. Often this list is suggested by the vendor, based on either x-ray kinematical structure factors, or on electron scattering factors (but still kinematical). For simple crystal structures, the kinematical ranking is usually similar to a ranking derived from dynamical scattering computations (see below), but for more complex structures the kinematical model can produce misleading results.
 
-##Reflector Ranking using Dynamical Master Patterns##
+## Reflector Ranking using Dynamical Master Patterns
 
 The *EMsoft* package provides the tools to compute a dynamical EBSD master pattern (MP).  Once the MP is available, the integrated intensity of each Kikuchi band can be determined using the following relation:
 
-![Equation for beta parameters](Images/EMEBSDref1.png)
+![Equation for beta parameters](Images/EMEBSDref1.jpeg)
 where
-![Equation for normalized master pattern intensity](Images/EMEBSDref2.png)
+![Equation for normalized master pattern intensity](Images/EMEBSDref2.jpeg)
 
 is the normalized master pattern intensity on the Kikuchi sphere, with *m* the average intensity and *sigma* the standard deviation.  The integration is carried out over a band of width *2theta_B* with *theta_B* the Bragg angle.  The quaternion *q_hkl* rotates the *(hkl)* Kikuchi band to the equatorial plane so that the integration can be carried out.  This results in a list of dynamical integrated Kikuchi band intensities, which we refer to as beta parameters.  A simple ranking of the beta parameters then results in a dynamical reflector ranking. 
 
 For a complete description of the algorithm as well as a series of example rankings for nickel, silicon, rutile, and forsterite, we refer to the following paper:  S.I. Wright, S. Singh, and M. De Graef. "Reflector Selection for the Indexing of Electron Back-Scatter Diffraction Patterns". Microscopy and Microanalysis (2018, under review).
 
-##The EMEBSDreflectors program##
+## The EMEBSDreflectors program
 
 The *EMEBSDreflectors* program uses a short name list as input:
 
@@ -38,7 +38,7 @@ The *EMEBSDreflectors* program uses a short name list as input:
 ```
 The output can be generated in \\(\LaTeX\\) format, as a .csv file, or as a markdown (.md) file; the parameter *listfile* is the filename without extension, and the extension will be added automatically depending on the *outputformat* setting.
 
-##Examples##
+## Examples
 
 Using a master pattern file for fcc nickel at 20 kV, and *numlist* set to 10, the following program output is obtained (with *outputformat* set to 'markdown'):
 
