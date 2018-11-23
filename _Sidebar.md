@@ -33,6 +33,7 @@
     &nbsp; &nbsp; - [[Virtual Machine Apps]]
 </details>
 
+<br>
 **Complete Examples**
 
 1. [[Crystal Data Entry Example]]
