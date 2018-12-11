@@ -1,4 +1,4 @@
-# Examples of Successful Installations ##
+# Examples of Successful Installations 
 In this document, we describe a number of EMsoft installations that involve non-standard environments or hardware. EMsoft has been installed on many platforms, and the CMake build files provide installation/configuration instructions for the more commonly available operating systems:
 
 + **Mac OS X**: EMsoft has been installed on a variety of Apple laptops, as well as on iMacs and Mac Pros with OS versions starting around 10.10 or so.  The CMake configuration files should be able to handle all these minor variations in hardware and OS versions.
@@ -7,14 +7,70 @@ In this document, we describe a number of EMsoft installations that involve non-
 
 In the remainder of this document we describe examples of less common and/or more complex installation environments. These are provided by EMsoft users and we post them here as additional information for future users; the descriptions are mostly taken verbatim, from user email messages, with minor editing as needed.
 
-## EMsoft Installation at Carnegie Mellon University##
+## EMsoft Installation at Carnegie Mellon University
 At Carnegie Mellon University, we run EMsoft on a variety of Mac OS X systems, including MacBook, MacBook Pro, iMac, and Mac Pro, as well as on two high end Linux workstations:
 
 + **CentOS 7**: 48 cores (Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz) with 4 Nvidia GeForce GTX 1080 GPU cards
 + **Ubuntu 16**: 88 cores (Intel(R) Xeon(R) CPU E5-2699 v4 @ 2.20GHz) with 3 Tesla K80 GPU cards (effectively 6 GPU devices)
 
+## EMsoft Installation at UCSB's CentOS Linux Cluster
+*This information was kindly provided by McLean Echlin [mechlin@ucsb.edu], UCSB*
 
-## EMsoft Installation at Oak Ridge National Laboratory ##
+EMSoft Install on a CentOS Linux release 7.5.1804 Computer Cluster
+
+```fortran
+Added the following to the .bashrc & .bash_profile files:
+
+% We add the EMsoft Binaries folder to path, so that they may be run from anywhere
+PATH=$PATH:$HOME/.local/bin:$HOME/bin:$HOME/EMsoftBuild/Bin
+
+% enable the redhat devtools gcc/gfortran gcc version 7.3.1 20180303 (Red Hat 7.3.1-5) (GCC)
+.  /opt/rh/devtoolset-7/enable
+
+% sets/substitutes environment variables to point to gfortran
+export F95=gfortran
+export F90=gfortran
+export FC=gfortran
+
+% load the cmake 3 module
+module load cmake-3
+
+% we unload this module (not sure if this is critical)
+module unload gnu/5.4.0
+
+% download and build the EMsoft Superbuild  (necessary libraries)
+% replace TOPFOLDER with the folder inside which you wish to build everything
+git clone -b develop https://github.com/EMsoft-org/EMsoftSuperbuild EMsoftSDK
+
+cd EMsoftSDK
+mkdir Debug
+mkdir Release
+
+cd Debug
+% adding “-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON” to get more output
+cmake -DEMsoft_SDK=/TOPFOLDER/EMsoftSDK -DCMAKE_BUILD_TYPE=Debug -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON  ../
+make -j8
+
+cd ../Release
+cmake -DEMsoft_SDK=/TOPFOLDER/EMsoftSDK -DCMAKE_BUILD_TYPE=Release -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON  ../
+% adding “-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON” to get more output%
+make -j8
+
+% next, clone the Public EMsoft repository
+cd ~
+git clone -b develop https://github.com/EMsoft-org/EMsoftPublic EMsoftPublic
+
+mkdir EMsoftPublicBuild
+cd EMsoftPublicBuild
+
+% adding “-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON” to get more output%
+cmake -DEMsoft_SDK=/TOPFOLDER/EMsoftSDK -DCMAKE_BUILD_TYPE=Release ../EMsoftPublic
+make -j8
+```
+
+
+
+## EMsoft Installation at Oak Ridge National Laboratory 
 *This information was kindly provided by Chad Paris [parishcm@ornl.gov] and Christ Layton [laytoncc@ornl.gov], ORNL*
 
 We are working with Docker and using HPC `module` environments. We did a scale-up experiment on the Nvidia DGX box using the EMTKDmaster binary. It has 20 physical cores and 40 apparent cores (hyperthreading). It was almost linear up to 20 OpenMP threads, and then rolled off when we tried 35.

@@ -16,7 +16,7 @@
 </details>
 <details><summary>TEM Modalities</summary>
     &nbsp; &nbsp; - PED<br>
-    &nbsp; &nbsp; - CBED<br>
+    &nbsp; &nbsp; - [[CBED Pattern Simulations]]<br>
     &nbsp; &nbsp; - STEM-DCI<br>
 </details>
 <details><summary>General Parameter Definitions</summary>
@@ -42,6 +42,7 @@
 3. [[ECP Example]]
 4. [[TKD Example]]
 5. [[ECCI Example]]
+6. [[CBED Example]]
 
 **Information for Developers**
 
