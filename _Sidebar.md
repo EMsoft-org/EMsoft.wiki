@@ -25,7 +25,31 @@
 <details><summary>[[EMsoftWorkbench]]</summary>
 </details>
 <details><summary>[[Utility Programs]]</summary>
-    &nbsp; &nbsp; - [[Orientation Sampling]]
+	&nbsp; &nbsp; - [[EMConvertOrientations]]
+	&nbsp; &nbsp; - [[EMDisorientations]]
+	&nbsp; &nbsp; - [[EMHOLZ]]
+	&nbsp; &nbsp; - [[EMKikuchiMap]]
+	&nbsp; &nbsp; - [[EMOpenCLinfo]]
+	&nbsp; &nbsp; - [[EMZAgeom]]
+	&nbsp; &nbsp; - [[EMdrawcell]]
+	&nbsp; &nbsp; - [[EMeqvPS]]
+	&nbsp; &nbsp; - [[EMeqvrot]]
+	&nbsp; &nbsp; - [[EMfamily]]
+	&nbsp; &nbsp; - [[EMlatgeom]]
+	&nbsp; &nbsp; - [[EMlistSG]]
+	&nbsp; &nbsp; - [[EMmkxtal]]
+	&nbsp; &nbsp; - [[EMorbit]]
+	&nbsp; &nbsp; - [[EMorient]]
+	&nbsp; &nbsp; - [[EMqg]]
+	&nbsp; &nbsp; - [[EMsampleRFZ]]
+	&nbsp; &nbsp; - [[EMshowxtal]]
+	&nbsp; &nbsp; - [[EMsoftSlackTest]]
+	&nbsp; &nbsp; - [[EMsoftinit]]
+	&nbsp; &nbsp; - [[EMstar]]
+	&nbsp; &nbsp; - [[EMstereo]]
+	&nbsp; &nbsp; - [[EMxtalExtract]]
+	&nbsp; &nbsp; - [[EMxtalinfo]]
+	&nbsp; &nbsp; - [[EMzap]]
 </details>
 <details><summary>[[IDL Scripts]]</summary>
     &nbsp; &nbsp; - [[SEMDisplay]]

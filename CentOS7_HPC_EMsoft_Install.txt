@@ -1,0 +1,47 @@
+EMSoft Install on a CentOS Linux release 7.5.1804 Computer Cluster
+
+Added the following the .bashrc & .bash_profile:
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin:$HOME/EMsoftBuild/Bin
+% We add the EMsoft Binaries to path, so that they may be run from anywhere% 
+
+.  /opt/rh/devtoolset-7/enable
+% enables redhat devtools gcc/gfortran gcc version 7.3.1 20180303 (Red Hat 7.3.1-5) (GCC) %
+
+export F95=gfortran
+export F90=gfortran
+export FC=gfortran
+%sets / substitutes environment variables to point to gfortran%
+
+module load cmake-3
+%we load the cmake 3 module%
+
+module unload gnu/5.4.0
+%we unload this module - not sure if this is critical%
+
+git clone -b develop https://github.com/EMsoft-org/EMsoftSuperbuild EMsoftSDK
+
+cd EMsoftSDK
+mkdir Debug
+mkdir Release
+
+cd Debug
+cmake -DEMsoft_SDK=/home/mechlin/EMsoftSDK -DCMAKE_BUILD_TYPE=Debug -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON  ../
+% adding “-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON” to get more output%
+make -j8
+
+cd Release
+cmake -DEMsoft_SDK=/home/mechlin/EMsoftSDK -DCMAKE_BUILD_TYPE=Release -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON  ../
+% adding “-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON” to get more output%
+make -j8
+
+cd ~
+git clone -b develop https://github.com/EMsoft-org/EMsoftPublic EMsoftPublic
+
+mkdir EMsoftPublicBuild
+cd EMsoftPublicBuild
+cmake -DEMsoft_SDK=/home/mechlin/EMsoftSDK -DCMAKE_BUILD_TYPE=Release ../EMsoftPublic
+% adding “-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON” to get more output%
+make -j8
+
+
