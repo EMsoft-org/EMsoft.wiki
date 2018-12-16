@@ -25,31 +25,31 @@
 <details><summary>[[EMsoftWorkbench]]</summary>
 </details>
 <details><summary>[[Utility Programs]]</summary>
-	&nbsp; &nbsp; - [[EMConvertOrientations]]
-	&nbsp; &nbsp; - [[EMDisorientations]]
-	&nbsp; &nbsp; - [[EMHOLZ]]
-	&nbsp; &nbsp; - [[EMKikuchiMap]]
-	&nbsp; &nbsp; - [[EMOpenCLinfo]]
-	&nbsp; &nbsp; - [[EMZAgeom]]
-	&nbsp; &nbsp; - [[EMdrawcell]]
-	&nbsp; &nbsp; - [[EMeqvPS]]
-	&nbsp; &nbsp; - [[EMeqvrot]]
-	&nbsp; &nbsp; - [[EMfamily]]
-	&nbsp; &nbsp; - [[EMlatgeom]]
-	&nbsp; &nbsp; - [[EMlistSG]]
-	&nbsp; &nbsp; - [[EMmkxtal]]
-	&nbsp; &nbsp; - [[EMorbit]]
-	&nbsp; &nbsp; - [[EMorient]]
-	&nbsp; &nbsp; - [[EMqg]]
-	&nbsp; &nbsp; - [[EMsampleRFZ]]
-	&nbsp; &nbsp; - [[EMshowxtal]]
-	&nbsp; &nbsp; - [[EMsoftSlackTest]]
-	&nbsp; &nbsp; - [[EMsoftinit]]
-	&nbsp; &nbsp; - [[EMstar]]
-	&nbsp; &nbsp; - [[EMstereo]]
-	&nbsp; &nbsp; - [[EMxtalExtract]]
-	&nbsp; &nbsp; - [[EMxtalinfo]]
-	&nbsp; &nbsp; - [[EMzap]]
+	&nbsp; &nbsp; - [[EMConvertOrientations]]<br>
+	&nbsp; &nbsp; - [[EMDisorientations]]<br>
+	&nbsp; &nbsp; - [[EMHOLZ]]<br>
+	&nbsp; &nbsp; - [[EMKikuchiMap]]<br>
+	&nbsp; &nbsp; - [[EMOpenCLinfo]]<br>
+	&nbsp; &nbsp; - [[EMZAgeom]]<br>
+	&nbsp; &nbsp; - [[EMdrawcell]]<br>
+	&nbsp; &nbsp; - [[EMeqvPS]]<br>
+	&nbsp; &nbsp; - [[EMeqvrot]]<br>
+	&nbsp; &nbsp; - [[EMfamily]]<br>
+	&nbsp; &nbsp; - [[EMlatgeom]]<br>
+	&nbsp; &nbsp; - [[EMlistSG]]<br>
+	&nbsp; &nbsp; - [[EMmkxtal]]<br>
+	&nbsp; &nbsp; - [[EMorbit]]<br>
+	&nbsp; &nbsp; - [[EMorient]]<br>
+	&nbsp; &nbsp; - [[EMqg]]<br>
+	&nbsp; &nbsp; - [[EMsampleRFZ]]<br>
+	&nbsp; &nbsp; - [[EMshowxtal]]<br>
+	&nbsp; &nbsp; - [[EMsoftSlackTest]]<br>
+	&nbsp; &nbsp; - [[EMsoftinit]]<br>
+	&nbsp; &nbsp; - [[EMstar]]<br>
+	&nbsp; &nbsp; - [[EMstereo]]<br>
+	&nbsp; &nbsp; - [[EMxtalExtract]]<br>
+	&nbsp; &nbsp; - [[EMxtalinfo]]<br>
+	&nbsp; &nbsp; - [[EMzap]]<br>
 </details>
 <details><summary>[[IDL Scripts]]</summary>
     &nbsp; &nbsp; - [[SEMDisplay]]
