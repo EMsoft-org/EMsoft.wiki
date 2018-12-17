@@ -58,10 +58,10 @@ Using the following (abbreviated) name list file, we can generate the stereograp
 ```fortran
  &EMConvertOrientations
  xtalname = 'Al.xtal',
- cubochoric = 'playarea/test/cubo_out.txt',
- stereographic = 'playarea/test/stereo_out.txt',
+ cubochoric = 'PATHNAME/cubo_out.txt',
+ stereographic = 'PATHNAME/stereo_out.txt',
  reducetoRFZ = 1,
- anglefile = 'playarea/test/homochoric.txt',
+ anglefile = 'PATHNAME/homochoric.txt',
  /
 ```
 we obtain two output files; the cubochoric file contains the following
