@@ -23,4 +23,4 @@ For the viewing direction, at this point you can only use integer numbers, so le
 ```
 and we pick ionic in this case. The resulting PostScript file looks like this:
 
-![Example output of the EMdrawcell program](images/)
+![Example output of the EMdrawcell program](images/EMdrawcell-SrTiO3.jpeg)
