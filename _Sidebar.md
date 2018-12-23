@@ -52,9 +52,9 @@
 	&nbsp; &nbsp; - [[EMzap]]<br>
 </details>
 <details><summary>[[IDL Scripts]]</summary>
-    &nbsp; &nbsp; - [[SEMDisplay]]
-    &nbsp; &nbsp; - [[Efit]]
-    &nbsp; &nbsp; - [[Virtual Machine Apps]]
+    &nbsp; &nbsp; - [[SEMDisplay]]<br>
+    &nbsp; &nbsp; - [[Efit]]<br>
+    &nbsp; &nbsp; - [[Virtual Machine Apps]]<br>
 </details>
 
 <br>
