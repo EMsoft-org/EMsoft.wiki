@@ -1,1 +1,2 @@
 ## Program: EMsoftinit
+This program should be executed as the very first program after a new installation of EMsoft has been created.  A full explanation is given in the *Package Configuration* wiki page under the *Information for Developers* tab.
