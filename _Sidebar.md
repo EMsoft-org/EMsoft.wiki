@@ -31,6 +31,7 @@
 	&nbsp; &nbsp; - [[EMKikuchiMap]]<br>
 	&nbsp; &nbsp; - [[EMOpenCLinfo]]<br>
 	&nbsp; &nbsp; - [[EMZAgeom]]<br>
+	&nbsp; &nbsp; - [[EMcuboMK]]<br>
 	&nbsp; &nbsp; - [[EMdrawcell]]<br>
 	&nbsp; &nbsp; - [[EMdpextract]]<br>
 	&nbsp; &nbsp; - [[EMeqvPS]]<br>
