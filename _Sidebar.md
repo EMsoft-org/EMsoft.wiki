@@ -71,6 +71,7 @@
 4. [[TKD Example]]
 5. [[ECCI Example]]
 6. [[CBED Example]]
+7. [[Dictionary Indexing Example]]
 
 **Information for Developers**
 
