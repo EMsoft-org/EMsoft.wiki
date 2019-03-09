@@ -1,5 +1,7 @@
 ## EBSD Dictionary Indexing
 
+***Please note that a more extensive tutorial for dictionary indexing can be obtained in the Complete Examples section ([item 7](https://github.com/EMsoft-org/EMsoft/wiki/Dictionary-Indexing-Example)) of this wiki collection.***
+
 Dictionary Indexing, or DI for short, is a recently developed technique for diffraction pattern indexing that employs the complete pattern instead of extracting features from the pattern.  In the traditional Hough-based indexing for EBSD patterns, individual Kikuchi band orientations and locations are extracted from the pattern and then processed to extract interplanar or interzonal angles that are then compared against a lookup table.  In the DI approach, no feature extraction is performed and complete patterns are compared to simulated patterns; hence the need for a good forward model to predict patterns.
 
 In the sections below, we attempt to describe the complete process of taking experimental patterns and indexing them using the **EMEBSDDI** program.  This process is somewhat involved since there are a lot of input parameters needed to make things work.
