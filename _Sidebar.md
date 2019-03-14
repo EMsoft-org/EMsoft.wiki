@@ -19,6 +19,9 @@
     &nbsp; &nbsp; - [[CBED Pattern Simulations]]<br>
     &nbsp; &nbsp; - STEM-DCI<br>
 </details>
+<details><summary>XRD Modalities</summary>
+    &nbsp; &nbsp; - [[Laue Master Pattern Simulation]]<br>
+</details
 <details><summary>General Parameter Definitions</summary>
 	* [[Foil Defect Configuration Definitions]]
 </details>
