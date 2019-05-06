@@ -83,4 +83,5 @@
 * [[Package Compilation]]
 * [[Package Configuration]]
 * [[GPU Information]]
+* [[Running Programs]]
 * [[Successful Installation Examples]]
