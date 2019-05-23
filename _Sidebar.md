@@ -40,6 +40,7 @@
 	&nbsp; &nbsp; - [[EMeqvPS]]<br>
 	&nbsp; &nbsp; - [[EMeqvrot]]<br>
 	&nbsp; &nbsp; - [[EMfamily]]<br>
+	&nbsp; &nbsp; - [[EMgetEulers]]<br>
 	&nbsp; &nbsp; - [[EMlatgeom]]<br>
 	&nbsp; &nbsp; - [[EMlistSG]]<br>
 	&nbsp; &nbsp; - [[EMlistTC]]<br>
