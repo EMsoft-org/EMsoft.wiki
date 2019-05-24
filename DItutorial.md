@@ -1,3 +1,4 @@
+
 # Dictionary Indexing of Electron Back-Scatter Diffraction Patterns: A Hands-On Tutorial
 
 **M Jackson**,  BlueQuartz Software, LLC., 400 Pioneer Blvd. Springboro, OH 45066, mike.jackson@bluequartz.net
@@ -12,7 +13,7 @@ This document is an edited MarkDown version of an article published in *Integrat
 **Abstract:** Dictionary indexing of electron back-scatter patterns was  recently proposed as an alternative to the commercially available indexing packages. In this tutorial paper, we describe in detail the various steps that need to be taken to successfully complete an indexing run on an arbitrary data set. We provide three toy data sets for the reader to experiment with: poly-crystalline Nickel with several different acquisition conditions, orthorhombic forsterite, and a single slice from a large serial sectioning experiment on a Ni-base superalloy.  The data files and all files produced by the indexing routine are made available as Supplementary Material.
 
 
-1. What is Dictionary Indexing?
+# 1. What is Dictionary Indexing?
 -------------------------------
 
 The identification of features in diffraction patterns and relating them
@@ -150,7 +151,7 @@ Section 5 describes in considerable detail how the dictionary indexing process 
 indexing process works, and we welcome feedback on all aspects of this
 process.
 
-2. General Implementation Notes
+# 2. General Implementation Notes
 -------------------------------
 
 Dictionary indexing requires the creation of a pattern dictionary,
@@ -231,15 +232,15 @@ a single GPU, but the algorithm can be expanded to address multiple
 GPUs. The largest data sets indexed thus far in our group at Carnegie
 Mellon University are: (1) $N_e=1,784\times 1,931=3,444,904$ patterns of
 size $N^p_x\times N^p_y=160\times 120$ pixels (i.e., pattern vectors of
-length $19,200$) for a shot-peened aluminum alloy [degraef2018l]; the
+length 19,200) for a shot-peened aluminum alloy [degraef2018l]; the
 dictionary consisted of $N_d=333,227$ patterns, resulting in the
-computation of nearly $1.15$ trillion dot products; (2) a 3-D serial
+computation of nearly 1.15 trillion dot products; (2) a 3-D serial
 sectioning data set of a Ni-based superalloy consisting of
 $601\times 601\times 325$ patterns of size $113\times 113$ pixels each
-(i.e., pattern vectors of length $12,769$) for a total of $117,390,325$
-patterns, resulting in nearly $40$ trillion dot products, and (3) a
-$1,000$-slice serial sectioning data set on a Ni-base superalloy, with
-$360,000,000$ EBSPs (nearly $120$ trillion dot products). These numbers
+(i.e., pattern vectors of length 12,769) for a total of 117,390,325
+patterns, resulting in nearly 40 trillion dot products, and (3) a
+1,000-slice serial sectioning data set on a Ni-base superalloy, with
+360,000,000 EBSPs (nearly 120 trillion dot products). These numbers
 illustrate that the DI approach, in its current implementation, is
 computationally intensive and requires multi-processor hardware with at
 least one GPU. As we will show later on in this tutorial, this
@@ -324,16 +325,16 @@ reference frame to describe crystal quantities in a Cartesian frame; in
 particular, grain orientations are described with respect to this
 Cartesian crystal reference frame.
 
-![Illustration of the reference frames involved in the
+![Figure 1](images/DI1.jpeg)
+**Figure1:** Illustration of the reference frames involved in the
 *EMsoft* implementation of EBSD. a) shows the sample's
 right handed reference frame as viewed from the detector, b) the
-detector's frame as viewed from the sample, with $\delta$ the edge size
+detector's frame as viewed from the sample, with delta the edge size
 of a pixel and c) the relationship between the two. See the text for
-further details. []{label="fig:frames"}](sketches){#fig:frames
-width="\\textwidth"}
+further details.
 
-Fig. [1](#fig:frames){reference-type="ref" reference="fig:frames"} shows
-the relevant reference frames in a schematic drawing. Note that the
+
+Fig. 1 shows the relevant reference frames in a schematic drawing. Note that the
 detector reference frame, $\mathbf{e}^d_i$, has the $\mathbf{e}^d_x$
 axis horizontal and pointing towards the right when looking at the
 detector from the sample position; the $\mathbf{e}^d_y$ axis points
@@ -353,25 +354,22 @@ $\mathbf{e}^m_z\parallel\mathbf{e}^s_z=$ND.
 
 Looking at the sample from the detector, the
 *EMsoft* sample reference frame has its origin on the upper
-left side of the region of interest (ROI), as shown in
-Fig. [1](#fig:frames){reference-type="ref" reference="fig:frames"}(a).
+left side of the region of interest (ROI), as shown in Fig. 1(a).
 The sampling step sizes are $\Delta x$ along TD, and $\Delta y$ along
 -RD; in the current version of the dictionary indexing algorithm, only
 square sampling grids of dimension $N^p_x\times N^p_y$, with
 $N^p_x = N^p_y$, are supported. The detector reference frame is shown in
-Fig. [1](#fig:frames){reference-type="ref" reference="fig:frames"}(b),
-looking at the detector from the sample position. In
+Fig. 1(b), looking at the detector from the sample position. In
 *EMsoft*, the origin is at the center of the detector, at a
 corner point between four pixels; detector pixels are assumed to be
 square with edge length $\delta$ \[$\mu$m\]. Note that the scan
 reference frame in commercial packages is typically oriented as
-indicated in the lower right corner of
-Fig. [1](#fig:frames){reference-type="ref" reference="fig:frames"}(a).
+indicated in the lower right corner of Fig. 1(a).
 
 In this tutorial paper, we will assume that the sample is mounted and
 perfectly aligned with the stage reference frame, i.e., the
 $\mathbf{e}^s_i$ basis vectors are exactly parallel to the
-$\mathbf{e}^m_i$ vectors, but rotated clockwise by $90^{\circ}$ around
+$\mathbf{e}^m_i$ vectors, but rotated clockwise by 90° around
 the $\mathbf{e}^m_z$ axis. In principle, sample misalignments, as
 described in [nolze2007a], can be taken into account in the indexing
 process; they can also be corrected for afterwards, by applying the
@@ -413,92 +411,87 @@ process go more smoothly:
     ROI. Most of these are stored in various data files, but you will
     need them to set up the proper input files for the DI run.
 
-Pattern Storage Formats {#formats}
------------------------
+3.2 Pattern Storage Formats
+---------------------------
 
 The dictionary indexing approach requires that all experimental EBSPs be
 stored in a file format that is accessible to *EMsoft*.
 Currently, the following file formats are recognized:
 
--   [EMEBSD]{.sans-serif} HDF5 format;
+-   *EMEBSD* HDF5 format;
 
--   EDAX/TSL [up1]{.sans-serif} and [up2]{.sans-serif} formats;
+-   EDAX/TSL [up1] and [up2] formats;
 
 -   EDAX/TSL HDF5 format;
 
 -   Bruker HDF5 format;
 
--   Oxford single pattern file format;
+-   Oxford binary format (uncompressed);
 
--   MatLab-generated [Binary]{.sans-serif} format for Oxford patterns.
+-   MatLab-generated [Binary] format for Oxford patterns.
 
-The [EMEBSD]{.sans-serif} format is generated by *EMsoft*'s
-[EMEBSD]{.sans-serif} program when the program is used in dictionary
+The *EMEBSD* format is generated by *EMsoft*'s
+*EMEBSD* program when the program is used in dictionary
 generation mode; this file is needed when static dictionary indexing is
 carried out, i.e., indexing against a pre-computed dictionary. The
-EDAX/TSL [up1]{.sans-serif} and [up2]{.sans-serif} formats are simple
+EDAX/TSL up1 and up2 formats are simple
 binary formats in which each intensity is stored as a single byte
-([up1]{.sans-serif}) or as a two-byte integer ([up2]{.sans-serif}); a
+(up1) or as a two-byte integer (up2); a
 short 16-byte header precedes the first pattern. Both EDAX/TSL's and
 Bruker's HDF5 formatted files are the preferred storage modes for EBSPs
 and they can both be read using various *EMsoft* programs.
 At the time of writing of this tutorial, the Oxford Aztec software does
-not offer the option to store the patterns in a single HDF5 file; the
-only option is for the user to export the patterns from a proprietary
-binary format to individual image files ([.tiff]{.sans-serif} or
-[.bmp]{.sans-serif} format). The user should then employ a Matlab
+not offer the option to store the patterns in a single HDF5 file, but we have been told that this option is in the works; the user can export the patterns from a proprietary binary format to individual image files (.tiff or .bmp format) and employ a Matlab
 script, provided in the Supplementary Materials section, to convert the
 individual image files into a single binary data file, which can then be
 read into *EMsoft*. The user should note that most
 operating systems have issues when hundreds of thousands or more image
-files are stored in a single folder.
+files are stored in a single folder.  Alternatively, the uncompressed binary data format can be used for Oxford patterns.
 
-Tutorial Data sets
-------------------
+3.3 Tutorial Data sets
+----------------------
 
-### fcc-Nickel {#nickel}
+### fcc-Nickel
 
 The Ni data file provided as supplementary material (formatted in the
 EDAX/TSL HDF5 format) contains three EBSD scans of the same region of
 interest in a polycrystalline sample; the experimental acquisition
-parameters are listed in
-Table [\[tb:Niparameters\]](#tb:Niparameters){reference-type="ref"
-reference="tb:Niparameters"}. The data was acquired on an FEI XL30
+parameters are listed in Table 1. The data was acquired on an FEI XL30
 FEGSEM, and originally indexed using a Hikari camera and the EDAX/TSL
 OIM acquisition software. The patterns are stored in three different
 data sets in the HDF5 file, each corresponding to a different camera
 gain and exposure setting, resulting in a constant exposure level of
-$90\%$. The data sets are labeled "Scan 1", "Scan 4", and "Scan 6" in
+90%. The data sets are labeled "Scan 1", "Scan 4", and "Scan 6" in
 the HDF5 file. The purpose of using this data set as an example is to
 illustrate the robustness of the dictionary indexing technique against
 acquisition noise; all three data sets can be indexed with better than
-$95\%$ success rate using the DI approach.
+95% success rate using the DI approach.
 
-  ----------------------------------------- ----------------------- --------------------- ---------------------------------
-  Voltage                                   $20$ kV                 Sample tilt           $75.7^{\circ}$
-  Detector Size ($N^p_x \times N^p_y$)      $480\times 480$         Detector Tilt         $10^{\circ}$
-  Binning                                   $8\times 8$             Pattern Center        $(0.50726,\,0.73792,\,0.55849)$
-  Scan size ($N^{ROI}_h\times N^{ROI}_v$)   $186\times 151$         Scan Step Size        $1.5$ $\mu$m
-  Exposure Level                            $90\%$                  Camera Gain           $512,\, 832,\, 896$
-  Camera Exposure \[msec\]                  $0.94,\,0.23,\, 0.17$   Hough Indexing Rate   $99.1,\,60.2,\,19.4$
-  ----------------------------------------- ----------------------- --------------------- ---------------------------------
+-------|-------------------|----------------------------------------|
+Voltage                                |$20$ kV         |Sample tilt        |$75.7^{\circ}$                          |
+Detector Size ($N^p_x \times N^p_y$)   |$480\times 480$ |Detector Tilt      |$10^{\circ}$          |
+Binning                                |$8\times 8$     |Pattern Center     |$(0.50726,0.73792,0.55849)$|
+Scan size ($N^{ROI}_h\times N^{ROI}_v$)|$186\times 151$ |Scan Step Size     |$1.5$ $\mu$m|
+Exposure Level                         |$90\%$          |Camera Gain        |$512,832,896$|
+Camera Exposure [msec]                 |$0.94,0.23,0.17$|Hough Indexing Rate|$99.1,\,60.2,\,19.4$|
 
-  : Acquisition parameters for the Ni data sets accompanying this
+**Table 1:** Acquisition parameters for the Ni data sets accompanying this
   tutorial paper; for the bottom three entries, three numbers are
   listed, corresponding to the three data sets in the Ni HDF5 data file
-  (in the order Scan 1, Scan 6, Scan 4).[]{label="tb:Niparameters"}
+  (in the order Scan 1, Scan 6, Scan 4).
+
 
 ### Orthorhombic forsterite {#forsterite}
 
 The forsterite data set was acquired on a Quanta 200 SEM equipped with a
 Hikari camera using the EDAX/TSL OIM acquisition software. The patterns
-were acquired in the binary [up1]{.sans-serif} format, along with an
-[.ang]{.sans-serif} file containing several of the acquisition
+were acquired in the binary [up1] format, along with an
+[.ang] file containing several of the acquisition
 parameters as well as the results from the Hough-based indexing
 algorithm. The relevant parameters are listed in
 Table [\[tb:Foparameters\]](#tb:Foparameters){reference-type="ref"
 reference="tb:Foparameters"}. The individual patterns were then
-aggregated in a single [Binary]{.sans-serif} [.data]{.sans-serif} data
+aggregated in a single [Binary] [.data] data
 set using a Matlab script.
 
   ----------------------------------------- ----------------- ---------------- ------------------------------
@@ -547,14 +540,14 @@ Crystal Structure File {#structures}
 ----------------------
 
 To generate a crystal structure input file (an HDF5 file with default
-extension [.xtal]{.sans-serif}), the user will need the following pieces
+extension [.xtal]), the user will need the following pieces
 of information from the literature:
 
 -   *Chemical formula or compound/mineral name:* this may be useful to
     generate the filename; e.g., one could use the filename
-    [Ni3Al.xtal]{.sans-serif} for the $L1_2$ $\gamma'$ structure in
-    superalloys, [cpx.xtal]{.sans-serif} for the monoclinic
-    clinopyroxene structure, and [Nd-garnet.xtal]{.sans-serif} for a
+    [Ni3Al.xtal] for the $L1_2$ $\gamma'$ structure in
+    superalloys, [cpx.xtal] for the monoclinic
+    clinopyroxene structure, and [Nd-garnet.xtal] for a
     neodyium-containing garnet structure.
 
 -   *Crystal system:* cubic, tetragonal, hexagonal, orthorhombic,
@@ -592,10 +585,10 @@ of information from the literature:
     range $[0.004\ldots 0.006]$ is almost always a reasonable choice..
 
 The structure information is stored in HDF5 format and can be created
-either from the command line calling the [EMmkxtal]{.sans-serif} program
+either from the command line calling the [EMmkxtal] program
 (either entering the input lines one by one or creating an input file
-redirecting that input to the [EMmkxtal]{.sans-serif} command via
-`$ EMmkxtal < myinputfile`), or via the [EMsoftWorkbench]{.sans-serif}
+redirecting that input to the [EMmkxtal] command via
+`$ EMmkxtal < myinputfile`), or via the [EMsoftWorkbench]
 GUI. With very few exceptions, all *EMsoft* programs make
 use of these crystal structure files.
 
@@ -623,7 +616,7 @@ the Supplementary Material):
 
     -   Source: 'Pearson"s Handbook; Peng et al. 1996'
 
-    Note that the [Source]{.sans-serif} parameter is a string and should
+    Note that the [Source] parameter is a string and should
     be surrounded by single quotes when entered by the user. If a single
     quote is needed inside the string, it should be preceded by an
     escaping quote.
@@ -646,8 +639,8 @@ the Supplementary Material):
         see
         Table [\[tb:forsterite\]](#tb:forsterite){reference-type="ref"
         reference="tb:forsterite"}; the table also contains the Wyckoff
-        positions since the [EMmkxtal]{.sans-serif} program can be
-        called with the [-w]{.sans-serif} option.
+        positions since the [EMmkxtal] program can be
+        called with the [-w] option.
 
     -   Output file name: Fo.xtal
 
@@ -764,8 +757,8 @@ For the examples in this paper, the name list files are identical in all
 parameters except for the crystal structure file name and the output
 file name; the sample tilt and microscope accelerating voltage are set
 to $70^{\circ}$ and $20$ keV, respectively. The name list file for the
-[EMMCOpenCL]{.sans-serif} program, obtained by calling the program with
-the [-t]{.sans-serif} option, has the following relevant entries (other
+[EMMCOpenCL] program, obtained by calling the program with
+the [-t] option, has the following relevant entries (other
 entries should be left at their default values):
 
      &MCCLdata
@@ -785,26 +778,26 @@ entries should be left at their default values):
      dataname = 'datapathname/Ni-master-20kV.h5' ! or 'Fo-master-20kV.h5' 
                                                  ! or 'En-master-20kV.h5'
 
-Note the presence of the [datapathname]{.sans-serif} prefix for the
-output file name [dataname]{.sans-serif}; this is the standard
+Note the presence of the [datapathname] prefix for the
+output file name [dataname]; this is the standard
 *EMsoft* approach for locating files with respect to a root
-folder set with the [EMdatapathname]{.sans-serif} variable in the
+folder set with the [EMdatapathname] variable in the
 configuration file (see section SM--1.7 for details). Once the template
 file is populated with the user's input parameter and its termination is
-changed from [.template]{.sans-serif} to [.nml]{.sans-serif} (e.g. on
+changed from [.template] to [.nml] (e.g. on
 UNIX-like system `$ mv EMMCOpenCL.template myEMMCOpenCL.nml` or using
-*rename* on Windows) the [EMMCOpenCL]{.sans-serif} program can be called
-and pointed to the [.nml]{.sans-serif} input file:
+*rename* on Windows) the [EMMCOpenCL] program can be called
+and pointed to the [.nml] input file:
 
         EMMCOpenCL path_to_nml_file/myEMMCOpenCL.nml
 
-If the [.nml]{.sans-serif} file is not explicitly provided then the
+If the [.nml] file is not explicitly provided then the
 program will look for an input file with the default name
-[EMMCOpenCL.nml]{.sans-serif} file in the current directory.
+[EMMCOpenCL.nml] file in the current directory.
 
 Execution of the program with either one of these input files will
 generate an HDF5 file that contains the spatial, energy, and depth
-histograms used by the next program, [EMEBSDmaster]{.sans-serif}.
+histograms used by the next program, [EMEBSDmaster].
 Example output for the Ni structure is shown as a stereographic
 projection for three different energy bins in
 Fig. [2](#fig:MCexamples){reference-type="ref"
@@ -827,10 +820,10 @@ only once for a given crystal structure, microscope voltage and sample
 tilt angle; the master file can be reused often, regardless of the
 detector parameters.
 
-To set up the simulation parameters, add the [-t]{.sans-serif} option to
-the [EMEBSDmaster]{.sans-serif} command. This will generate two new
-files in your folder: [EMEBSDmaster.template]{.sans-serif} and
-[BetheParameters.template]{.sans-serif}. The Bethe parameters are used
+To set up the simulation parameters, add the [-t] option to
+the [EMEBSDmaster] command. This will generate two new
+files in your folder: [EMEBSDmaster.template] and
+[BetheParameters.template]. The Bethe parameters are used
 to control the cut-offs for strong beams, weak beams, and beams that can
 be ignored safely in the dynamical scattering simulations. The default
 values (see [degraef2016a] for an extensive description) are
@@ -838,7 +831,7 @@ appropriate for low to middle range atomic numbers but may need to be
 increased slightly (10-20%) for heavier elements (e.g., Ag, Au, etc.).
 For a regular EBSD master pattern computation, simply leave the
 parameters at their default values and rename the file to
-[BetheParameters.nml]{.sans-serif}. The relevant Bethe parameter file
+[BetheParameters.nml]. The relevant Bethe parameter file
 contents for EBSD simulations are:
 
      &Bethelist
@@ -850,7 +843,7 @@ contents for EBSD simulations are:
      c3 = 50.0,
      /
 
-Rename the second template file to [EMEBSDmaster.nml]{.sans-serif} and
+Rename the second template file to [EMEBSDmaster.nml] and
 edit the relevant parameter values (all other parameters can be left at
 their default values):
 
@@ -867,14 +860,14 @@ their default values):
      nthreads = 1,       ! # of threads to be used for computation
      /
 
-The [dmin]{.sans-serif} parameter defines the smallest $d$-spacing taken
+The [dmin] parameter defines the smallest $d$-spacing taken
 into account in the computation of the electrostatic lattice potential
 and, hence, sets the number, $N$, of scattered beams. Since computation
-time scales with $N^3$, decreasing [dmin]{.sans-serif} will dramatically
+time scales with $N^3$, decreasing [dmin] will dramatically
 increase the computation time; a value of $0.05$ nm has been found to be
 a reasonable compromise between speed and accuracy.
 
-The number of pixels parameter [npx]{.sans-serif} sets the size of the
+The number of pixels parameter [npx] sets the size of the
 master pattern; the computation time scales with the square of this
 parameter. A value of $500$, which effectively produces a master pattern
 of size $1,001\times 1,001$, has been found to produce reasonably
@@ -883,18 +876,18 @@ and smaller. If larger detectors are to be considered, then the master
 pattern size parameter may need to be increased to $750$ or $1000$, with
 a corresponding increase in computation time.
 
-The [nthreads]{.sans-serif} parameter should be set to the number of
+The [nthreads] parameter should be set to the number of
 cores available on your system. Experience shows that the execution time
 of this program scales well with the number of threads used up to the
 number $n_c$ of available physical cores. On systems with
-hyper-threading, increasing [nthreads]{.sans-serif} to values in the
+hyper-threading, increasing [nthreads] to values in the
 range $[n_c\ldots 2n_c]$ does not necessarily provide linear scaling.
 
-Execution of the [EMEBSDmaster]{.sans-serif} program with these input
+Execution of the [EMEBSDmaster] program with these input
 files (for Ni, forsterite, and enstatite) will store the master patterns
 as both square Lambert projections [rosca2010a] and stereographic
 projections in a new group in the original HDF5 file generated by the
-[EMMCOpenCL]{.sans-serif} program. The Northern hemisphere stereographic
+[EMMCOpenCL] program. The Northern hemisphere stereographic
 projections for energy bin $18$ keV are shown in
 Fig. [3](#fig:masters){reference-type="ref" reference="fig:masters"} for
 Ni (a) and forsterite (b). Note that in all
@@ -932,7 +925,7 @@ It should be noted that the steps carried out thus far (generate crystal
 structure and perform Monte Carlo and master pattern simulations) can
 also be carried out from within a graphical user interface (GUI)
 currently under development. The interface is known as the
-[EMsoftWorkbench]{.sans-serif} and is available through the nightly
+[EMsoftWorkbench] and is available through the nightly
 builds for Mac OS X and Windows 10 platforms. Since this interface is
 still under development, we will not refer to it any further in the
 paper.
@@ -945,9 +938,9 @@ forsterite/enstatite data sets can be indexed using the
 *EMsoft* programs. We will assume that the reader has
 already computed the master patterns and has downloaded the data files
 containing the patterns from the Supplementary Materials web site. The
-forsterite data set is formatted in the EDAX/TSL [up1]{.sans-serif}
+forsterite data set is formatted in the EDAX/TSL [up1]
 format, i.e., each pixel intensity is represented by a single byte. The
-three Ni data sets are formatted in the EDAX/TSL [HDF5]{.sans-serif}
+three Ni data sets are formatted in the EDAX/TSL [HDF5]
 format. The slice from the serial sectioning data set from a Nickel-base
 superalloy is available in the Bruker HDF5 format.
 
@@ -958,7 +951,7 @@ Regardless of the vendor software used to acquire the data, the user
 should have an initial estimate of the detector geometry (pattern center
 and distance from sample to scintillator). This estimate, which can
 typically be found as $(x^{\ast},y^{\ast},z^{\ast})$ in an
-[.ang]{.sans-serif} or corresponding file, can be used to start the
+[.ang] or corresponding file, can be used to start the
 geometry refinement, but the parameters must first be converted into the
 internal units $x_{\text{pc}}$, $y_{\text{pc}}$ and $L$ used by
 *EMsoft*. In principle, this conversion requires knowledge
@@ -979,7 +972,7 @@ detector-sample distance and the pixel size are both scaled by the same
 amount. It is only in the refinement step that the true detector pixel
 size must be used. Thus, if the pixel size is known, then that value
 should be used, otherwise a default value of $\delta=60$ $\mu$m can be
-employed. For the Oxford Instruments [.ctf]{.sans-serif} file, the
+employed. For the Oxford Instruments [.ctf] file, the
 conversion is slightly different: $$\begin{aligned}
         x_{\text{pc}} &=& b\, N^s_x \, (x^{\ast} - 1/2);\nonumber\\
         y_{\text{pc}} &=& b\, N^s_y \, (y^{\ast} - 1/2);\qquad\text{(Oxford)}\\
@@ -1017,17 +1010,17 @@ set up.
 
 Using the detector parameters from the original acquisition run as a
 starting point, we can in principle refine those parameters for the
-selected Ni and forsterite patterns. From the [.ang]{.sans-serif} files
+selected Ni and forsterite patterns. From the [.ang] files
 we extract the estimated orientations (Euler angle triplets) as initial
 guesses. There are a number of ways to refine the detector parameters:
 
 -   using the vendor software;
 
--   interactively, using the IDL GUI [efit]{.sans-serif};
+-   interactively, using the IDL GUI [efit];
 
--   manually, using the [EMsoftWorkbench]{.sans-serif};
+-   manually, using the [EMsoftWorkbench];
 
--   automatically, using the [EMDPFit]{.sans-serif} program
+-   automatically, using the [EMDPFit] program
 
 For the present tutorial we recommend that the detector parameter values
 in Tables [\[tb:detparms\]](#tb:detparms){reference-type="ref"
@@ -1042,13 +1035,13 @@ Determination of pattern pre-processing parameters {#preproc}
 The pattern pre-processing parameters consist of the high-pass filter
 parameter, $w$, and the number of regions to be used for adaptive
 histogram equalization. To determine their optimal setting, a program is
-provided ([EMEBSDDIpreview]{.sans-serif}) that will generate a matrix of
+provided ([EMEBSDDIpreview]) that will generate a matrix of
 pre-processed patterns for a range of both parameters; the user can then
 select the best combination of parameters to be used for the next step.
-The [EMEBSDDIpreview]{.sans-serif} program requires a single pattern as
+The [EMEBSDDIpreview] program requires a single pattern as
 input; this can either be the full-size pattern recorded by the user, or
 a single pattern extracted from the pattern input file. The interested
-reader should consult the explanation of the [EMgetADP]{.sans-serif}
+reader should consult the explanation of the [EMgetADP]
 program in section SM--1.10 for additional information.
 
 From the ADP maps one can select a single pattern from a relatively
@@ -1075,7 +1068,7 @@ pattern. This makes sure no spurious effects are picked up by the
 similarity metric. Fig. [5](#fig:ahe){reference-type="ref"
 reference="fig:ahe"} illustrates the effect of adaptive histogram
 equalization on the an experimental pattern selected in the previous
-section from the forsterite data set. The [EMEBSDDIpreview]{.sans-serif}
+section from the forsterite data set. The [EMEBSDDIpreview]
 program can be used to generate a tiff output file containing an array
 of pre-processed patterns for a range of filter settings. The program
 parameters for the pre-processing of pattern (patx, paty) $= (243,286)$
@@ -1112,9 +1105,9 @@ approach.[]{label="fig:ahe"}](preview){#fig:ahe width="\\textwidth"}
 Setting up the Indexing Run {#indexing}
 ---------------------------
 
-The [EMEBSDDI]{.sans-serif} program takes many parameters via the usual
+The [EMEBSDDI] program takes many parameters via the usual
 name list mechanism; the template file is generated in the usual way
-using the [-t]{.sans-serif} option. The input parameters are grouped in
+using the [-t] option. The input parameters are grouped in
 several sections that we will describe one by one.
 
      &EBSDIndexingdata
@@ -1127,10 +1120,10 @@ several sections that we will describe one by one.
      indexingmode = 'dynamic',
     ! ...
 
-The [indexingmode]{.sans-serif} can take two values:
-[dynamic]{.sans-serif} or [static]{.sans-serif}; in static mode, the
+The [indexingmode] can take two values:
+[dynamic] or [static]; in static mode, the
 program will use an existing dictionary file created by the
-[EMEBSD]{.sans-serif} program (see wiki help page on GitHub for
+[EMEBSD] program (see wiki help page on GitHub for
 additional information). This mode is only recommended if you have many
 data sets to index and they all have the same detector parameters (for
 instance, multiple slices from a serial sectioning FIB experiment). This
@@ -1167,28 +1160,28 @@ large number of cores will speed up the process.
 The parameters in this block are common to the dynamic and static
 indexing modes. Since the final output of indexing is usually an inverse
 pole figure (IPF) map, one must specify the IPF width and height, in
-pixels, ([ipf\_wd, ipf\_wd]{.sans-serif}) for the complete data set; as
+pixels, ([ipf\_wd, ipf\_wd]) for the complete data set; as
 an example, let us consider a data region of $600\times 400$ pixels. One
-can then select a sub-region via the [ROI]{.sans-serif} parameter, which
+can then select a sub-region via the [ROI] parameter, which
 has four integers; if all integers are set to $0$, then the complete
 $600\times 400$ ipf is indexed. If the integers are
 $60\,~100\,~200\,~200$, then a square area of $200\times 200$ pixels is
 selected with one corner located at the point $(60,100)$. The sampling
 step size is next and is specified in microns. The next three integers
-([nnk, nnav]{.sans-serif}, and [nosm]{.sans-serif}) define,
+([nnk, nnav], and [nosm]) define,
 respectively, how many of the top matches should be kept in the output
 file (typically about $30$ would be useful); how many of the top matches
 should be used to generate an IPF with orientations averaged over the
-top [nnav]{.sans-serif} matches; and how many top matches should be used
+top [nnav] matches; and how many top matches should be used
 to generate the orientation similarity map (OSM). Then the user can
 specify the filename for an optional mask file; this is currently an
 experimental option in which one can define an arbitrary mask to be
 applied to the patterns before indexing. For details of the file format,
-see the wiki help page. If [maskpattern]{.sans-serif} is set to
-['y']{.sans-serif}, then a circular mask of radius
-[maskradius]{.sans-serif} will be applied before indexing; this can be
+see the wiki help page. If [maskpattern] is set to
+['y'], then a circular mask of radius
+[maskradius] will be applied before indexing; this can be
 used to exclude the outer portion of the patterns. Finally, the
-[hipassw]{.sans-serif} and [nregions]{.sans-serif} parameters define the
+[hipassw] and [nregions] parameters define the
 pre-processing parameters for the high pass filtering and adaptive
 histogram equalization steps that all patterns (both experimental and
 simulated) undergo before indexing; these were discussed in
@@ -1217,17 +1210,17 @@ section [5.2](#preproc){reference-type="ref" reference="preproc"}.
     !...
 
 In this block we define the detector parameters and the orientation
-sampling. The [ncubochoric]{.sans-serif} parameter defines the angular
+sampling. The [ncubochoric] parameter defines the angular
 step size in orientation space; typically a value of $100$,
 corresponding to an angular step size of $1.4^{\circ}$, will produce
-good results. The detector parameters are [L]{.sans-serif} (distance
+good results. The detector parameters are [L] (distance
 from scintillator to detector in $\mu$m), thetac (detector tilt from
 vertical in degrees), CCD pixel size in $\mu$m, the number of detector
 pixels along $x$ and $y$ directions, the pattern center in units of
 pixel size, omega (sample misalignment along RD axis in degrees), the
 energy range to be used in the pattern interpolation, beam current and
 dwell time (the actual values don't really matter for indexing, as long
-as they are both non-zero), binning factor, [scalingmode]{.sans-serif}
+as they are both non-zero), binning factor, [scalingmode]
 (typically you would use gamma scaling), and the gamma value ($0.33$ is
 a good value).
 
@@ -1244,16 +1237,16 @@ a good value).
 Next, we have information about the pattern input file. There are
 several types (described in section [3.2](#formats){reference-type="ref"
 reference="formats"}) and the correct type should be entered in the
-[inputtype]{.sans-serif} variable. The file name goes in the
-[exptfile]{.sans-serif} parameter (along with the appropriate partial
+[inputtype] variable. The file name goes in the
+[exptfile] parameter (along with the appropriate partial
 path). If the input file is an HDF5 file, then you must define the
 complete path inside this file. For instance, if the pattern data set is
-called [EBSDpatterns]{.sans-serif}, and it is located inside a nested
-group [Scan 1/data/EBSD]{.sans-serif}, as it is for one of the Ni data
-sets, then you would enter four strings for [HDFstrings]{.sans-serif}:
+called [EBSDpatterns], and it is located inside a nested
+group [Scan 1/data/EBSD], as it is for one of the Ni data
+sets, then you would enter four strings for [HDFstrings]:
 'Scan 1', 'data', 'EBSD', and the last one is the data set name
 'EBSDpatterns'. Note that these strings are all case sensitive, so make
-sure you get them right. You can use the [HDFView]{.sans-serif} program
+sure you get them right. You can use the [HDFView] program
 from the HDF Group to figure out what the correct strings are. Leave the
 other strings (there are $10$ in total) empty.
 
@@ -1272,24 +1265,24 @@ other strings (there are $10$ in total) empty.
 This block defines where all the results and temporary files will be
 kept. The indexing program uses a temporary file with the pre-processed
 patterns in the standard tmp folder (usually in the
-[.config/EMsoft/tmp]{.sans-serif} folder in your user home directory).
+[.config/EMsoft/tmp] folder in your user home directory).
 You need to define the name of this temporary file in the
-[tmpfile]{.sans-serif} variable (no path necessary); it is important to
+[tmpfile] variable (no path necessary); it is important to
 pick a unique name if you are running multiple simultaneous indexing
 runs. You can keep the file if you want by setting
-[keeptmpfile]{.sans-serif} to 'y'. The indexing output is stored in two
-or three files: [datafile]{.sans-serif} is an HDF5 output file that has
-all the program output in it, whereas [ctffile]{.sans-serif} is the
+[keeptmpfile] to 'y'. The indexing output is stored in two
+or three files: [datafile] is an HDF5 output file that has
+all the program output in it, whereas [ctffile] is the
 standard Oxford .ctf output file that can be read by most EBSD analysis
-programs. For the EDAX/TSL [.ang]{.sans-serif} output file, fill in the
-desired file name in the [angfile]{.sans-serif} variable; both
-[.ctf]{.sans-serif} and [.ang]{.sans-serif} files can be created in the
-same program run. If you set the [eulerfile]{.sans-serif} parameter to
+programs. For the EDAX/TSL [.ang] output file, fill in the
+desired file name in the [angfile] variable; both
+[.ctf] and [.ang] files can be created in the
+same program run. If you set the [eulerfile] parameter to
 anything other than 'undefined', then the program will use the
 orientations in that file instead of the cubochoric sampling of
-orientations controlled by the [ncubochoric]{.sans-serif} parameter.
+orientations controlled by the [ncubochoric] parameter.
 This can be useful if you know that all the orientations are clustered
-around some orientation; you can then use the [EMsampleRFZ]{.sans-serif}
+around some orientation; you can then use the [EMsampleRFZ]
 program to generate a uniform sampling around that orientation instead
 of sampling the complete Rodrigues fundamental zone.
 
@@ -1333,19 +1326,19 @@ which all the dictionary patterns are computed.
 
 This final block controls the computational resources. In its present
 form, dictionary indexing requires a GPU (graphical processing unit);
-use the [EMOpenCLinfo]{.sans-serif} program to figure out the platform
+use the [EMOpenCLinfo] program to figure out the platform
 and device IDs for the GPU that you intend to use for indexing. In the
 current implementation, only one single GPU can be used, but the name
 list file already allows for multiple devices. If the GPU you want to
 use is part of platform 2, and is device number 4, then set
-[platid]{.sans-serif} to 2 and [devid]{.sans-serif} to 4; also, put
-[usenumd]{.sans-serif} to 1 and the first entry of
-[multidevid]{.sans-serif} to the same number as [devid]{.sans-serif}.
-The [nthreads]{.sans-serif} parameter defines how many CPU cores
+[platid] to 2 and [devid] to 4; also, put
+[usenumd] to 1 and the first entry of
+[multidevid] to the same number as [devid].
+The [nthreads] parameter defines how many CPU cores
 (threads) you want to use for the pattern computations; the GPU takes
 care of computing the pattern dot products while the threads compute
-patterns. Finally, the [numdictsingle]{.sans-serif} and
-[numexptsingle]{.sans-serif} parameters define how large the memory
+patterns. Finally, the [numdictsingle] and
+[numexptsingle] parameters define how large the memory
 chunks are that the program will send to the GPU; for optimal
 performance, this number should be a multiple of $16$. If you set these
 parameters too large, then the GPU may not have sufficient global memory
@@ -1355,18 +1348,18 @@ same value. If your pattern size is $640\times 480$, then the patterns
 will be organized as 1D vectors of length $307,200$ components each, and
 the GPU will receive two arrays of single precision floating point
 numbers ($4$ bytes each) of dimensions $307,200$ by
-[numdictsingle]{.sans-serif}. You can easily check whether or not your
+[numdictsingle]. You can easily check whether or not your
 GPU will be able to accommodate this array size.
 
 Running the Dictionary Indexing Program {#DIoutput}
 ---------------------------------------
 
-At this point we are ready to execute the [EMEBSDDI]{.sans-serif}
+At this point we are ready to execute the [EMEBSDDI]
 indexing program; simply enter the name of the program followed by the
 name of the input name list file and hit return. The program will
 provide progress updates and estimates of the time remaining until
 completion. Generally, it is a good idea to run long indexing processes
-on UNIX-type platforms in the background using [nohup]{.sans-serif}:
+on UNIX-type platforms in the background using [nohup]:
 
     $ nohup EMEBSDDI EMEBSDDI-Ni.nml > EMEBSDDI-Ni.out 2> EMEBSDDI-Ni.err &
 
@@ -1374,7 +1367,7 @@ Alternatively, one can install and run the *screen* facility. Both these
 packages allow for the user to log out of the account (close the
 terminal) without interrupting the execution. It is possible to have the
 program send out an email or Slack message when the run has ended; see
-the [Package Configuration]{.sans-serif} wiki help page on the main
+the [Package Configuration] wiki help page on the main
 source code repository for details. For serial sectioning experiments,
 where many individual slices need to be indexed, one can script the
 indexing process using Python, MatLab, or any other scripting language;
@@ -1382,16 +1375,16 @@ in that case, the script should generate the name list input files, and
 spawn the shell command to execute the indexing program.
 
 Indexing the tutorial data sets produces six HDF5 output files as well
-as [.ctf]{.sans-serif} and [.ang]{.sans-serif} files that can be
+as [.ctf] and [.ang] files that can be
 downloaded as part of the Supplementary Material. The dot product HDF5
 files contain many data items that are described in a bit more detail in
-the Supplementary Material, section SM--2. The [.ctf]{.sans-serif} and
-[.ang]{.sans-serif} files created by the indexing program can be read by
+the Supplementary Material, section SM--2. The [.ctf] and
+[.ang] files created by the indexing program can be read by
 the regular vendor software, so that the standard operations on
 orientation data sets can also be carried out on the results of the
 dictionary indexing runs. A utility program is provided to extract five
 different maps from the dot product HDF5 file. The program
-[EMdpextract]{.sans-serif} takes a dot product HDF5 file as input and
+[EMdpextract] takes a dot product HDF5 file as input and
 generates, in a separate folder, a confidence index (CI) map, an image
 quality (IQ) map, an average dot product (ADP) map, kernel average
 misorientation (KAM) map (without an angular threshold) and an
@@ -1403,7 +1396,7 @@ all other data sets as well as inverse pole figure (IPF) maps are
 available as Supplementary Material.
 
 ![Maps extracted from the dot product HDF5 file for the Ni superalloy
-data set using the [EMdpextract]{.sans-serif} program. The maps are the
+data set using the [EMdpextract] program. The maps are the
 average dot product map (ADP), the image quality map (IQ), the
 confidence index map (CI), and the orientation similarity map
 (OSM).[]{label="fig:maps"}](maps){#fig:maps width="\\textwidth"}
@@ -1429,7 +1422,7 @@ orientations by allowing each orientation to deviate from the discrete
 grid points. This can be done by means of a grid that is repeatedly
 (hierarchically) refined, or by a numerical minimization.
 
-The [EMFitOrientation]{.sans-serif} program takes the following name
+The [EMFitOrientation] program takes the following name
 list as input:
 
     &RefineOrientations
@@ -1474,23 +1467,23 @@ list as input:
     ! ===================================
      /
 
-The program can operate in a hierarchical refinement [SUB]{.sans-serif}
-mode, in which the cubochoric grid is [niter]{.sans-serif} times
-step-wise refined by a factor of two, or a minimizing [FIT]{.sans-serif}
+The program can operate in a hierarchical refinement [SUB]
+mode, in which the cubochoric grid is [niter] times
+step-wise refined by a factor of two, or a minimizing [FIT]
 mode, in which the highest dot product is sought inside a box of edge
-length $2\times$*step* in homochoric space. If [matchdepth]{.sans-serif}
+length $2\times$*step* in homochoric space. If [matchdepth]
 is set to $1$, then only the best match from the dictionary indexing is
 refined; if necessary, the next best $N$ matches can be refined by
-setting [matchdepth]{.sans-serif} to $N+1$. Finally, for some structures
+setting [matchdepth] to $N+1$. Finally, for some structures
 multiple orientations can produce EBSD patterns that are very similar
 (pseudo-symmetry); by defining the rotations that connect
-pseudo-symmetric orientations in the [PSvariantfile]{.sans-serif},
+pseudo-symmetric orientations in the [PSvariantfile],
 either in axis-angle pair format or as an Euler angle triplet, the
 program can be made to refine the dot product for all potential
 pseudo-symmetric orientations. The refinement program adds data sets to
 the dot product file generated by the dictionary indexing program
-([EMEBSDDI]{.sans-serif}), and, optionally, generates an
-[.ang]{.sans-serif} or [.ctf]{.sans-serif} file that can be read by the
+([EMEBSDDI]), and, optionally, generates an
+[.ang] or [.ctf] file that can be read by the
 vendor software for further analysis.
 
 ![$[001]$ Inverse pole figure maps extracted from the dot product HDF5
