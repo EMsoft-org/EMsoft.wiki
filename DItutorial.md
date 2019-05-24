@@ -13,7 +13,7 @@ This document is an edited MarkDown version of an article published in *Integrat
 
 
 1. What is Dictionary Indexing?
-===============================
+-------------------------------
 
 The identification of features in diffraction patterns and relating them
 to the crystal lattice that gave rise to the pattern is commonly known
@@ -151,7 +151,7 @@ indexing process works, and we welcome feedback on all aspects of this
 process.
 
 2. General Implementation Notes
-===============================
+-------------------------------
 
 Dictionary indexing requires the creation of a pattern dictionary,
 either prior to the indexing run, or on-the-fly. EBSD patterns are
@@ -166,7 +166,7 @@ source code.
 
 Consider an experimental data set consisting of
 $N_e = N^{\text{ROI}}_h \times N^{\text{ROI}}_v$ sampling points in the
-form of EBSD patterns (ROI stands for Region of Interest). Each
+form of EBSD patterns (ROI stands for *Region of Interest*). Each
 individual pattern has dimensions $N^p_x\times N^p_y$ pixels before
 binning. The intensity in each pixel $(i,j)$ of experimental pattern
 $(m,n)$ ($m\in[1\ldots N^{\text{ROI}}_h]$ and
@@ -177,8 +177,7 @@ or $16$ are commonly available values. For convenience, we will label
 the experimental patterns with a single index $q=(n-1)N^{ROI}_h+m$ as
 $E_{m,n}(i,j) \rightarrow E_q(i,j)$. The dictionary patterns are
 generated using the forward model described in
-section [4](#preparations){reference-type="ref"
-reference="preparations"}, and are represented by the intensities
+section 4, and are represented by the intensities
 $D_{p}(i,j)$, where the index $p$ corresponds to different crystal
 orientations: $p\in[1\ldots N_d]$, with $N_d$ the number of patterns in
 the dictionary.
@@ -197,7 +196,7 @@ arbitrary dimension, so that two $N$-dimensional unit vectors are
 similar when the angle $\theta$ is small. In the DI approach, this very
 basic and simple principle is used to compare each experimental pattern,
 $\hat{\mathbf{e}}_q$, against all dictionary patterns,
-$\hat{\mathbf{d}}_p$, by computing a vector $\bm{\delta}_q$ containing
+$\hat{\mathbf{d}}_p$, by computing a vector $\delta_q$ containing
 all possible dot products $\delta_{q,p}$:
 $$\delta_{q,p} = \hat{\mathbf{e}}_q\cdot \hat{\mathbf{d}}_p,\quad (p\in[1\ldots N_d])$$
 and then ranking the values from large to small. The top dot product
@@ -224,7 +223,7 @@ length $N^p_x\times N^p_y$ becomes numerically challenging, even in a
 multi-core implementation. A Graphical Processing Unit (GPU) has a
 significantly larger number of cores than a typical workstation, and
 those cores are well suited for dot product computations. Hence, the
-[EMsoft]{.sans-serif} implementation of dictionary indexing is a hybrid
+*EMsoft* implementation of dictionary indexing is a hybrid
 implementation, using the OpenMP framework to compute dictionary
 patterns in parallel on multiple CPU cores, and the OpenCL framework to
 compute dot products on the GPU; the current implementation employs only
@@ -249,21 +248,21 @@ by the quality and accuracy of the resulting orientation maps, in
 particular on "difficult samples" for which the traditional HI approach
 mostly fails.
 
-Obtaining the Code/Executables {#code}
-------------------------------
+2.2 Obtaining the Code/Executables
+----------------------------------
 
 Detailed information on how to install and compile the source code
 repositories, or how to obtain executables from a nightly build site,
 can be found in the Supplementary Material to this paper, in section
 SM-1.
 
-Running the Code {#run}
-----------------
+2.3 Running the Code
+--------------------
 
-Each [EMsoft]{.sans-serif} program has the same high level source code
+Each *EMsoft* program has the same high level source code
 structure, and is called (from the command line) in the same way. If
-[EMprogram]{.sans-serif} represents a program name (for instance
-[EMEBSD]{.sans-serif}), then the following command line options can be
+*EMprogram* represents a program name (for instance
+*EMEBSD*), then the following command line options can be
 used:
 
         EMprogram [-h] [-t] [file.nml]
@@ -271,30 +270,30 @@ used:
 The arguments between square brackets are optional, and are defined as
 follows:
 
--   [-h]{.sans-serif}: (h=help) this argument causes the program to
+-   [-h]: (h=help) this argument causes the program to
     display a list of all available command line arguments and their
     meaning. The program will quit after printing the help message.
 
--   [-t]{.sans-serif}: (t=template) this argument causes the program to
+-   [-t]: (t=template) this argument causes the program to
     create template files for all the name list input files used by the
     program. For each name-value entry in the template file, a comment
     line is inserted with a brief explanation of the variable and its
     units, if appropriate. The user can then copy the template file to a
-    new file with the name list ([.nml]{.sans-serif}) extension and edit
+    new file with the name list ([.nml]) extension and edit
     the file with a regular text editor. The program will quit after
     generating the template files. Each template file contains the
     default values for each available parameter.
 
--   [file.nml]{.sans-serif}: the main name list file to be used by the
+-   [file.nml]: the main name list file to be used by the
     program. If no name is present, then the default file name
-    [EMprogram.nml]{.sans-serif} will be used. If the provided name list
+    *EMprogram.nml* will be used. If the provided name list
     file does not exist, the program will report an error and abort.
 
 Note that there is a series of utility programs that do not follow this
 convention; these program instead take regular command-line input.
 
-[EMsoft]{.sans-serif} EBSD coordinate systems {#frames}
----------------------------------------------
+2.4 *EMsoft* EBSD coordinate systems
+------------------------------------
 
 Orientation determination requires a careful definition of all the
 relevant reference frames. In the case of EBSD, the important reference
@@ -320,13 +319,13 @@ for Crystallography, Volume A* [Itc1996a]): $$\begin{aligned}
     \mathbf{e}^c_y &= \mathbf{e}^c_z\times\mathbf{e}^c_x;\\
     \mathbf{e}^c_z &= \frac{\mathbf{c}^{\ast}}{\vert\mathbf{c}^{\ast}\vert},\end{aligned}$$
 where $\mathbf{a}$ is a Bravais lattice vector and $\mathbf{c}^{\ast}$ a
-reciprocal lattice vector. The [EMsoft]{.sans-serif} package uses this
+reciprocal lattice vector. The *EMsoft* package uses this
 reference frame to describe crystal quantities in a Cartesian frame; in
 particular, grain orientations are described with respect to this
 Cartesian crystal reference frame.
 
 ![Illustration of the reference frames involved in the
-[EMsoft]{.sans-serif} implementation of EBSD. a) shows the sample's
+*EMsoft* implementation of EBSD. a) shows the sample's
 right handed reference frame as viewed from the detector, b) the
 detector's frame as viewed from the sample, with $\delta$ the edge size
 of a pixel and c) the relationship between the two. See the text for
@@ -353,7 +352,7 @@ the stage $\mathbf{e}^m_y$ axis, and
 $\mathbf{e}^m_z\parallel\mathbf{e}^s_z=$ND.
 
 Looking at the sample from the detector, the
-[EMsoft]{.sans-serif} sample reference frame has its origin on the upper
+*EMsoft* sample reference frame has its origin on the upper
 left side of the region of interest (ROI), as shown in
 Fig. [1](#fig:frames){reference-type="ref" reference="fig:frames"}(a).
 The sampling step sizes are $\Delta x$ along TD, and $\Delta y$ along
@@ -362,7 +361,7 @@ square sampling grids of dimension $N^p_x\times N^p_y$, with
 $N^p_x = N^p_y$, are supported. The detector reference frame is shown in
 Fig. [1](#fig:frames){reference-type="ref" reference="fig:frames"}(b),
 looking at the detector from the sample position. In
-[EMsoft]{.sans-serif}, the origin is at the center of the detector, at a
+*EMsoft*, the origin is at the center of the detector, at a
 corner point between four pixels; detector pixels are assumed to be
 square with edge length $\delta$ \[$\mu$m\]. Note that the scan
 reference frame in commercial packages is typically oriented as
@@ -378,11 +377,11 @@ described in [nolze2007a], can be taken into account in the indexing
 process; they can also be corrected for afterwards, by applying the
 appropriate rotation to the entire data set.
 
-Experimental Considerations and Tutorial Data Sets {#datasets}
-==================================================
+3. Experimental Considerations and Tutorial Data Sets 
+-----------------------------------------------------
 
-Experimental Suggestions {#experimental}
-------------------------
+3.1 Experimental Suggestions 
+----------------------------
 
 To ensure a successful dictionary indexing run, this section contains a
 few tips for the microscope operator that will make the whole indexing
@@ -392,13 +391,13 @@ process go more smoothly:
     want to perform an EBSD scan; set up the proper conditions as you
     would for any other EBSD scan. Make sure that you set the software
     to a square sampling grid; hexagonal sampling grids are currently
-    not supported in [EMsoft]{.sans-serif}.
+    not supported in *EMsoft*.
 
 2.  you will need to store *all* experimental EBSD patterns on disk; it
     is not possible to perform DI analysis without those patterns.
     Depending on your EBSD system, you may be able to store the patterns
     in an open or proprietary binary format, or in HDF5 format; the
-    formats recognized by [EMsoft]{.sans-serif} are described in the
+    formats recognized by *EMsoft* are described in the
     following section.
 
 3.  before starting the scan, record a single high quality full-size
@@ -418,7 +417,7 @@ Pattern Storage Formats {#formats}
 -----------------------
 
 The dictionary indexing approach requires that all experimental EBSPs be
-stored in a file format that is accessible to [EMsoft]{.sans-serif}.
+stored in a file format that is accessible to *EMsoft*.
 Currently, the following file formats are recognized:
 
 -   [EMEBSD]{.sans-serif} HDF5 format;
@@ -433,7 +432,7 @@ Currently, the following file formats are recognized:
 
 -   MatLab-generated [Binary]{.sans-serif} format for Oxford patterns.
 
-The [EMEBSD]{.sans-serif} format is generated by [EMsoft]{.sans-serif}'s
+The [EMEBSD]{.sans-serif} format is generated by *EMsoft*'s
 [EMEBSD]{.sans-serif} program when the program is used in dictionary
 generation mode; this file is needed when static dictionary indexing is
 carried out, i.e., indexing against a pre-computed dictionary. The
@@ -442,7 +441,7 @@ binary formats in which each intensity is stored as a single byte
 ([up1]{.sans-serif}) or as a two-byte integer ([up2]{.sans-serif}); a
 short 16-byte header precedes the first pattern. Both EDAX/TSL's and
 Bruker's HDF5 formatted files are the preferred storage modes for EBSPs
-and they can both be read using various [EMsoft]{.sans-serif} programs.
+and they can both be read using various *EMsoft* programs.
 At the time of writing of this tutorial, the Oxford Aztec software does
 not offer the option to store the patterns in a single HDF5 file; the
 only option is for the user to export the patterns from a proprietary
@@ -450,7 +449,7 @@ binary format to individual image files ([.tiff]{.sans-serif} or
 [.bmp]{.sans-serif} format). The user should then employ a Matlab
 script, provided in the Supplementary Materials section, to convert the
 individual image files into a single binary data file, which can then be
-read into [EMsoft]{.sans-serif}. The user should note that most
+read into *EMsoft*. The user should note that most
 operating systems have issues when hundreds of thousands or more image
 files are stored in a single folder.
 
@@ -565,7 +564,7 @@ of information from the literature:
 
 -   *Lattice parameters:* depending on the crystal system, anywhere from
     one to six parameters may be needed. In all
-    [EMsoft]{.sans-serif} quantities are expressed, whenever possible,
+    *EMsoft* quantities are expressed, whenever possible,
     in SI based or derived units with their unit prefixes, e.g., lattice
     parameters are given in $nm$ throughout. Exceptions to this are the
     electron energies assumed to be in keV and tilt angles given in
@@ -573,7 +572,7 @@ of information from the literature:
     the comment lines in the program input files.
 
 -   *Space group number:* a number between $1$ and $230$;
-    [EMsoft]{.sans-serif} uses the International Tables for
+    *EMsoft* uses the International Tables for
     Crystallography, Volume A, for all crystallographic conventions.
     Only standard settings are available for the space groups, but some
     space groups may have two origin settings.
@@ -597,7 +596,7 @@ either from the command line calling the [EMmkxtal]{.sans-serif} program
 (either entering the input lines one by one or creating an input file
 redirecting that input to the [EMmkxtal]{.sans-serif} command via
 `$ EMmkxtal < myinputfile`), or via the [EMsoftWorkbench]{.sans-serif}
-GUI. With very few exceptions, all [EMsoft]{.sans-serif} programs make
+GUI. With very few exceptions, all *EMsoft* programs make
 use of these crystal structure files.
 
 For the examples made available with this tutorial, three crystal
@@ -631,7 +630,7 @@ the Supplementary Material):
 
 -   *orthorhombic forsterite (Fo)*: the structure data can be found in
     [smyth1973a] in the non-standard **Pbnm** space group setting;
-    since [EMsoft]{.sans-serif} only uses the standard setting for
+    since *EMsoft* only uses the standard setting for
     orthorhombic and monoclinic space groups, the lattice parameters and
     fractional coordinates need to be permuted
     $x\rightarrow z\rightarrow y\rightarrow x$ to obtain the standard
@@ -710,7 +709,7 @@ the Supplementary Material):
 Monte Carlo BSE Simulation {#MonteCarlo}
 --------------------------
 
-The forward models used in [EMsoft]{.sans-serif} for the simulation of
+The forward models used in *EMsoft* for the simulation of
 EBSD, ECP, and TKD patterns require knowledge of the energy, depth, and
 directional distributions of back scattered electrons (BSEs) for a given
 incident electron energy and sample type and orientation.
@@ -788,7 +787,7 @@ entries should be left at their default values):
 
 Note the presence of the [datapathname]{.sans-serif} prefix for the
 output file name [dataname]{.sans-serif}; this is the standard
-[EMsoft]{.sans-serif} approach for locating files with respect to a root
+*EMsoft* approach for locating files with respect to a root
 folder set with the [EMdatapathname]{.sans-serif} variable in the
 configuration file (see section SM--1.7 for details). Once the template
 file is populated with the user's input parameter and its termination is
@@ -899,7 +898,7 @@ projections in a new group in the original HDF5 file generated by the
 projections for energy bin $18$ keV are shown in
 Fig. [3](#fig:masters){reference-type="ref" reference="fig:masters"} for
 Ni (a) and forsterite (b). Note that in all
-[EMsoft]{.sans-serif} programs, the coordinate convention puts the
+*EMsoft* programs, the coordinate convention puts the
 crystallographic $\mathbf{a}$ axis pointing to the right along the
 horizontal direction, and the reciprocal $\mathbf{c}^{\ast}$ axis normal
 to the plane of the figure.
@@ -943,7 +942,7 @@ Dictionary Indexing {#DI}
 
 In this section, we describe in detail how both Ni and
 forsterite/enstatite data sets can be indexed using the
-[EMsoft]{.sans-serif} programs. We will assume that the reader has
+*EMsoft* programs. We will assume that the reader has
 already computed the master patterns and has downloaded the data files
 containing the patterns from the Supplementary Materials web site. The
 forsterite data set is formatted in the EDAX/TSL [up1]{.sans-serif}
@@ -962,7 +961,7 @@ typically be found as $(x^{\ast},y^{\ast},z^{\ast})$ in an
 [.ang]{.sans-serif} or corresponding file, can be used to start the
 geometry refinement, but the parameters must first be converted into the
 internal units $x_{\text{pc}}$, $y_{\text{pc}}$ and $L$ used by
-[EMsoft]{.sans-serif}. In principle, this conversion requires knowledge
+*EMsoft*. In principle, this conversion requires knowledge
 of the detector pixel size, $\delta$; unless a subsequent orientation
 refinement is carried out (see
 section [6](#refinement){reference-type="ref" reference="refinement"}),
@@ -990,7 +989,7 @@ with respect to the top left corner of the detector as a fraction of the
 detector width and height, respectively, for $x^{\ast}$ and $y^{\ast}$;
 the $z^{\ast}$ parameter is defined as the ratio of the detector-sample
 distance to the detector height. This results in the following
-conversion expressions to the [EMsoft]{.sans-serif} pattern center
+conversion expressions to the *EMsoft* pattern center
 coordinates: $$\begin{aligned}
         x_{\text{pc}} &=& b\, N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
         y_{\text{pc}} &=& b\, N^s_y \, (1/2 - y^{\ast});\qquad\text{(Bruker)}\\
@@ -1508,7 +1507,7 @@ Concluding Remarks {#conclusions}
 
 In this tutorial, we have described in detail the process that needs to
 be carried out to index an EBSD data set using the dictionary indexing
-approach that is part of the [EMsoft]{.sans-serif} open source package.
+approach that is part of the *EMsoft* open source package.
 The final indexing results for the data sets made available with this
 paper are shown in Fig. [7](#fig:IPFs){reference-type="ref"
 reference="fig:IPFs"} as $[001]$ inverse pole figure (IPF) maps.
@@ -1523,11 +1522,11 @@ the KiltHub data repository at Carnegie Mellon University at the
 following URL: <http://doi.org/10.1184/R1/7792505>. The ReadMe.txt file
 in this repository describes all the data sets and files in detail.
 
-The minimum [EMsoft]{.sans-serif} version needed to perform all the
+The minimum *EMsoft* version needed to perform all the
 indexing steps and regenerate the output files is version 4.2, which is
 available via the following DOI:
 <http://doi.org/10.5281/zenodo.2581285>. Finally, all
-[EMsoft]{.sans-serif}-related material and links are made available via
+*EMsoft*-related material and links are made available via
 the URL <http://vbff.materials.cmu.edu/EMsoft>.
 
 The authors would like to thank Stuart Wright, Katharina Marquardt, and
