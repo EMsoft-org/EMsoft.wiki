@@ -467,12 +467,12 @@ illustrate the robustness of the dictionary indexing technique against
 acquisition noise; all three data sets can be indexed with better than
 95% success rate using the DI approach.
 
-Voltage                                |$20$ kV         |Sample tilt        |$75.7^{\circ}$                          |
-Detector Size ($N^p_x \times N^p_y$)   |$480\times 480$ |Detector Tilt      |$10^{\circ}$          |
-Binning                                |$8\times 8$     |Pattern Center     |$(0.50726,0.73792,0.55849)$|
-Scan size ($N^{ROI}_h\times N^{ROI}_v$)|$186\times 151$ |Scan Step Size     |$1.5$ $\mu$m|
-Exposure Level                         |$90\%$          |Camera Gain        |$512,832,896$|
-Camera Exposure [msec]                 |$0.94,0.23,0.17$|Hough Indexing Rate|$99.1,\,60.2,\,19.4$|
+|Voltage                                |$20$ kV         |Sample tilt        |$75.7^{\circ}$                          |
+|Detector Size ($N^p_x \times N^p_y$)   |$480\times 480$ |Detector Tilt      |$10^{\circ}$          |
+|Binning                                |$8\times 8$     |Pattern Center     |$(0.50726,0.73792,0.55849)$|
+|Scan size ($N^{ROI}_h\times N^{ROI}_v$)|$186\times 151$ |Scan Step Size     |$1.5$ $\mu$m|
+|Exposure Level                         |$90\%$          |Camera Gain        |$512,832,896$|
+|Camera Exposure [msec]                 |$0.94,0.23,0.17$|Hough Indexing Rate|$99.1,\,60.2,\,19.4$|
 
 **Table 1:** Acquisition parameters for the Ni data sets accompanying this
   tutorial paper; for the bottom three entries, three numbers are
