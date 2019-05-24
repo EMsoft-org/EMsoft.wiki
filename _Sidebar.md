@@ -76,6 +76,7 @@
 5. [[ECCI Example]]
 6. [[CBED Example]]
 7. [[Dictionary Indexing Example]]
+8. [[DItutorial]]
 
 **Information for Developers**
 
