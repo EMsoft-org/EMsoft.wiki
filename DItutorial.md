@@ -467,6 +467,8 @@ illustrate the robustness of the dictionary indexing technique against
 acquisition noise; all three data sets can be indexed with better than
 95% success rate using the DI approach.
 
+|                                       |                |                   |                             |
+|--------------------------------|----------------|-------------------|----------------------------------------|
 |Voltage                                |$20$ kV         |Sample tilt        |$75.7^{\circ}$                          |
 |Detector Size ($N^p_x \times N^p_y$)   |$480\times 480$ |Detector Tilt      |$10^{\circ}$          |
 |Binning                                |$8\times 8$     |Pattern Center     |$(0.50726,0.73792,0.55849)$|
