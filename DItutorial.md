@@ -467,14 +467,14 @@ illustrate the robustness of the dictionary indexing technique against
 acquisition noise; all three data sets can be indexed with better than
 95% success rate using the DI approach.
 
-|                                       |                |                   |                             |
-|--------------------------------|----------------|-------------------|----------------------------------------|
-|Voltage                                |20 kV         |Sample tilt        |75.7°                          |
-|Detector Size ($N^p_x \times N^p_y$)   |480x480 |Detector Tilt      |10°          |
-|Binning                                |8x8     |Pattern Center     |(0.50726,0.73792,0.55849)|
-|Scan size ($N^{ROI}_h\times N^{ROI}_v$)|186x151 |Scan Step Size     |1.5 micron|
-|Exposure Level                         |90\%          |Camera Gain        |512,832,896|
-|Camera Exposure [msec]                 |0.94,0.23,0.17|Hough Indexing Rate|99.1,60.2,19.4|
+|  Parameter |  Value(s)  |  Parameter  | Value(s)  |
+|---|----|----|---|
+|Voltage|20 kV|Sample tilt|75.7°|
+|Detector Size |480x480|Detector Tilt|10°|
+|Binning|8x8|Pattern Center|(0.50726,0.73792,0.55849)|
+|Scan size |186x151|Scan Step Size|1.5 micron|
+|Exposure Level|90%|Camera Gain|512,832,896|
+|Camera Exposure [msec]|0.94,0.23,0.17|Hough Indexing Rate|99.1,60.2,19.4|
 
 **Table 1:** Acquisition parameters for the Ni data sets accompanying this
   tutorial paper; for the bottom three entries, three numbers are
@@ -482,62 +482,59 @@ acquisition noise; all three data sets can be indexed with better than
   (in the order Scan 1, Scan 6, Scan 4).
 
 
-### Orthorhombic forsterite {#forsterite}
+### Orthorhombic forsterite
 
 The forsterite data set was acquired on a Quanta 200 SEM equipped with a
 Hikari camera using the EDAX/TSL OIM acquisition software. The patterns
-were acquired in the binary [up1] format, along with an
-[.ang] file containing several of the acquisition
+were acquired in the binary up1 format, along with an
+.ang file containing several of the acquisition
 parameters as well as the results from the Hough-based indexing
 algorithm. The relevant parameters are listed in
-Table [\[tb:Foparameters\]](#tb:Foparameters){reference-type="ref"
-reference="tb:Foparameters"}. The individual patterns were then
-aggregated in a single [Binary] [.data] data
+Table 2. The individual patterns were then
+aggregated in a single data
 set using a Matlab script.
 
-  ----------------------------------------- ----------------- ---------------- ------------------------------
-  Voltage                                   $20$ kV           Sample tilt      $70.0^{\circ}$
-  Detector Size ($N^p_x \times N^p_y$)      $488\times 488$   Detector Tilt    $10^{\circ}$
-  Binning                                   $8\times 8$       Pattern Center   $(0.4782,\,0.7982,\,0.6895)$
-  Scan size ($N^{ROI}_h\times N^{ROI}_v$)   $400\times 401$   Scan Step Size   $1.0$ $\mu$m
-  ----------------------------------------- ----------------- ---------------- ------------------------------
+|  Parameter |  Value  |  Parameter  | Value  |
+|---|----|----|---|
+|Voltage|20 kV|Sample tilt|70.0°|
+|Detector Size |488x488|Detector Tilt|10°|
+|Binning|8x8|Pattern Center|(0.4782,0.7982,0.6895)|
+|Scan size |400x401|Scan Step Size|1.0 micron|
 
-  : Acquisition parameters for the forsterite/enstatite data set
-  accompanying this tutorial paper.[]{label="tb:Foparameters"}
+**Table 2:**  Acquisition parameters for the forsterite/enstatite data set
+  accompanying this tutorial paper.
 
-### Nickel-base superalloy  {#SuperNi}
+### Nickel-base superalloy
 
 The third data set made available with this paper is a single slice
-(slice number $434$) from a larger $1,000$-slice data set acquired at
+(slice number 434) from a larger 1,000-slice data set acquired at
 the Air Force Research Laboratory (WPAFB, Dayton, OH) on a Nickel-base
 superalloy using a Tescan SEM equipped with the Bruker EBSD package;
 acquisition parameters are listed in
-Table [\[tb:SuperNiparameters\]](#tb:SuperNiparameters){reference-type="ref"
-reference="tb:SuperNiparameters"}. The serial sectioning data set was
+Table 3.  The serial sectioning data set was
 acquired on an automated robot-controlled sectioning implementation
 [uchic2012a]. Note that the indexing algorithm can not distinguish
 between the $\gamma$ and $\gamma'$ phases; hence, the indexing is
 carried out with respect to the disordered fcc structure.
 
-  ----------------------------------------- ----------------- ---------------- ------------------------------
-  Voltage                                   $20$ kV           Sample tilt      $70.0^{\circ}$
-  Detector Size ($N^p_x \times N^p_y$)      $60\times 80$     Detector Tilt    $-1.3^{\circ}$
-  Binning                                   $1\times 1$       Pattern Center   $(0.4991,\,0.4729,\,0.6698)$
-  Scan size ($N^{ROI}_h\times N^{ROI}_v$)   $600\times 600$   Scan Step Size   $1.0$ $\mu$m
-  ----------------------------------------- ----------------- ---------------- ------------------------------
+|  Parameter |  Value  |  Parameter  | Value  |
+|---|----|----|---|
+|Voltage|20 kV|Sample tilt|70.0°|
+|Detector Size |80x60|Detector Tilt|-1.3°|
+|Binning|1x1|Pattern Center|(0.4991,0.4729,0.6698)|
+|Scan size |600x600|Scan Step Size|1.0 micron|
 
-  : Acquisition parameters for the Nickel based superalloy data set
-  accompanying this tutorial paper.[]{label="tb:SuperNiparameters"}
+**Table 3:**  Acquisition parameters for the Nickel based superalloy data set accompanying this tutorial paper.
 
-Preparatory Steps {#preparations}
-=================
+4. Preparatory Steps 
+--------------------
 
 Before the DI algorithm can be applied to experimental data, a number of
 computations must be performed. In this section, we describe a general
 approach that should be followed in order to correctly set up the
 necessary input files.
 
-Crystal Structure File {#structures}
+4.1 Crystal Structure File
 ----------------------
 
 To generate a crystal structure input file (an HDF5 file with default
