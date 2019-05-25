@@ -1308,7 +1308,7 @@ which all the dictionary patterns are computed.
 
 This final block controls the computational resources. In its present
 form, dictionary indexing requires a GPU (graphical processing unit);
-use the [EMOpenCLinfo] program to figure out the platform
+use the *EMOpenCLinfo* program to figure out the platform
 and device IDs for the GPU that you intend to use for indexing. In the
 current implementation, only one single GPU can be used, but the name
 list file already allows for multiple devices. If the GPU you want to
@@ -1322,21 +1322,21 @@ care of computing the pattern dot products while the threads compute
 patterns. Finally, the [numdictsingle] and
 [numexptsingle] parameters define how large the memory
 chunks are that the program will send to the GPU; for optimal
-performance, this number should be a multiple of $16$. If you set these
+performance, this number should be a multiple of 16. If you set these
 parameters too large, then the GPU may not have sufficient global memory
 to perform the computations, and the program will likely abort with an
 error message. It is suggested that you keep both numbers set to the
-same value. If your pattern size is $640\times 480$, then the patterns
-will be organized as 1D vectors of length $307,200$ components each, and
+same value. If your pattern size is 640x480, then the patterns
+will be organized as 1D vectors of length 307,200 components each, and
 the GPU will receive two arrays of single precision floating point
-numbers ($4$ bytes each) of dimensions $307,200$ by
+numbers (4 bytes each) of dimensions 307,200 by
 [numdictsingle]. You can easily check whether or not your
 GPU will be able to accommodate this array size.
 
-Running the Dictionary Indexing Program {#DIoutput}
----------------------------------------
+5.4 Running the Dictionary Indexing Program
+-------------------------------------------
 
-At this point we are ready to execute the [EMEBSDDI]
+At this point we are ready to execute the *EMEBSDDI*
 indexing program; simply enter the name of the program followed by the
 name of the input name list file and hit return. The program will
 provide progress updates and estimates of the time remaining until
@@ -1360,31 +1360,29 @@ Indexing the tutorial data sets produces six HDF5 output files as well
 as [.ctf] and [.ang] files that can be
 downloaded as part of the Supplementary Material. The dot product HDF5
 files contain many data items that are described in a bit more detail in
-the Supplementary Material, section SM--2. The [.ctf] and
+the Supplementary Material, section SM-2. The [.ctf] and
 [.ang] files created by the indexing program can be read by
 the regular vendor software, so that the standard operations on
 orientation data sets can also be carried out on the results of the
 dictionary indexing runs. A utility program is provided to extract five
 different maps from the dot product HDF5 file. The program
-[EMdpextract] takes a dot product HDF5 file as input and
+*EMdpextract* takes a dot product HDF5 file as input and
 generates, in a separate folder, a confidence index (CI) map, an image
 quality (IQ) map, an average dot product (ADP) map, kernel average
 misorientation (KAM) map (without an angular threshold) and an
 orientation similarity (OS) map. For the definitions of these maps we
 refer the interested reader to reference [degraef2017e].
-Fig. [6](#fig:maps){reference-type="ref" reference="fig:maps"} shows the
-ADP, IQ, CI, and OSM maps for the Nickel superalloy data set. Maps for
-all other data sets as well as inverse pole figure (IPF) maps are
-available as Supplementary Material.
+Fig. 6 shows the ADP, IQ, CI, and OSM maps for the Nickel superalloy data set. Maps for all other data sets as well as inverse pole figure (IPF) maps are available as Supplementary Material.
 
-![Maps extracted from the dot product HDF5 file for the Ni superalloy
-data set using the [EMdpextract] program. The maps are the
+![Figure 6](images/DI6.jpeg)
+
+**Figure 6:** Maps extracted from the dot product HDF5 file for the Ni superalloy data set using the [EMdpextract] program. The maps are the
 average dot product map (ADP), the image quality map (IQ), the
 confidence index map (CI), and the orientation similarity map
-(OSM).[]{label="fig:maps"}](maps){#fig:maps width="\\textwidth"}
+(OSM).
 
-Orientation Refinement {#refinement}
-======================
+# 6 Orientation Refinement
+--------------------------
 
 The DI implementation makes use of a discrete grid of orientations to
 compute the dictionary patterns. Since the true orientation for a
@@ -1394,17 +1392,17 @@ with each indexing run. The average semi-distance between neighboring
 orientation grid points is a reasonable estimate for the angular
 accuracy; for a cubochoric sampling parameter of $N=100$, the average
 angular step size in degrees can be parameterized as:
-$$\langle\Delta \theta\rangle = 0.03732 + \frac{131.97049}{N}.$$ The
-estimated orientation accuracy, $\theta_a$, is then half of this value,
-or $0.686^{\circ}$ for $N=100$; in other words, the difference between
+$$\langle\Delta \theta\rangle = 0.03732 + \frac{131.97049}{N}.$$ 
+The estimated orientation accuracy, $\theta_a$, is then half of this value,
+or 0.686° for $N=100$; in other words, the difference between
 the true orientation and the measured orientation, when expressed as a
-misorientation angle, lies generally between $0^{\circ}$ and $\theta_a$.
+misorientation angle, lies generally between 0° and $\theta_a$.
 This value can be improved upon by performing a refinement of the
 orientations by allowing each orientation to deviate from the discrete
 grid points. This can be done by means of a grid that is repeatedly
 (hierarchically) refined, or by a numerical minimization.
 
-The [EMFitOrientation] program takes the following name
+The *EMFitOrientation* program takes the following name
 list as input:
 
     &RefineOrientations
@@ -1464,28 +1462,25 @@ either in axis-angle pair format or as an Euler angle triplet, the
 program can be made to refine the dot product for all potential
 pseudo-symmetric orientations. The refinement program adds data sets to
 the dot product file generated by the dictionary indexing program
-([EMEBSDDI]), and, optionally, generates an
-[.ang] or [.ctf] file that can be read by the
-vendor software for further analysis.
+(*EMEBSDDI*), and, optionally, generates an [.ang] or [.ctf] file that can be read by the vendor software for further analysis.
 
-![$[001]$ Inverse pole figure maps extracted from the dot product HDF5
-files for the Ni-1 (a), Ni-4 (b), Ni-6 (c), forsterite (d) and
+![Figure 7](images/DI7.jpeg)
+
+**Figure 7:** $[001]$ Inverse pole figure maps extracted from the dot product HDF5 files for the Ni-1 (a), Ni-4 (b), Ni-6 (c), forsterite (d) and
 Ni-superalloy (e) data sets, along with the stereographic triangle color
 legends for cubic and orthorhombic crystal symmetry. All maps are shown
-at their true pixel size ($186\times 151$ for (a-c), $400\times 401$ for
-(d), and $600\times 600$ for (e); actual pixel sizes are $1.5$ $\mu$m
-for (a-c), and $1.0$ $\mu$m for (d) and
-(e)).[]{label="fig:IPFs"}](IPFs){#fig:IPFs width="\\textwidth"}
+at their true pixel size (186x151 for (a-c), 400x401 for
+(d), and 600x600 for (e); actual pixel sizes are $1.5$ micron
+for (a-c), and $1.0$ micron for (d) and (e)).
 
-Concluding Remarks {#conclusions}
-==================
+# 7 Concluding Remarks
+----------------------
 
 In this tutorial, we have described in detail the process that needs to
 be carried out to index an EBSD data set using the dictionary indexing
 approach that is part of the *EMsoft* open source package.
 The final indexing results for the data sets made available with this
-paper are shown in Fig. [7](#fig:IPFs){reference-type="ref"
-reference="fig:IPFs"} as $[001]$ inverse pole figure (IPF) maps.
+paper are shown in Fig. 7 as $[001]$ inverse pole figure (IPF) maps.
 Additional maps can be extracted from the dot product HDF5 files, and
 the standard vendor software can be used to explore the .ang and .ctf
 output files generated by the indexing and refinement programs.
@@ -1504,6 +1499,8 @@ available via the following DOI:
 *EMsoft*-related material and links are made available via
 the URL <http://vbff.materials.cmu.edu/EMsoft>.
 
+### Acknowledgments
+
 The authors would like to thank Stuart Wright, Katharina Marquardt, and
 Michael Uchic for making experimental data sets available and allowing
 us to make them publicly accessible. We would like to thank Melanie
@@ -1513,7 +1510,7 @@ acknowledge funding from a DoD Vannevar-Bush Faculty Fellowship (\#
 N00014-16-1-2821) as well as the computational facilities of the
 Materials Characterization Facility at CMU under grant \# MCF-677785.
 
-10 urlstyle
+### References
 
 Burch, M.J., Fancher, C.M., Patala, S., De Graef, M., Dickey, E.C.:
 Mapping 180$^{\circ}$ polar domains using electron backscatter
