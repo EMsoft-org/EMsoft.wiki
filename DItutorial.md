@@ -375,8 +375,8 @@ described in [nolze2007a], can be taken into account in the indexing
 process; they can also be corrected for afterwards, by applying the
 appropriate rotation to the entire data set.
 
-3. Experimental Considerations and Tutorial Data Sets 
------------------------------------------------------
+# 3. Experimental Considerations and Tutorial Data Sets 
+-------------------------------------------------------
 
 3.1 Experimental Suggestions 
 ----------------------------
@@ -526,8 +526,8 @@ carried out with respect to the disordered fcc structure.
 
 **Table 3:**  Acquisition parameters for the Nickel based superalloy data set accompanying this tutorial paper.
 
-4. Preparatory Steps 
---------------------
+# 4. Preparatory Steps 
+----------------------
 
 Before the DI algorithm can be applied to experimental data, a number of
 computations must be performed. In this section, we describe a general
@@ -538,31 +538,31 @@ necessary input files.
 ----------------------
 
 To generate a crystal structure input file (an HDF5 file with default
-extension [.xtal]), the user will need the following pieces
+extension .xtal), the user will need the following pieces
 of information from the literature:
 
 -   *Chemical formula or compound/mineral name:* this may be useful to
     generate the filename; e.g., one could use the filename
-    [Ni3Al.xtal] for the $L1_2$ $\gamma'$ structure in
-    superalloys, [cpx.xtal] for the monoclinic
-    clinopyroxene structure, and [Nd-garnet.xtal] for a
+    Ni3Al.xtal for the $L1_2$ $\gamma'$ structure in
+    superalloys, cpx.xtal for the monoclinic
+    clinopyroxene structure, and Nd-garnet.xtal for a
     neodyium-containing garnet structure.
 
 -   *Crystal system:* cubic, tetragonal, hexagonal, orthorhombic,
     rhombohedral, monoclinic or anorthic (triclinic). For the trigonal
     system, the user is offered both the rhombohedral and hexagonal
-    settings.
+    settings; the hexagonal setting is preferred by most *EMsoft* programs.
 
 -   *Lattice parameters:* depending on the crystal system, anywhere from
     one to six parameters may be needed. In all
-    *EMsoft* quantities are expressed, whenever possible,
+    *EMsoft* programs, quantities are expressed, whenever possible,
     in SI based or derived units with their unit prefixes, e.g., lattice
-    parameters are given in $nm$ throughout. Exceptions to this are the
+    parameters are given in nm throughout. Exceptions to this are the
     electron energies assumed to be in keV and tilt angles given in
     degrees. All input parameters have their units explicitly stated in
     the comment lines in the program input files.
 
--   *Space group number:* a number between $1$ and $230$;
+-   *Space group number:* a number between 1 and 230;
     *EMsoft* uses the International Tables for
     Crystallography, Volume A, for all crystallographic conventions.
     Only standard settings are available for the space groups, but some
@@ -572,23 +572,24 @@ of information from the literature:
     of fractional coordinates is needed; optionally, coordinates can be
     entered as Wyckoff positions.
 
--   *Site occupation parameters:* in the range \[0...1\], these
+-   *Site occupation parameters:* in the range [0..1], these
     parameters describe the occupation of each lattice site. Generally,
-    those numbers are set to $1.0$.
+    those numbers are set to 1.0.
 
 -   *Debye-Waller factors:* for each atom in the asymmetric unit, the
     isotropic Debye-Waller factor is needed in units of nm$^2$. If this
     factor is not known for the user's material, then one can assign a
     reasonable default value; experience has shown that a value in the
-    range $[0.004\ldots 0.006]$ is almost always a reasonable choice..
+    range [0.004..0.006] is almost always a reasonable choice..
 
 The structure information is stored in HDF5 format and can be created
-either from the command line calling the [EMmkxtal] program
-(either entering the input lines one by one or creating an input file
-redirecting that input to the [EMmkxtal] command via
-`$ EMmkxtal < myinputfile`), or via the [EMsoftWorkbench]
-GUI. With very few exceptions, all *EMsoft* programs make
-use of these crystal structure files.
+either from the command line calling the *EMmkxtal* program,
+either entering the input lines one by one or creating an input file
+redirecting that input to the *EMmkxtal* command via
+
+`$ EMmkxtal < myinputfile`, 
+
+or via the *EMsoftWorkbench* GUI. With very few exceptions, all *EMsoft* programs make use of these crystal structure files.
 
 For the examples made available with this tutorial, three crystal
 structure files need to be created (they are made available as part of
@@ -596,31 +597,31 @@ the Supplementary Material):
 
 -   *fcc Nickel (Ni)*: this structure file is easily generated with just
     a few key strokes. Taking data from Pearson's Handbook
-    [pearson1997a], and the room temperature Debye-Waller factor from
-    [peng1996a]:
+    [pearson1997], and the room temperature Debye-Waller factor from
+    [peng1996]:
 
     -   Crystal System: 1 (cubic)
 
-    -   Lattice Parameter: $a=0.35236$ nm
+    -   Lattice Parameter: a=0.35236 nm
 
     -   Space Group: 225
 
     -   Atomic number: 28
 
-    -   Atom position, site occupation parameter, Debye-Waller factor:\
-        $0,0,0,1.0,0.0035$ (nm$^2$)
+    -   Atom position, site occupation parameter, Debye-Waller factor:
+        0,0,0,1.0,0.0035 (nm$^2$)
 
     -   Output file name: Ni.xtal
 
     -   Source: 'Pearson"s Handbook; Peng et al. 1996'
 
-    Note that the [Source] parameter is a string and should
+    Note that the Source parameter is a string and should
     be surrounded by single quotes when entered by the user. If a single
     quote is needed inside the string, it should be preceded by an
     escaping quote.
 
 -   *orthorhombic forsterite (Fo)*: the structure data can be found in
-    [smyth1973a] in the non-standard **Pbnm** space group setting;
+    [smyth1973] in the non-standard **Pbnm** space group setting;
     since *EMsoft* only uses the standard setting for
     orthorhombic and monoclinic space groups, the lattice parameters and
     fractional coordinates need to be permuted
@@ -629,76 +630,73 @@ the Supplementary Material):
 
     -   Crystal System: 3 (orthorhombic)
 
-    -   Lattice Parameters: $a=1.0207$ nm, $b=0.5980$ nm, $c=0.4756$ nm
+    -   Lattice Parameters: a=1.0207 nm, b=0.5980 nm, c=0.4756 nm
 
     -   Space Group: 62
 
     -   Atom position, site occupation parameter, Debye-Waller factor:
-        see
-        Table [\[tb:forsterite\]](#tb:forsterite){reference-type="ref"
-        reference="tb:forsterite"}; the table also contains the Wyckoff
-        positions since the [EMmkxtal] program can be
+        see Table 4; the table also contains the Wyckoff
+        positions since the *EMmkxtal* program can be
         called with the [-w] option.
 
     -   Output file name: Fo.xtal
 
     -   Source: 'Smyth & Hazen, Amer. Mineral. (1973) 58:588-593'
 
+|Atom |  $Z$  |          (x,y,z)      |        f |   B (nm$^2$) |  Wyckoff|
+|------| -----|------------------------------|-------|----------------|---------
+|Mg    |12|    (0.0000,0.0000,0.0000)|   1.0|      0.0026 |       4a|
+|Mg    |12|    (0.2774,0.2500,0.9915)|   1.0|      0.0022 |       4c|
+|Si    |14|    (0.0940,0.2500,0.4262)|   1.0|      0.0008 |       4c|
+|O     | 8|    (0.0913,0.2500,0.7657)|   1.0|      0.0027 |       4c|
+|O     | 8|    (0.4474,0.2500,0.2215)|   1.0|      0.0024 |       4c|
+|O     | 8|    (0.1628,0.0331,0.2777)|   1.0|      0.0027 |       8d|
+
+**Table 4:** Atom types, positions, site occupations f, and Debye-Waller
+  factors B along with the Wyckoff symbols for the Mg$_2$SiO$_4$
+  forsterite structure in the **Pnma** setting
+  [smyth1973].
+
 -   *orthorhombic enstatite (En)*: structure information can be found in
-    [ghose1986a] in the **Pbca** space group setting; there is a small
+    [ghose1986] in the **Pbca** space group setting; there is a small
     amount of enstatite (Mg$_2$Si$_2$O$_6$) present in the sample used
     for this tutorial.
 
     -   Crystal System: 3 (orthorhombic)
 
-    -   Lattice Parameters: $a=1.8235$ nm, $b=0.8818$ nm, $c=0.5179$ nm
+    -   Lattice Parameters: a=1.8235 nm, b=0.8818 nm, c=0.5179 nm
 
     -   Space Group: 61
 
     -   Atom positions, site occupation parameter, Debye-Waller factor
-        and Wyckoff positions: see
-        Table [\[tb:enstatite\]](#tb:enstatite){reference-type="ref"
-        reference="tb:enstatite"}. Note that the Debye-Waller factors
-        are taken to be the average of the diagonal elements of the
-        vibration ellipsoid reported in [ghose1986a].
+        and Wyckoff positions: see Table 5. Note that the Debye-Waller factors are taken to be the average of the diagonal elements of the
+        vibration ellipsoid reported in [ghose1986].
 
     -   Output file name: En.xtal
 
     -   Source: 'Ghose et al., Z. Kristall. (1986) 176:159-175'
 
-   Atom   $Z$            $(x,y,z)$              $f$    $B$ \[nm$^2$\]   Wyckoff
-  ------ ----- ------------------------------ ------- ---------------- ---------
-    Mg    12    $(0.0000,\,0.0000,\,0.0000)$   $1.0$      $0.0026$        4a
-    Mg    12    $(0.2774,\,0.2500,\,0.9915)$   $1.0$      $0.0022$        4c
-    Si    14    $(0.0940,\,0.2500,\,0.4262)$   $1.0$      $0.0008$        4c
-    O      8    $(0.0913,\,0.2500,\,0.7657)$   $1.0$      $0.0027$        4c
-    O      8    $(0.4474,\,0.2500,\,0.2215)$   $1.0$      $0.0024$        4c
-    O      8    $(0.1628,\,0.0331,\,0.2777)$   $1.0$      $0.0027$        8d
 
-  : Atom types, positions, site occupations $f$, and Debye-Waller
-  factors $B$ along with the Wyckoff symbols for the Mg$_2$SiO$_4$
-  forsterite structure in the **Pnma** setting
-  [smyth1973a].[]{label="tb:forsterite"}
 
-   Atom   $Z$            $(x,y,z)$              $f$    $B$ \[nm$^2$\]   Wyckoff
-  ------ ----- ------------------------------ ------- ---------------- ---------
-    Mg    12    $(0.3758,\,0.6539,\,0.8658)$   $1.0$     $0.00478$        8c
-    Mg    12    $(0.3768,\,0.4869,\,0.3588)$   $1.0$     $0.00669$        8c
-    Si    14    $(0.2717,\,0.3417,\,0.0503)$   $1.0$     $0.00340$        8c
-    Si    14    $(0.4736,\,0.3373,\,0.7983)$   $1.0$     $0.00335$        8c
-    O      8    $(0.1835,\,0.3401,\,0.0347)$   $1.0$     $0.00472$        8c
-    O      8    $(0.5623,\,0.3403,\,0.8002)$   $1.0$     $0.00479$        8c
-    O      8    $(0.3109,\,0.5025,\,0.0432)$   $1.0$     $0.00578$        8c
-    O      8    $(0.4328,\,0.4829,\,0.6891)$   $1.0$     $0.00580$        8c
-    O      8    $(0.3032,\,0.2226,\,0.8320)$   $1.0$     $0.00575$        8c
-    O      8    $(0.4476,\,0.1951,\,0.6036)$   $1.0$     $0.00544$        8c
+|Atom |  $Z$  |          (x,y,z)      |        f |   B (nm$^2$) |  Wyckoff|
+|------| -----|------------------------------|-------|----------------|---------
+|Mg    |12|    (0.3758,0.6539,0.8658)|   1.0|     0.00478|        8c|
+|Mg    |12|    (0.3768,0.4869,0.3588)|   1.0|     0.00669|        8c|
+|Si    |14|    (0.2717,0.3417,0.0503)|   1.0|     0.00340|        8c|
+|Si    |14|    (0.4736,0.3373,0.7983)|   1.0|     0.00335|        8c|
+|O     | 8|    (0.1835,0.3401,0.0347)|   1.0|     0.00472|        8c|
+|O     | 8|    (0.5623,0.3403,0.8002)|   1.0|     0.00479|        8c|
+|O     | 8|    (0.3109,0.5025,0.0432)|   1.0|     0.00578|        8c|
+|O     | 8|    (0.4328,0.4829,0.6891)|   1.0|     0.00580|        8c|
+|O     | 8|    (0.3032,0.2226,0.8320)|   1.0|     0.00575|        8c|
+|O     | 8|    (0.4476,0.1951,0.6036)|   1.0|     0.00544|        8c|
 
-  : Atom types, positions, site occupations $f$, and Debye-Waller
-  factors $B$ along with the Wyckoff symbols for the Mg$_2$Si$_2$O$_6$
-  enstatite structure [ghose1986a].[]{label="tb:enstatite"}
+**Table 5:** Atom types, positions, site occupations f, and Debye-Waller
+  factors B along with the Wyckoff symbols for the Mg$_2$Si$_2$O$_6$
+  enstatite structure [ghose1986].
 
-Monte Carlo BSE Simulation {#MonteCarlo}
---------------------------
+4.2 Monte Carlo BSE Simulation 
+------------------------------
 
 The forward models used in *EMsoft* for the simulation of
 EBSD, ECP, and TKD patterns require knowledge of the energy, depth, and
@@ -708,7 +706,7 @@ incident electron energy and sample type and orientation.
 The problem of predicting these distributions correctly is a notoriously
 difficult one [eades2008]. Here we use a Monte Carlo model based on
 David Joy's implementation of Bethe's Continuous Slowing Down
-Approximation (CSDA) [joy1995a]. This approach simplifies the channels
+Approximation (CSDA) [joy1995]. This approach simplifies the channels
 of discrete inelastic scattering by a continuous sum of their effect.
 The benefit is that the computation can be faster while the downside is
 that for very small energy losses the prediction is inaccurate.
@@ -754,8 +752,8 @@ quickly loosing accuracy.
 For the examples in this paper, the name list files are identical in all
 parameters except for the crystal structure file name and the output
 file name; the sample tilt and microscope accelerating voltage are set
-to $70^{\circ}$ and $20$ keV, respectively. The name list file for the
-[EMMCOpenCL] program, obtained by calling the program with
+to 70° and 20 keV, respectively. The name list file for the
+*EMMCOpenCL* program, obtained by calling the program with
 the [-t] option, has the following relevant entries (other
 entries should be left at their default values):
 
@@ -780,37 +778,36 @@ Note the presence of the [datapathname] prefix for the
 output file name [dataname]; this is the standard
 *EMsoft* approach for locating files with respect to a root
 folder set with the [EMdatapathname] variable in the
-configuration file (see section SM--1.7 for details). Once the template
+configuration file (see section SM-1.7 for details). Once the template
 file is populated with the user's input parameter and its termination is
-changed from [.template] to [.nml] (e.g. on
-UNIX-like system `$ mv EMMCOpenCL.template myEMMCOpenCL.nml` or using
-*rename* on Windows) the [EMMCOpenCL] program can be called
-and pointed to the [.nml] input file:
+changed from .template to .nml (e.g. on
+UNIX-like system 
 
-        EMMCOpenCL path_to_nml_file/myEMMCOpenCL.nml
+`$ mv EMMCOpenCL.template myEMMCOpenCL.nml` 
 
-If the [.nml] file is not explicitly provided then the
+or using *rename* on Windows), the *EMMCOpenCL* program can be called
+and pointed to the .nml input file:
+
+`$ EMMCOpenCL path_to_nml_file/myEMMCOpenCL.nml`
+
+If the .nml file is not explicitly provided then the
 program will look for an input file with the default name
-[EMMCOpenCL.nml] file in the current directory.
+*EMMCOpenCL.nml* file in the current directory.
 
 Execution of the program with either one of these input files will
 generate an HDF5 file that contains the spatial, energy, and depth
-histograms used by the next program, [EMEBSDmaster].
-Example output for the Ni structure is shown as a stereographic
+histograms used by the next program, *EMEBSDmaster*. Example output for the Ni structure is shown as a stereographic
 projection for three different energy bins in
-Fig. [2](#fig:MCexamples){reference-type="ref"
-reference="fig:MCexamples"}; more information can be found in
-[degraef2013e].
+Fig. 2; more information can be found in [callahan2013].
 
-![Stereographic projections for Ni for energy bins (a) $12$, (b) $18$
-and (c) $20$; the numbers at top left of each projection indicate the
-maximum intensity in each plot as a percentage of the plot in (c). The
+![Figure 2](images/DI2.jpeg)
+
+**Figure 2:** Stereographic projections for Ni for energy bins (a) $12$, (b) $18$ and (c) $20$; the numbers at top left of each projection indicate the maximum intensity in each plot as a percentage of the plot in (c). The
 incident beam direction is indicated by a white dot in the upper half of
-the projections.[]{label="fig:MCexamples"}](mc-combo){#fig:MCexamples
-width="\\textwidth"}
+the projections.
 
-EBSD Master Pattern Simulation {#masterpattern}
-------------------------------
+4.3 EBSD Master Pattern Simulation
+----------------------------------
 
 The master pattern simulation is typically the most time consuming part
 of an EBSD pattern simulation sequence, but this has to be carried out
@@ -819,17 +816,17 @@ tilt angle; the master file can be reused often, regardless of the
 detector parameters.
 
 To set up the simulation parameters, add the [-t] option to
-the [EMEBSDmaster] command. This will generate two new
-files in your folder: [EMEBSDmaster.template] and
-[BetheParameters.template]. The Bethe parameters are used
+the *EMEBSDmaster* command. This will generate two new
+files in your folder: *EMEBSDmaster.template* and
+*BetheParameters.template*. The Bethe parameters are used
 to control the cut-offs for strong beams, weak beams, and beams that can
 be ignored safely in the dynamical scattering simulations. The default
-values (see [degraef2016a] for an extensive description) are
+values (see [wang2016] for an extensive description) are
 appropriate for low to middle range atomic numbers but may need to be
 increased slightly (10-20%) for heavier elements (e.g., Ag, Au, etc.).
 For a regular EBSD master pattern computation, simply leave the
 parameters at their default values and rename the file to
-[BetheParameters.nml]. The relevant Bethe parameter file
+*BetheParameters.nml*. The relevant Bethe parameter file
 contents for EBSD simulations are:
 
      &Bethelist
@@ -841,7 +838,7 @@ contents for EBSD simulations are:
      c3 = 50.0,
      /
 
-Rename the second template file to [EMEBSDmaster.nml] and
+Rename the second template file to *EMEBSDmaster.nml* and
 edit the relevant parameter values (all other parameters can be left at
 their default values):
 
@@ -862,41 +859,40 @@ The [dmin] parameter defines the smallest $d$-spacing taken
 into account in the computation of the electrostatic lattice potential
 and, hence, sets the number, $N$, of scattered beams. Since computation
 time scales with $N^3$, decreasing [dmin] will dramatically
-increase the computation time; a value of $0.05$ nm has been found to be
+increase the computation time; a value of 0.05 nm has been found to be
 a reasonable compromise between speed and accuracy.
 
 The number of pixels parameter [npx] sets the size of the
 master pattern; the computation time scales with the square of this
-parameter. A value of $500$, which effectively produces a master pattern
-of size $1,001\times 1,001$, has been found to produce reasonably
-accurate EBSD patterns for pattern sizes in the range $640\times 480$
+parameter. A value of 500, which effectively produces a master pattern
+of size 1,001x1,001, has been found to produce reasonably
+accurate EBSD patterns for pattern sizes in the range 640x480
 and smaller. If larger detectors are to be considered, then the master
-pattern size parameter may need to be increased to $750$ or $1000$, with
+pattern size parameter may need to be increased to 750 or 1000, with
 a corresponding increase in computation time.
 
-The [nthreads] parameter should be set to the number of
+The *nthreads* parameter should be set to the number of
 cores available on your system. Experience shows that the execution time
 of this program scales well with the number of threads used up to the
 number $n_c$ of available physical cores. On systems with
-hyper-threading, increasing [nthreads] to values in the
-range $[n_c\ldots 2n_c]$ does not necessarily provide linear scaling.
+hyper-threading, increasing *nthreads* to values in the
+range [n_c..2n_c] does not necessarily provide linear scaling.
 
-Execution of the [EMEBSDmaster] program with these input
+Execution of the *EMEBSDmaster* program with these input
 files (for Ni, forsterite, and enstatite) will store the master patterns
-as both square Lambert projections [rosca2010a] and stereographic
+as both square Lambert projections [rosca2010] and stereographic
 projections in a new group in the original HDF5 file generated by the
 [EMMCOpenCL] program. The Northern hemisphere stereographic
 projections for energy bin $18$ keV are shown in
-Fig. [3](#fig:masters){reference-type="ref" reference="fig:masters"} for
-Ni (a) and forsterite (b). Note that in all
+Fig. 3 for Ni (a) and forsterite (b). Note that in all
 *EMsoft* programs, the coordinate convention puts the
-crystallographic $\mathbf{a}$ axis pointing to the right along the
-horizontal direction, and the reciprocal $\mathbf{c}^{\ast}$ axis normal
+crystallographic **a** axis pointing to the right along the
+horizontal direction, and the reciprocal **c**$^{\ast}$ axis normal
 to the plane of the figure.
 
-![EBSD master patterns for Ni (a) and forsterite (b) for energy bin $18$
-keV.[]{label="fig:masters"}](master-combo){#fig:masters
-width="\\textwidth"}
+![Figure 3](images/DI3.jpeg)
+
+**Figure 3:** EBSD master patterns for Ni (a) and forsterite (b) for energy bin 18 keV.
 
 Note that the Kikuchi bands are strongly defined in the fcc Ni case, but
 are much weaker in the forsterite case. Looking at the most intense
@@ -909,13 +905,15 @@ how much each atom species contributes to the master pattern by
 multiplying the number of atoms per formula unit by the square of the
 atomic number for each species (recall that the Rutherford scattering
 cross section is proportional to $Z^2$). For forsterite, Mg$_2$SiO$_4$,
-we obtain the following numbers: $$\begin{array}{cc}
+we obtain the following numbers: 
+$$\begin{array}{cc}
     \text{Mg}: & 2\times 12^2 = 288 \\
     \text{Si}: & 1\times 14^2 = 196 \\
     \text{O}: & 4\times 8^2 = 256 
-\end{array}$$ Hence, the anion sub-lattice contributes an estimated
-$34.6$% of the total Rutherford scattering, with Mg and Si contributing
-$38.9$% and $26.5$%, respectively. Thus, the hexagonal anion lattice
+\end{array}$$ 
+Hence, the anion sub-lattice contributes an estimated
+34.6% of the total Rutherford scattering, with Mg and Si contributing
+38.9% and 26.5%, respectively. Thus, the hexagonal anion lattice
 contributes significantly to the master pattern, which explains the
 near-hexagonal appearance when looking along the orthorhombic $c$-axis.
 
@@ -923,13 +921,13 @@ It should be noted that the steps carried out thus far (generate crystal
 structure and perform Monte Carlo and master pattern simulations) can
 also be carried out from within a graphical user interface (GUI)
 currently under development. The interface is known as the
-[EMsoftWorkbench] and is available through the nightly
+*EMsoftWorkbench* and is available through the nightly
 builds for Mac OS X and Windows 10 platforms. Since this interface is
 still under development, we will not refer to it any further in the
 paper.
 
-Dictionary Indexing {#DI}
-===================
+# 5. Dictionary Indexing
+------------------------
 
 In this section, we describe in detail how both Ni and
 forsterite/enstatite data sets can be indexed using the
@@ -942,8 +940,8 @@ three Ni data sets are formatted in the EDAX/TSL [HDF5]
 format. The slice from the serial sectioning data set from a Nickel-base
 superalloy is available in the Bruker HDF5 format.
 
-Setting the Detector Geometry {#geometry1}
------------------------------
+5.1 Setting the Detector Geometry
+---------------------------------
 
 Regardless of the vendor software used to acquire the data, the user
 should have an initial estimate of the detector geometry (pattern center
@@ -954,16 +952,15 @@ geometry refinement, but the parameters must first be converted into the
 internal units $x_{\text{pc}}$, $y_{\text{pc}}$ and $L$ used by
 *EMsoft*. In principle, this conversion requires knowledge
 of the detector pixel size, $\delta$; unless a subsequent orientation
-refinement is carried out (see
-section [6](#refinement){reference-type="ref" reference="refinement"}),
+refinement is carried out (see section 6),
 the exact value of $\delta$ turns out to be unimportant. For the
-EDAX/TSL conversion we use the following relations: $$\begin{aligned}
-        x_{\text{pc}} &=& b\, N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
-        y_{\text{pc}} &=& b\, N^s_x\,  y^{\ast} - b \,N^s_y/2;\qquad\text{(EDAX/TSL)}\\
-        L &=& b\, N^s_x \, \delta\, z^{\ast},\nonumber\end{aligned}$$
+EDAX/TSL conversion we use the following relations: 
+$$\begin{aligned}
+        x_{\text{pc}} &=&  N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
+        y_{\text{pc}} &=&  N^s_x\,  y^{\ast} - b \,N^s_y/2;\qquad\text{(EDAX/TSL)}\\
+        L &=& N^s_x \, \delta\, z^{\ast},\nonumber\end{aligned}$$
 where the detector dimensions are $N^p_x\times N^p_y$ pixels before
-binning and the saved pattern after binning by $b\times b$ is
-$N^s_x\times N^s_y$. Since $L$ is proportional to $\delta$, any
+binning. Since $L$ is proportional to $\delta$, any
 reasonable value for $\delta$ will result in a usable value for $L$;
 this is due to the fact that the EBSD pattern will not change if the
 detector-sample distance and the pixel size are both scaled by the same
@@ -971,10 +968,11 @@ amount. It is only in the refinement step that the true detector pixel
 size must be used. Thus, if the pixel size is known, then that value
 should be used, otherwise a default value of $\delta=60$ $\mu$m can be
 employed. For the Oxford Instruments [.ctf] file, the
-conversion is slightly different: $$\begin{aligned}
-        x_{\text{pc}} &=& b\, N^s_x \, (x^{\ast} - 1/2);\nonumber\\
-        y_{\text{pc}} &=& b\, N^s_y \, (y^{\ast} - 1/2);\qquad\text{(Oxford)}\\
-        L &=& b\, N^s_x \, \delta\, z^{\ast}.\nonumber\end{aligned}$$
+conversion is slightly different: 
+$$\begin{aligned}
+        x_{\text{pc}} &=&  N^s_x \, (x^{\ast} - 1/2);\nonumber\\
+        y_{\text{pc}} &=&  N^s_y \, (y^{\ast} - 1/2);\qquad\text{(Oxford)}\\
+        L &=& N^s_x \, \delta\, z^{\ast}.\nonumber\end{aligned}$$
 For the Bruker EBSD system, the pattern center coordinates are defined
 with respect to the top left corner of the detector as a fraction of the
 detector width and height, respectively, for $x^{\ast}$ and $y^{\ast}$;
@@ -982,33 +980,27 @@ the $z^{\ast}$ parameter is defined as the ratio of the detector-sample
 distance to the detector height. This results in the following
 conversion expressions to the *EMsoft* pattern center
 coordinates: $$\begin{aligned}
-        x_{\text{pc}} &=& b\, N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
-        y_{\text{pc}} &=& b\, N^s_y \, (1/2 - y^{\ast});\qquad\text{(Bruker)}\\
-        L &=& b\,N^s_y \,  \delta\, z^{\ast}.\nonumber\end{aligned}$$
+        x_{\text{pc}} &=&  N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
+        y_{\text{pc}} &=& N^s_y \, (1/2 - y^{\ast});\qquad\text{(Bruker)}\\
+        L &=& N^s_y \,  \delta\, z^{\ast}.\nonumber\end{aligned}$$
 
 For the data sets provided with this tutorial, we find the initial
-detector parameter sets listed in
-Table [\[tb:detparms\]](#tb:detparms){reference-type="ref"
-reference="tb:detparms"}. Refinement of these detector parameters
-requires either the selection of a representative experimental pattern
-from the acquired data set, or a separate (preferably full size) pattern
-acquired near the center of the region of interest for the same detector
-set up.
+detector parameter sets listed in Table 6. Refinement of these detector parameters requires either the selection of a representative experimental pattern from the acquired data set, or a separate (preferably full size) pattern acquired near the center of the region of interest for the same detector set up.
 
-  Data         $(x^*,\,\, y^*,\,\, z^*)$    $\delta[\mu\mathrm{m}]$   $(x_{\text{pc}}, \, y_{\text{PC}})$   $L[\mu\mathrm{m}]$
-  ---------- ----------------------------- ------------------------- ------------------------------------- --------------------
-  Ni          (0.50726, 0.73792, 0.55849)            59.2                     (3.4848, 114.2016)                 15,767.7
-  Fo/En       (0.47821, 0.79819, 0.68948)            59.2                    (-10.6320, 145.5187)                19,918.9
-  Ni-Super     (0.4991, 0.4729, 0.6698)              50.0                       (-0.55, 13.00)                   16075.2
+|  Data  |(x^{\*}, y^{\*}, z^{\*})|  $\delta$ (micron)  |$(x_{\text{pc}}, \, y_{\text{PC}})$| $L$ (micron)|
+|----------|-----------------------------|------------------------- |-------------------------------------|--------------------|
+|Ni       |  (0.50726, 0.73792, 0.55849)   |         59.2  |                   (3.4848, 114.2016)     |            15,767.7|
+|Fo/En    |   (0.47821, 0.79819, 0.68948)  |          59.2 |                   (-10.6320, 145.5187)   |             19,918.9|
+|Ni-Super |    (0.4991, 0.4729, 0.6698)    |          50.0 |                      (-0.55, 13.00)         |          16075.2|
 
-  : [\[tb:detparms\]]{#tb:detparms label="tb:detparms"}Initial detector
+**Table 6:** Initial detector
   parameters for the data sets provided with this tutorial; the first
   two data sets use the EDAX/TSL convention and the third one the Bruker
   convention.
 
 Using the detector parameters from the original acquisition run as a
 starting point, we can in principle refine those parameters for the
-selected Ni and forsterite patterns. From the [.ang] files
+selected Ni and forsterite patterns. From the .ang files
 we extract the estimated orientations (Euler angle triplets) as initial
 guesses. There are a number of ways to refine the detector parameters:
 
@@ -1016,68 +1008,61 @@ guesses. There are a number of ways to refine the detector parameters:
 
 -   interactively, using the IDL GUI [efit];
 
--   manually, using the [EMsoftWorkbench];
+-   manually, using the *EMsoftWorkbench*;
 
--   automatically, using the [EMDPFit] program
+-   automatically, using the *EMDPFit* program
 
 For the present tutorial we recommend that the detector parameter values
-in Tables [\[tb:detparms\]](#tb:detparms){reference-type="ref"
-reference="tb:detparms"} are used. For the latter three approaches, more
+in Table 6 are used. For the latter three approaches, more
 detailed information will be made available via the wiki help pages on
 GitHub; the descriptions are too extensive to be discussed in detail in
 the present paper.
 
-Determination of pattern pre-processing parameters {#preproc}
---------------------------------------------------
+5.2 Determination of pattern pre-processing parameters
+------------------------------------------------------
 
 The pattern pre-processing parameters consist of the high-pass filter
 parameter, $w$, and the number of regions to be used for adaptive
 histogram equalization. To determine their optimal setting, a program is
-provided ([EMEBSDDIpreview]) that will generate a matrix of
+provided (*EMEBSDDIpreview*) that will generate a matrix of
 pre-processed patterns for a range of both parameters; the user can then
 select the best combination of parameters to be used for the next step.
-The [EMEBSDDIpreview] program requires a single pattern as
+The *EMEBSDDIpreview* program requires a single pattern as
 input; this can either be the full-size pattern recorded by the user, or
 a single pattern extracted from the pattern input file. The interested
-reader should consult the explanation of the [EMgetADP]
-program in section SM--1.10 for additional information.
+reader should consult the explanation of the *EMgetADP*
+program in section SM-1.10 for additional information.
 
 From the ADP maps one can select a single pattern from a relatively
 large grain near the center of the map; the pixel coordinates of this
 point must be determined with respect to the upper-left corner. For the
-Ni data set, we select the point with coordinates $(85,75)$ in ADP map
+Ni data set, we select the point with coordinates (85,75) in ADP map
 Fig. SM-1(a) of the Supplementary Material, for forsterite we select the
-point with coordinates $(138,269)$ in Fig. SM-1(d), and for the Ni-base
-superalloy the point with coordinates $(243,286)$ in Fig. SM-1(e). These
-EBSD patterns, shown in Fig. [4](#fig:refpats){reference-type="ref"
-reference="fig:refpats"}, can be used to optimize the pattern
+point with coordinates (138,269) in Fig. SM-1(d), and for the Ni-base
+superalloy the point with coordinates (243,286) in Fig. SM-1(e). These
+EBSD patterns, shown in Fig. 4, can be used to optimize the pattern
 pre-processing parameters.
 
-![Experimental patterns corresponding to the marked positions in the ADP
-maps (Fig. SM-1); the Ni-1, Ni-4, and Ni-6 patterns are $60\times 60$
-pixels, Forsterite (Fo) $61\times 61$, and Ni-Super $80\times 60$.
-[]{label="fig:refpats"}](refpats){#fig:refpats width="\\textwidth"}
+![Figure 4](images/DI4.jpeg)
+
+**Figure 4:** Experimental patterns corresponding to the marked positions in the ADP maps (Fig. SM-1); the Ni-1, Ni-4, and Ni-6 patterns are 60x60 pixels, Forsterite (Fo) 61x61, and Ni-Super 80x60.
 
 Both sets of experimental and simulated patterns undergo two
 pre-processing steps, a high-pass filtering operation, which removes
 most of the background intensity variations (noise), and adaptive
 histogram equalization, which levels the intensity histogram of each
 pattern. This makes sure no spurious effects are picked up by the
-similarity metric. Fig. [5](#fig:ahe){reference-type="ref"
-reference="fig:ahe"} illustrates the effect of adaptive histogram
+similarity metric. Fig. 5 illustrates the effect of adaptive histogram
 equalization on the an experimental pattern selected in the previous
-section from the forsterite data set. The [EMEBSDDIpreview]
+section from the forsterite data set. The *EMEBSDDIpreview*
 program can be used to generate a tiff output file containing an array
 of pre-processed patterns for a range of filter settings. The program
-parameters for the pre-processing of pattern (patx, paty) $= (243,286)$
+parameters for the pre-processing of pattern (patx, paty) = (243,286)
 of the Ni superalloy data set are as follows:
 
-![Array of pre-processed patterns for the Ni-base superalloy reference
-pattern; the high-pass parameter varies from left to right, the number
-of regions in the adaptive histogram equalization from bottom to top.
-The outlined image represents a set of parameters that typically results
-in a high indexing rate for the dictionary indexing
-approach.[]{label="fig:ahe"}](preview){#fig:ahe width="\\textwidth"}
+![Figure 5](images/DI5.jpeg)
+
+**Figure 5:** Array of pre-processed patterns for the Ni-base superalloy reference pattern; the high-pass parameter varies from left to right, the number of regions in the adaptive histogram equalization from bottom to top. The outlined image represents a set of parameters that typically results in a high indexing rate for the dictionary indexing approach.
 
     &EBSDDIpreviewdata
      numsx = 80,        ! number of pattern pixels along x (Nx)
@@ -1100,10 +1085,11 @@ approach.[]{label="fig:ahe"}](preview){#fig:ahe width="\\textwidth"}
      paty = 286,         ! y coordinate
     /
 
-Setting up the Indexing Run {#indexing}
----------------------------
 
-The [EMEBSDDI] program takes many parameters via the usual
+5.3 Setting up the Indexing Run
+-------------------------------
+
+The *EMEBSDDI* program takes many parameters via the usual
 name list mechanism; the template file is generated in the usual way
 using the [-t] option. The input parameters are grouped in
 several sections that we will describe one by one.
@@ -1159,16 +1145,16 @@ The parameters in this block are common to the dynamic and static
 indexing modes. Since the final output of indexing is usually an inverse
 pole figure (IPF) map, one must specify the IPF width and height, in
 pixels, ([ipf\_wd, ipf\_wd]) for the complete data set; as
-an example, let us consider a data region of $600\times 400$ pixels. One
+an example, let us consider a data region of 600x400 pixels. One
 can then select a sub-region via the [ROI] parameter, which
-has four integers; if all integers are set to $0$, then the complete
-$600\times 400$ ipf is indexed. If the integers are
-$60\,~100\,~200\,~200$, then a square area of $200\times 200$ pixels is
-selected with one corner located at the point $(60,100)$. The sampling
+has four integers; if all integers are set to 0, then the complete
+600x400 ipf is indexed. If the integers are
+[60,100,200,200], then a square area of 200x200 pixels is
+selected with one corner located at the point (60,100). The sampling
 step size is next and is specified in microns. The next three integers
 ([nnk, nnav], and [nosm]) define,
 respectively, how many of the top matches should be kept in the output
-file (typically about $30$ would be useful); how many of the top matches
+file (typically about 30 would be useful); how many of the top matches
 should be used to generate an IPF with orientations averaged over the
 top [nnav] matches; and how many top matches should be used
 to generate the orientation similarity map (OSM). Then the user can
@@ -1183,7 +1169,7 @@ used to exclude the outer portion of the patterns. Finally, the
 pre-processing parameters for the high pass filtering and adaptive
 histogram equalization steps that all patterns (both experimental and
 simulated) undergo before indexing; these were discussed in
-section [5.2](#preproc){reference-type="ref" reference="preproc"}.
+section 5.2.
 
     !###################################################################
     ! ONLY SPECIFY WHEN INDEXINGMODE IS 'DYNAMIC'
@@ -1209,17 +1195,17 @@ section [5.2](#preproc){reference-type="ref" reference="preproc"}.
 
 In this block we define the detector parameters and the orientation
 sampling. The [ncubochoric] parameter defines the angular
-step size in orientation space; typically a value of $100$,
-corresponding to an angular step size of $1.4^{\circ}$, will produce
-good results. The detector parameters are [L] (distance
-from scintillator to detector in $\mu$m), thetac (detector tilt from
-vertical in degrees), CCD pixel size in $\mu$m, the number of detector
+step size in orientation space; typically a value of 100,
+corresponding to an angular step size of 1.4°, will produce
+good results. The detector parameters are L (distance
+from scintillator to detector in microns), thetac (detector tilt from
+vertical in degrees), CCD pixel size in microns, the number of detector
 pixels along $x$ and $y$ directions, the pattern center in units of
 pixel size, omega (sample misalignment along RD axis in degrees), the
 energy range to be used in the pattern interpolation, beam current and
 dwell time (the actual values don't really matter for indexing, as long
-as they are both non-zero), binning factor, [scalingmode]
-(typically you would use gamma scaling), and the gamma value ($0.33$ is
+as they are both non-zero), binning factor, *scalingmode*
+(typically you would use gamma scaling), and the gamma value (0.33 is
 a good value).
 
     !###################################################################
@@ -1233,9 +1219,7 @@ a good value).
     ! ...
 
 Next, we have information about the pattern input file. There are
-several types (described in section [3.2](#formats){reference-type="ref"
-reference="formats"}) and the correct type should be entered in the
-[inputtype] variable. The file name goes in the
+several types (described in section 3.2) and the correct type should be entered in the [inputtype] variable. The file name goes in the
 [exptfile] parameter (along with the appropriate partial
 path). If the input file is an HDF5 file, then you must define the
 complete path inside this file. For instance, if the pattern data set is
@@ -1246,7 +1230,7 @@ sets, then you would enter four strings for [HDFstrings]:
 'EBSDpatterns'. Note that these strings are all case sensitive, so make
 sure you get them right. You can use the [HDFView] program
 from the HDF Group to figure out what the correct strings are. Leave the
-other strings (there are $10$ in total) empty.
+other strings (there are 10 in total) empty.
 
     !###################################################################
     ! OTHER FILE PARAMETERS: COMMON TO 'STATIC' AND 'DYNAMIC'
