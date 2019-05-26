@@ -87,4 +87,3 @@
 * [[GPU Information]]
 * [[Running Programs]]
 * [[Successful Installation Examples]]
-* [[test equation]]

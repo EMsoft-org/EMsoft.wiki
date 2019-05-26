@@ -166,22 +166,19 @@ source code.
 ---------------------------------
 
 Consider an experimental data set consisting of
-$N_e = N^{\text{ROI}}_h \times N^{\text{ROI}}_v$ sampling points in the
+<img src="https://latex.codecogs.com/svg.latex?N_e=N^{\text{ROI}}_h\times&space;N^{\text{ROI}}_v"> sampling points in the
 form of EBSD patterns (ROI stands for *Region of Interest*). Each
-individual pattern has dimensions $N^p_x\times N^p_y$ pixels before
-binning. The intensity in each pixel $(i,j)$ of experimental pattern
-$(m,n)$ ($m\in[1\ldots N^{\text{ROI}}_h]$ and
-$n\in[1\ldots N^{\text{ROI}}_v]$) is represented by $E_{m,n}(i,j)$ and
-is typically in the range $[0\ldots 2^d-1]$, where $d$ is the dynamic
-range (bit range) of the detector system; in practice, $d=8$ and $d=12$
-or $16$ are commonly available values. For convenience, we will label
-the experimental patterns with a single index $q=(n-1)N^{ROI}_h+m$ as
-$E_{m,n}(i,j) \rightarrow E_q(i,j)$. The dictionary patterns are
-generated using the forward model described in
+individual pattern has dimensions <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y"> pixels before
+binning. The intensity in each pixel *(i,j)* of experimental pattern
+*(m,n)* (<img src="https://latex.codecogs.com/svg.latex?m\in[1\ldots&space;N^{\text{ROI}}_h]"> and
+<img src="https://latex.codecogs.com/svg.latex?n\in[1\ldots&space;N^{\text{ROI}}_v]">) is represented by <img src="https://latex.codecogs.com/svg.latex?E_{m,n}(i,j)"> and
+is typically in the range <img src="https://latex.codecogs.com/svg.latex?[0\ldots&space;2^d-1]">, where *d* is the dynamic
+range (bit range) of the detector system; in practice, *d=8* and *d=12*
+or *16* are commonly available values. For convenience, we will label
+the experimental patterns with a single index <img src="https://latex.codecogs.com/svg.latex?q=(n-1)N^{ROI}_h+m"> as
+<img src="https://latex.codecogs.com/svg.latex?E_{m,n}(i,j)\rightarrow&space;E_q(i,j)">. The dictionary patterns are generated using the forward model described in
 section 4, and are represented by the intensities
-$D_{p}(i,j)$, where the index $p$ corresponds to different crystal
-orientations: $p\in[1\ldots N_d]$, with $N_d$ the number of patterns in
-the dictionary.
+<img src="https://latex.codecogs.com/svg.latex?D_{p}(i,j)">, where the index *p* corresponds to different crystal orientations: <img src="https://latex.codecogs.com/svg.latex?p\in[1\ldots&space;N_d]">, with <img src="https://latex.codecogs.com/svg.latex?N_d"> the number of patterns in the dictionary.
 
 Each pattern can be represented by a unit column vector by converting
 the indices $(i,j)$ into a single index $k=(j-1)N^p_x+i$; converting the
@@ -1627,4 +1624,4 @@ B **99**, 064115 (2019)
 
 Wright, S.I., Nowell, M.M., Lindeman, S.P., Camus, P.P., De Graef, M.,
 Jackson, M.A.: Introduction and comparison of new ebsd post-processing
-methodologies. Ultramicroscopy **159**, 81--94 (2015)
+methodologies. Ultramicroscopy **159**, 81--94 (2015).
