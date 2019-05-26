@@ -197,14 +197,14 @@ basic and simple principle is used to compare each experimental pattern,
 <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p">, by computing a vector <img src="https://latex.codecogs.com/svg.latex?\bm{\delta}_q"> containing
 all possible dot products <img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}">:
 
-<img src="https://latex.codecogs.com/svg.latex?$$\delta_{q,p}=\hat{\mathbf{e}}_q\cdot\hat{\mathbf{d}}_p,\quad(p\in[1\ldots N_d])$$">
+<img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}=\hat{\mathbf{e}}_q\cdot\hat{\mathbf{d}}_p,\quad(p\in[1\ldots N_d])">
 
 and then ranking the values from large to small. The top dot product
 value for a given *q* is considered to be the best matching dictionary
 pattern for the corresponding experimental pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_q">;
 the next *M* nearest matches and the corresponding orientations can also
 be stored for further statistical analysis [ram2017]. Since each
-dictionary pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p"> (<img src="https://latex.codecogs.com/svg.latex?p\in[1\ldots N_d]">)
+dictionary pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p"> (<img src="https://latex.codecogs.com/svg.latex?p\in[1\ldots&space;N_d]">)
 corresponds to a single orientation, finding the top dot product,
 <img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}^{\text{max}}">, corresponds to finding the orientation that best matches the experimental pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_q">, thereby indexing this experimental pattern.
 
@@ -216,7 +216,7 @@ proven to be robust against noise [wright2015], very similar
 patterns [burch2017] and pseudo-symmetry [degraef2018].
 
 While the dot product can be implemented efficiently on a CPU, the
-computation of <img src="https://latex.codecogs.com/svg.latex?N_e\times N_d"> dot products between unit vectors of
+computation of <img src="https://latex.codecogs.com/svg.latex?N_e\times&space;N_d"> dot products between unit vectors of
 length <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y"> becomes numerically challenging, even in a
 multi-core implementation. A Graphical Processing Unit (GPU) has a
 significantly larger number of cores than a typical workstation, and
@@ -227,13 +227,13 @@ patterns in parallel on multiple CPU cores, and the OpenCL framework to
 compute dot products on the GPU; the current implementation employs only
 a single GPU, but the algorithm can be expanded to address multiple
 GPUs. The largest data sets indexed thus far in our group at Carnegie
-Mellon University are: (1) <img src="https://latex.codecogs.com/svg.latex?N_e=1,784\times 1,931=3,444,904"> patterns of
+Mellon University are: (1) <img src="https://latex.codecogs.com/svg.latex?N_e=1,784\times&space;1,931=3,444,904"> patterns of
 size <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y=160\times&space;120"> pixels (i.e., pattern vectors of
 length 19,200) for a shot-peened aluminum alloy [degraef2018l]; the
 dictionary consisted of <img src="https://latex.codecogs.com/svg.latex?N_d=333,227"> patterns, resulting in the
 computation of nearly 1.15 trillion dot products; (2) a 3-D serial
 sectioning data set of a Ni-based superalloy consisting of
-<img src="https://latex.codecogs.com/svg.latex?601\times 601\times&space;325"> patterns of size 113x113 pixels each
+<img src="https://latex.codecogs.com/svg.latex?601\times&space;601\times&space;325"> patterns of size 113x113 pixels each
 (i.e., pattern vectors of length 12,769) for a total of 117,390,325
 patterns, resulting in nearly 40 trillion dot products, and (3) a
 1,000-slice serial sectioning data set on a Ni-base superalloy, with
