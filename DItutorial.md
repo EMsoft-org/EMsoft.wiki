@@ -181,32 +181,32 @@ section 4, and are represented by the intensities
 <img src="https://latex.codecogs.com/svg.latex?D_{p}(i,j)">, where the index *p* corresponds to different crystal orientations: <img src="https://latex.codecogs.com/svg.latex?p\in[1\ldots&space;N_d]">, with <img src="https://latex.codecogs.com/svg.latex?N_d"> the number of patterns in the dictionary.
 
 Each pattern can be represented by a unit column vector by converting
-the indices $(i,j)$ into a single index $k=(j-1)N^p_x+i$; converting the
+the indices *(i,j)* into a single index <img src="https://latex.codecogs.com/svg.latex?k=(j-1)N^p_x+i">; converting the
 intensities to floating point numbers, and dividing them by the norm of
-the vector, we obtain normalized pattern vectors $\hat{\mathbf{e}}_q$
-and $\hat{\mathbf{d}}_p$, with components $\hat{\mathbf{e}}_{q,k}$ and
-$\hat{\mathbf{d}}_{p,k}$. Each unit vector has $N^p_x\times N^p_y$
+the vector, we obtain normalized pattern vectors <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_q">
+and <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p">, with components <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_{q,k}"> and
+<img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_{p,k}">. Each unit vector has <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y">
 components and represents a normalized EBSP. The simplest similarity
 metric between pairs of unit vectors is the dot product, which produces
-a number in the range $[-1,1]$, equivalent to the cosine of the angle
-between the two vectors, $\cos\theta$; this is valid in a space of
-arbitrary dimension, so that two $N$-dimensional unit vectors are
-similar when the angle $\theta$ is small. In the DI approach, this very
+a number in the range [-1,1], equivalent to the cosine of the angle
+between the two vectors, <img src="https://latex.codecogs.com/svg.latex?\cos\theta">; this is valid in a space of
+arbitrary dimension, so that two *N*-dimensional unit vectors are
+similar when the angle <img src="https://latex.codecogs.com/svg.latex?\theta"> is small. In the DI approach, this very
 basic and simple principle is used to compare each experimental pattern,
-$\hat{\mathbf{e}}_q$, against all dictionary patterns,
-$\hat{\mathbf{d}}_p$, by computing a vector $\delta_q$ containing
-all possible dot products $\delta_{q,p}$:
-$$\delta_{q,p} = \hat{\mathbf{e}}_q\cdot \hat{\mathbf{d}}_p,\quad (p\in[1\ldots N_d])$$
+<img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_q">, against all dictionary patterns,
+<img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p">, by computing a vector <img src="https://latex.codecogs.com/svg.latex?\bm{\delta}_q"> containing
+all possible dot products <img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}">:
+
+<img src="https://latex.codecogs.com/svg.latex?$$\delta_{q,p}=\hat{\mathbf{e}}_q\cdot\hat{\mathbf{d}}_p,\quad(p\in[1\ldots N_d])$$">
+
 and then ranking the values from large to small. The top dot product
-value for a given $q$ is considered to be the best matching dictionary
-pattern for the corresponding experimental pattern $\hat{\mathbf{e}}_q$;
-the next $M$ nearest matches and the corresponding orientations can also
+value for a given *q* is considered to be the best matching dictionary
+pattern for the corresponding experimental pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_q">;
+the next *M* nearest matches and the corresponding orientations can also
 be stored for further statistical analysis [ram2017]. Since each
-dictionary pattern $\hat{\mathbf{d}}_p$ ($p\in[1\ldots N_d]$)
+dictionary pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p"> (<img src="https://latex.codecogs.com/svg.latex?p\in[1\ldots N_d]">)
 corresponds to a single orientation, finding the top dot product,
-$\delta_{q,p}^{\text{max}}$, corresponds to finding the orientation that
-best matches the experimental pattern $\hat{\mathbf{e}}_q$, thereby
-indexing this experimental pattern.
+<img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}^{\text{max}}">, corresponds to finding the orientation that best matches the experimental pattern <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{e}}_q">, thereby indexing this experimental pattern.
 
 While more involved similarity metrics could be employed, the inner dot
 product was shown to be a good proxy for the misorientation between the
@@ -216,8 +216,8 @@ proven to be robust against noise [wright2015], very similar
 patterns [burch2017] and pseudo-symmetry [degraef2018].
 
 While the dot product can be implemented efficiently on a CPU, the
-computation of $N_e\times N_d$ dot products between unit vectors of
-length $N^p_x\times N^p_y$ becomes numerically challenging, even in a
+computation of <img src="https://latex.codecogs.com/svg.latex?N_e\times N_d"> dot products between unit vectors of
+length <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y"> becomes numerically challenging, even in a
 multi-core implementation. A Graphical Processing Unit (GPU) has a
 significantly larger number of cores than a typical workstation, and
 those cores are well suited for dot product computations. Hence, the
@@ -227,13 +227,13 @@ patterns in parallel on multiple CPU cores, and the OpenCL framework to
 compute dot products on the GPU; the current implementation employs only
 a single GPU, but the algorithm can be expanded to address multiple
 GPUs. The largest data sets indexed thus far in our group at Carnegie
-Mellon University are: (1) $N_e=1,784\times 1,931=3,444,904$ patterns of
-size $N^p_x\times N^p_y=160\times 120$ pixels (i.e., pattern vectors of
+Mellon University are: (1) <img src="https://latex.codecogs.com/svg.latex?N_e=1,784\times 1,931=3,444,904"> patterns of
+size <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y=160\times&space;120"> pixels (i.e., pattern vectors of
 length 19,200) for a shot-peened aluminum alloy [degraef2018l]; the
-dictionary consisted of $N_d=333,227$ patterns, resulting in the
+dictionary consisted of <img src="https://latex.codecogs.com/svg.latex?N_d=333,227"> patterns, resulting in the
 computation of nearly 1.15 trillion dot products; (2) a 3-D serial
 sectioning data set of a Ni-based superalloy consisting of
-$601\times 601\times 325$ patterns of size $113\times 113$ pixels each
+<img src="https://latex.codecogs.com/svg.latex?601\times 601\times&space;325"> patterns of size 113x113 pixels each
 (i.e., pattern vectors of length 12,769) for a total of 117,390,325
 patterns, resulting in nearly 40 trillion dot products, and (3) a
 1,000-slice serial sectioning data set on a Ni-base superalloy, with
