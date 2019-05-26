@@ -197,7 +197,7 @@ basic and simple principle is used to compare each experimental pattern,
 <img src="https://latex.codecogs.com/svg.latex?\hat{\mathbf{d}}_p">, by computing a vector <img src="https://latex.codecogs.com/svg.latex?\bm{\delta}_q"> containing
 all possible dot products <img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}">:
 
-<img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}=\hat{\mathbf{e}}_q\cdot\hat{\mathbf{d}}_p,\quad(p\in[1\ldots N_d])">
+<img src="https://latex.codecogs.com/svg.latex?\delta_{q,p}=\hat{\mathbf{e}}_q\cdot\hat{\mathbf{d}}_p,\quad(p\in[1\ldots&space;N_d])">
 
 and then ranking the values from large to small. The top dot product
 value for a given *q* is considered to be the best matching dictionary
@@ -277,7 +277,7 @@ follows:
     program. For each name-value entry in the template file, a comment
     line is inserted with a brief explanation of the variable and its
     units, if appropriate. The user can then copy the template file to a
-    new file with the name list ([.nml]) extension and edit
+    new file with the name list (.nml) extension and edit
     the file with a regular text editor. The program will quit after
     generating the template files. Each template file contains the
     default values for each available parameter.
@@ -293,84 +293,25 @@ convention; these program instead take regular command-line input.
 2.4 *EMsoft* EBSD coordinate systems
 ------------------------------------
 
-Orientation determination requires a careful definition of all the
-relevant reference frames. In the case of EBSD, the important reference
-frames are attached to (1) the crystal lattice; (2) the sample; (3) the
-microscope stage; and (4) the detector. The ultimate goal of EBSD is to
-extract the orientations of the grains with respect to the sample
-reference frame; we refer to an *orientation* as the rotation needed to
-bring the sample reference frame into coincidence with the grain
-reference frame. Since this involves two separate reference frames, the
-orientation is represented as *a passive rotation*. Rotation angles are
-taken to be *positive for counterclockwise rotations when looking along
-the rotation axis towards the origin*.
+Orientation determination requires a careful definition of all the relevant reference frames. In the case of EBSD, the important reference frames are attached to (1) the crystal lattice; (2) the sample; (3) the microscope stage; and (4) the detector. The ultimate goal of EBSD is to extract the orientations of the grains with respect to the sample reference frame; we refer to an *orientation* as the rotation needed to bring the sample reference frame into coincidence with the grain reference frame. Since this involves two separate reference frames, the orientation is represented as *a passive rotation*. Rotation angles are taken to be *positive for counterclockwise rotations when looking along the rotation axis towards the origin*.
 
-In materials science, the sample reference frame is often described in
-terms of directions related to the sample processing, e.g., rolling
-direction (RD), transverse direction (TD) and normal direction (ND). In
-the earth sciences field, commonly used sample directions include
-foliation and lineation. The crystal reference frame is a Cartesian
-reference frame, $\mathbf{e}^c_i$, connected to the Bravais lattice by
-means of the following convention (based on the *International Tables
-for Crystallography, Volume A* [Itc1996a]): $$\begin{aligned}
-    \mathbf{e}^c_x &= \frac{\mathbf{a}}{\vert\mathbf{a}\vert};\\
-    \mathbf{e}^c_y &= \mathbf{e}^c_z\times\mathbf{e}^c_x;\\
-    \mathbf{e}^c_z &= \frac{\mathbf{c}^{\ast}}{\vert\mathbf{c}^{\ast}\vert},\end{aligned}$$
-where $\mathbf{a}$ is a Bravais lattice vector and $\mathbf{c}^{\ast}$ a
-reciprocal lattice vector. The *EMsoft* package uses this
-reference frame to describe crystal quantities in a Cartesian frame; in
-particular, grain orientations are described with respect to this
-Cartesian crystal reference frame.
+In materials science, the sample reference frame is often described in terms of directions related to the sample processing, e.g., rolling direction (RD), transverse direction (TD) and normal direction (ND). In the earth sciences field, commonly used sample directions include foliation and lineation. The crystal reference frame is a Cartesian reference frame, <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^c_i">, connected to the Bravais lattice by means of the following convention (based on the *International Tables for Crystallography, Volume A* [Itc1996a]): 
+
+<img src="https://latex.codecogs.com/svg.latex?\begin{aligned}\mathbf{e}^c_x&=\frac{\mathbf{a}}{\vert\mathbf{a}\vert};\\&space;\mathbf{e}^c_y&=\mathbf{e}^c_z\times\mathbf{e}^c_x;\\&space;\mathbf{e}^c_z&=\frac{\mathbf{c}^{\ast}}{\vert\mathbf{c}^{\ast}\vert},\end{aligned}">
+
+where <img src="https://latex.codecogs.com/svg.latex?\mathbf{a}"> is a Bravais lattice vector and <img src="https://latex.codecogs.com/svg.latex?\mathbf{c}^{\ast}"> a reciprocal lattice vector. The *EMsoft* package uses this reference frame to describe crystal quantities in a Cartesian frame; in
+particular, grain orientations are described with respect to this Cartesian crystal reference frame.
 
 ![Figure 1](images/DI1.jpeg)
-**Figure1:** Illustration of the reference frames involved in the
-*EMsoft* implementation of EBSD. a) shows the sample's
-right handed reference frame as viewed from the detector, b) the
-detector's frame as viewed from the sample, with delta the edge size
-of a pixel and c) the relationship between the two. See the text for
-further details.
+**Figure1:** Illustration of the reference frames involved in the *EMsoft* implementation of EBSD. a) shows the sample's right handed reference frame as viewed from the detector, b) the detector's frame as viewed from the sample, with delta the edge size of a pixel and c) the relationship between the two. See the text for further details.
 
+Fig. 1 shows the relevant reference frames in a schematic drawing. Note that the detector reference frame, <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^d_i">, has the <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^d_x"> axis horizontal and pointing towards the right when looking at the detector from the sample position; the <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^d_y"> axis points upward towards the top of the microscope at an angle <img src="https://latex.codecogs.com/svg.latex?\theta"> with respect to the vertical direction (i.e., the incident beam direction). The microscope stage reference frame, <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_i">, has its <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_x"> axis horizontal and pointing towards the right when looking at the stage from the detector (i.e., <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^d_x"> and
+<img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_x"> are anti-parallel). The sample is assumed to be mounted so that the transverse direction TD (<img src="https://latex.codecogs.com/svg.latex?=\mathbf{e}^s_y">) is parallel to the stage <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_x"> axis. The <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_y"> axis points up towards the top of the microscope at an angle <img src="https://latex.codecogs.com/svg.latex?\pi/2-\sigma"> from vertical, where <img src="https://latex.codecogs.com/svg.latex?\sigma"> is the sample/stage tilt angle from horizontal. The sample rolling direction RD (<img src="https://latex.codecogs.com/svg.latex?=\mathbf{e}^s_x">) is anti-parallel to the stage <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_y"> axis, and <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_z\parallel\mathbf{e}^s_z=">ND.
 
-Fig. 1 shows the relevant reference frames in a schematic drawing. Note that the
-detector reference frame, $\mathbf{e}^d_i$, has the $\mathbf{e}^d_x$
-axis horizontal and pointing towards the right when looking at the
-detector from the sample position; the $\mathbf{e}^d_y$ axis points
-upward towards the top of the microscope at an angle $\theta$ with
-respect to the vertical direction (i.e., the incident beam direction).
-The microscope stage reference frame, $\mathbf{e}^m_i$, has its
-$\mathbf{e}^m_x$ axis horizontal and pointing towards the right when
-looking at the stage from the detector (i.e., $\mathbf{e}^d_x$ and
-$\mathbf{e}^m_x$ are anti-parallel). The sample is assumed to be mounted
-so that the transverse direction TD ($=\mathbf{e}^s_y$) is parallel to
-the stage $\mathbf{e}^m_x$ axis. The $\mathbf{e}^m_y$ axis points up
-towards the top of the microscope at an angle $\pi/2-\sigma$ from
-vertical, where $\sigma$ is the sample/stage tilt angle from horizontal.
-The sample rolling direction RD ($=\mathbf{e}^s_x$) is anti-parallel to
-the stage $\mathbf{e}^m_y$ axis, and
-$\mathbf{e}^m_z\parallel\mathbf{e}^s_z=$ND.
+Looking at the sample from the detector, the *EMsoft* sample reference frame has its origin on the upper left side of the region of interest (ROI), as shown in Fig. 1(a). The sampling step sizes are <img src="https://latex.codecogs.com/svg.latex?\Delta&space;x"> along TD, and <img src="https://latex.codecogs.com/svg.latex?\Delta&space;y"> along -RD; in the current version of the dictionary indexing algorithm, only square sampling grids of dimension <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y">, with <img src="https://latex.codecogs.com/svg.latex?N^p_x=N^p_y">, are supported. The detector reference frame is shown in Fig. 1(b), looking at the detector from the sample position. In *EMsoft*, the origin is at the center of the detector, at a
+corner point between four pixels; detector pixels are assumed to be square with edge length <img src="https://latex.codecogs.com/svg.latex?\delta"> (microns). Note that the scan reference frame in commercial packages is typically oriented as indicated in the lower right corner of Fig. 1(a).
 
-Looking at the sample from the detector, the
-*EMsoft* sample reference frame has its origin on the upper
-left side of the region of interest (ROI), as shown in Fig. 1(a).
-The sampling step sizes are $\Delta x$ along TD, and $\Delta y$ along
--RD; in the current version of the dictionary indexing algorithm, only
-square sampling grids of dimension $N^p_x\times N^p_y$, with
-$N^p_x = N^p_y$, are supported. The detector reference frame is shown in
-Fig. 1(b), looking at the detector from the sample position. In
-*EMsoft*, the origin is at the center of the detector, at a
-corner point between four pixels; detector pixels are assumed to be
-square with edge length $\delta$ \[$\mu$m\]. Note that the scan
-reference frame in commercial packages is typically oriented as
-indicated in the lower right corner of Fig. 1(a).
-
-In this tutorial paper, we will assume that the sample is mounted and
-perfectly aligned with the stage reference frame, i.e., the
-$\mathbf{e}^s_i$ basis vectors are exactly parallel to the
-$\mathbf{e}^m_i$ vectors, but rotated clockwise by 90° around
-the $\mathbf{e}^m_z$ axis. In principle, sample misalignments, as
-described in [nolze2007a], can be taken into account in the indexing
-process; they can also be corrected for afterwards, by applying the
-appropriate rotation to the entire data set.
+In this tutorial paper, we will assume that the sample is mounted and perfectly aligned with the stage reference frame, i.e., the <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^s_i"> basis vectors are exactly parallel to the <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_i"> vectors, but rotated clockwise by 90° around the <img src="https://latex.codecogs.com/svg.latex?\mathbf{e}^m_z"> axis. In principle, sample misalignments, as described in [nolze2007], can be taken into account in the indexing process; they can also be corrected for afterwards, by applying the appropriate rotation to the entire data set.
 
 # 3. Experimental Considerations and Tutorial Data Sets 
 -------------------------------------------------------
@@ -540,7 +481,7 @@ of information from the literature:
 
 -   *Chemical formula or compound/mineral name:* this may be useful to
     generate the filename; e.g., one could use the filename
-    Ni3Al.xtal for the $L1_2$ $\gamma'$ structure in
+    Ni3Al.xtal for the <img src="https://latex.codecogs.com/svg.latex?L1_2"> <img src="https://latex.codecogs.com/svg.latex?\gamma'"> structure in
     superalloys, cpx.xtal for the monoclinic
     clinopyroxene structure, and Nd-garnet.xtal for a
     neodyium-containing garnet structure.
@@ -574,7 +515,7 @@ of information from the literature:
     those numbers are set to 1.0.
 
 -   *Debye-Waller factors:* for each atom in the asymmetric unit, the
-    isotropic Debye-Waller factor is needed in units of nm$^2$. If this
+    isotropic Debye-Waller factor is needed in units of <img src="https://latex.codecogs.com/svg.latex?\text{nm}^2">. If this
     factor is not known for the user's material, then one can assign a
     reasonable default value; experience has shown that a value in the
     range [0.004..0.006] is almost always a reasonable choice..
@@ -606,7 +547,7 @@ the Supplementary Material):
     -   Atomic number: 28
 
     -   Atom position, site occupation parameter, Debye-Waller factor:
-        0,0,0,1.0,0.0035 (nm$^2$)
+        0,0,0,1.0,0.0035 (<img src="https://latex.codecogs.com/svg.latex?\text{nm}^2">)
 
     -   Output file name: Ni.xtal
 
@@ -622,7 +563,7 @@ the Supplementary Material):
     since *EMsoft* only uses the standard setting for
     orthorhombic and monoclinic space groups, the lattice parameters and
     fractional coordinates need to be permuted
-    $x\rightarrow z\rightarrow y\rightarrow x$ to obtain the standard
+    <img src="https://latex.codecogs.com/svg.latex?x\rightarrow&space;z\rightarrow&space;y\rightarrow&space;x"> to obtain the standard
     **Pnma** setting.
 
     -   Crystal System: 3 (orthorhombic)
@@ -640,7 +581,7 @@ the Supplementary Material):
 
     -   Source: 'Smyth & Hazen, Amer. Mineral. (1973) 58:588-593'
 
-|Atom |  $Z$  |          (x,y,z)      |        f |   B (nm$^2$) |  Wyckoff|
+|Atom |   Z   |          (x,y,z)      |        f |   B (<img src="https://latex.codecogs.com/svg.latex?\text{nm}^2">) |  Wyckoff|
 |------| -----|------------------------------|-------|----------------|---------
 |Mg    |12|    (0.0000,0.0000,0.0000)|   1.0|      0.0026 |       4a|
 |Mg    |12|    (0.2774,0.2500,0.9915)|   1.0|      0.0022 |       4c|
@@ -650,13 +591,13 @@ the Supplementary Material):
 |O     | 8|    (0.1628,0.0331,0.2777)|   1.0|      0.0027 |       8d|
 
 **Table 4:** Atom types, positions, site occupations f, and Debye-Waller
-  factors B along with the Wyckoff symbols for the Mg$_2$SiO$_4$
+  factors B along with the Wyckoff symbols for the <img src="https://latex.codecogs.com/svg.latex?\text{Mg}_2\text{Si}\text{O}_4">
   forsterite structure in the **Pnma** setting
   [smyth1973].
 
 -   *orthorhombic enstatite (En)*: structure information can be found in
     [ghose1986] in the **Pbca** space group setting; there is a small
-    amount of enstatite (Mg$_2$Si$_2$O$_6$) present in the sample used
+    amount of enstatite (<img src="https://latex.codecogs.com/svg.latex?\text{Mg}_2\text{Si}_2\text{O}_6">) present in the sample used
     for this tutorial.
 
     -   Crystal System: 3 (orthorhombic)
@@ -675,7 +616,7 @@ the Supplementary Material):
 
 
 
-|Atom |  $Z$  |          (x,y,z)      |        f |   B (nm$^2$) |  Wyckoff|
+|Atom |  Z  |          (x,y,z)      |        f |   B (<img src="https://latex.codecogs.com/svg.latex?\text{nm}^2">) |  Wyckoff|
 |------| -----|------------------------------|-------|----------------|---------
 |Mg    |12|    (0.3758,0.6539,0.8658)|   1.0|     0.00478|        8c|
 |Mg    |12|    (0.3768,0.4869,0.3588)|   1.0|     0.00669|        8c|
@@ -689,7 +630,7 @@ the Supplementary Material):
 |O     | 8|    (0.4476,0.1951,0.6036)|   1.0|     0.00544|        8c|
 
 **Table 5:** Atom types, positions, site occupations f, and Debye-Waller
-  factors B along with the Wyckoff symbols for the Mg$_2$Si$_2$O$_6$
+  factors B along with the Wyckoff symbols for the <img src="https://latex.codecogs.com/svg.latex?\text{Mg}_2\text{Si}_2\text{O}_6">
   enstatite structure [ghose1986].
 
 4.2 Monte Carlo BSE Simulation 
@@ -901,13 +842,11 @@ Both Mg and Si are light atoms, and we can obtain a simple estimate of
 how much each atom species contributes to the master pattern by
 multiplying the number of atoms per formula unit by the square of the
 atomic number for each species (recall that the Rutherford scattering
-cross section is proportional to $Z^2$). For forsterite, Mg$_2$SiO$_4$,
+cross section is proportional to <img src="https://latex.codecogs.com/svg.latex?Z^2">). For forsterite, Mg$_2$SiO$_4$,
 we obtain the following numbers: 
-$$\begin{array}{cc}
-    \text{Mg}: & 2\times 12^2 = 288 \\
-    \text{Si}: & 1\times 14^2 = 196 \\
-    \text{O}: & 4\times 8^2 = 256 
-\end{array}$$ 
+
+<img src="https://latex.codecogs.com/svg.latex?\begin{array}{cc}\text{Mg}:&2\times&space;12^2=288\\&space;\text{Si}:&1\times&space;14^2=196\\&space;\text{O}:&4\times&space;8^2=256\end{array}">
+
 Hence, the anion sub-lattice contributes an estimated
 34.6% of the total Rutherford scattering, with Mg and Si contributing
 38.9% and 26.5%, respectively. Thus, the hexagonal anion lattice
@@ -943,40 +882,40 @@ superalloy is available in the Bruker HDF5 format.
 Regardless of the vendor software used to acquire the data, the user
 should have an initial estimate of the detector geometry (pattern center
 and distance from sample to scintillator). This estimate, which can
-typically be found as $(x^{\ast},y^{\ast},z^{\ast})$ in an
+typically be found as <img src="https://latex.codecogs.com/svg.latex?(x^{\ast},y^{\ast},z^{\ast})"> in an
 [.ang] or corresponding file, can be used to start the
 geometry refinement, but the parameters must first be converted into the
-internal units $x_{\text{pc}}$, $y_{\text{pc}}$ and $L$ used by
+internal units <img src="https://latex.codecogs.com/svg.latex?x_{\text{pc}}$,$y_{\text{pc}}"> and <img src="https://latex.codecogs.com/svg.latex?L"> used by
 *EMsoft*. In principle, this conversion requires knowledge
-of the detector pixel size, $\delta$; unless a subsequent orientation
-refinement is carried out (see section 6),
-the exact value of $\delta$ turns out to be unimportant. For the
+of the detector pixel size, <img src="https://latex.codecogs.com/svg.latex?\delta">; unless a subsequent orientation refinement is carried out (see section 6),
+the exact value of <img src="https://latex.codecogs.com/svg.latex?\delta"> turns out to be unimportant. For the
 EDAX/TSL conversion we use the following relations: 
-$$\begin{aligned}
-        x_{\text{pc}} &=&  N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
-        y_{\text{pc}} &=&  N^s_x\,  y^{\ast} - b \,N^s_y/2;\qquad\text{(EDAX/TSL)}\\
-        L &=& N^s_x \, \delta\, z^{\ast},\nonumber\end{aligned}$$
-where the detector dimensions are $N^p_x\times N^p_y$ pixels before
-binning. Since $L$ is proportional to $\delta$, any
-reasonable value for $\delta$ will result in a usable value for $L$;
+
+<img src="https://latex.codecogs.com/svg.latex?\begin{aligned}x_{\text{pc}}&=N^s_x\,(x^{\ast}-1/2);\nonumber\\&space;y_{\text{pc}}&=N^s_x\,y^{\ast}-N^s_y/2;\qquad\text{(EDAX/TSL)}\\&space;L&=N^s_x\,\delta\,z^{\ast},\nonumber\end{aligned}">
+
+where the detector dimensions are <img src="https://latex.codecogs.com/svg.latex?N^p_x\times&space;N^p_y"> pixels before
+binning. Since <img src="https://latex.codecogs.com/svg.latex?L"> is proportional to <img src="https://latex.codecogs.com/svg.latex?\delta">, any
+reasonable value for <img src="https://latex.codecogs.com/svg.latex?\delta"> will result in a usable value for <img src="https://latex.codecogs.com/svg.latex?L">;
 this is due to the fact that the EBSD pattern will not change if the
 detector-sample distance and the pixel size are both scaled by the same
 amount. It is only in the refinement step that the true detector pixel
 size must be used. Thus, if the pixel size is known, then that value
-should be used, otherwise a default value of $\delta=60$ $\mu$m can be
+should be used, otherwise a default value of <img src="https://latex.codecogs.com/svg.latex?\delta=60"> micron can be
 employed. For the Oxford Instruments [.ctf] file, the
 conversion is slightly different: 
-$$\begin{aligned}
-        x_{\text{pc}} &=&  N^s_x \, (x^{\ast} - 1/2);\nonumber\\
-        y_{\text{pc}} &=&  N^s_y \, (y^{\ast} - 1/2);\qquad\text{(Oxford)}\\
-        L &=& N^s_x \, \delta\, z^{\ast}.\nonumber\end{aligned}$$
+
+<img src="https://latex.codecogs.com/svg.latex?\begin{aligned}x_{\text{pc}}&=N^s_x\,(x^{\ast}-1/2);\nonumber\\&space;y_{\text{pc}}&=N^s_y(y^{\ast}-1/2);\qquad\text{(Oxford)}\\&space;L&=N^s_x\,\delta\,z^{\ast},\nonumber\end{aligned}">
+
 For the Bruker EBSD system, the pattern center coordinates are defined
 with respect to the top left corner of the detector as a fraction of the
-detector width and height, respectively, for $x^{\ast}$ and $y^{\ast}$;
-the $z^{\ast}$ parameter is defined as the ratio of the detector-sample
-distance to the detector height. This results in the following
+detector width and height, respectively, for <img src="https://latex.codecogs.com/svg.latex?x^{\ast}"> and <img src="https://latex.codecogs.com/svg.latex?y^{\ast}">;
+the <img src="https://latex.codecogs.com/svg.latex?z^{\ast}" parameter is defined as the ratio of the detector-sample distance to the detector height. This results in the following
 conversion expressions to the *EMsoft* pattern center
-coordinates: $$\begin{aligned}
+coordinates: 
+
+<img src="https://latex.codecogs.com/svg.latex?\begin{aligned}x_{\text{pc}}&=N^s_x\,(x^{\ast}-1/2);\nonumber\\&space;y_{\text{pc}}&=N^s_y(1/2-y^{\ast});\qquad\text{(Bruker)}\\&space;L&=N^s_y\,\delta\,z^{\ast},\nonumber\end{aligned}">
+
+$$\begin{aligned}
         x_{\text{pc}} &=&  N^s_x \,  (x^{\ast} - 1/2);\nonumber\\
         y_{\text{pc}} &=& N^s_y \, (1/2 - y^{\ast});\qquad\text{(Bruker)}\\
         L &=& N^s_y \,  \delta\, z^{\ast}.\nonumber\end{aligned}$$
