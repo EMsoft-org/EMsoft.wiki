@@ -7,6 +7,7 @@
     &nbsp; &nbsp; - [[EBSD Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[EBSD Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[EBSD Dictionary Indexing]]<br>
+    &nbsp; &nbsp; - [[EBSD Spherical Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
     &nbsp; &nbsp; - [[ECP Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
