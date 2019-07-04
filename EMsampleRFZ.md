@@ -63,6 +63,11 @@ The default entries in the template name list file are as follows:
  conevector = 0.D0  0.D0  1.D0,
 ! cone semi-angle (in degrees) [experimental, do not use]
  semiconeangle = 2.D0,
+! active quaternion that rotates the entire fundamental zone before sampling
+ qFZ = 1.D0  0.D0  0.D0  0.D0, 
+! or an active axis-angle pair for the FZ rotation before sampling (  rotation axis, angle in degrees )
+! [the rotation axis need not be normalized]
+ axFZ = 0.D0 0.D0 1.D0 0.D0,
 ! point group number
  pgnum = 32,
 ! crystal structure file name [used for FIB samplemode only, do not use]
@@ -88,6 +93,8 @@ The default entries in the template name list file are as follows:
  /
 ```
 For mode 1 sampling, set the *samplemode* to RFZ, set the *xtalname* to the correct crystal structure file name, define the number N of steps along the semi-edge of the cubochoric cube (variable *nsteps*), enter the grid offset parameter (0 represents no offset, 1 shifts the whole grid by half a grid box), and then set all of the filenames corresponding to the orientation representations that you desire.
+
+There is also an option to rotate the entire Fundamental Zone before sampling it.  This can be done specifying one of the variable *qFZ* or *axFZ*.  With *qFZ*, an active quaternion can be defined that rotates the entire FZ prior to sampling;  *axFZ* does the same but in the form of an axis-angle pair.  If both are present only the axis-angle pair rotation will be applied. 
 
 ## Example 1 ##
 Let us assume that you need a uniform orientation sampling in quaternion form for Nickel (cubic symmetry), and you want to have about 1.5° average step size in all directions in orientation space; we call this angle theta. The number of sampling points N that will get you approximately this average step size is then given by *nint(131.9705 / (theta-0.0373))*, where theta is entered in degrees and *nint* is the nearest integer. For theta=1.5°, we find N = 90. So, we generate the following name list (all unnecessary lines have been removed):
