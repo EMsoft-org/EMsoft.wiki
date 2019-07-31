@@ -23,6 +23,7 @@
 </details>
 <details><summary>XRD Modalities</summary>
     &nbsp; &nbsp; - [[Laue Master Pattern Simulation]]<br>
+    &nbsp; &nbsp; - [[EMLaue]]<br>
 </details
 <details><summary>General Parameter Definitions</summary>
 	* [[Foil Defect Configuration Definitions]]
