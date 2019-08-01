@@ -30,6 +30,10 @@ Using the standard command line approach, the template file can be obtained; thi
  minVoltage = 15.0,
 ! sample-detector distance (mm)
  SDdistance = 100.0,
+! do we need to store backprojections as well ?  'Yes' or 'No'
+ backprojection = 'No',
+! dimension of square Lambert array for backprojection (actual will be 2*BPx+1 by 2*BPx+1)
+ BPx = 300,
 ! laue pattern mode 'transmission' or 'reflection'
  Lauemode = 'transmission',
 ! input file with list of orientations
@@ -40,7 +44,8 @@ Using the standard command line approach, the template file can be obtained; thi
  hdfname = 'undefined',
  /
 ```
-Most of the parameters are easily interpreted.  The forward model employs a simple Gaussian for the intensity profile of individual pattern spots. The examples below show the input files for transmission and reflection Laue patterns for the standard [10.0] zone axis orientation of trigonal calcite, using an x-ray tube voltage of 30 kV and a low energy cutoff at 15 kV
+Most of the parameters are easily interpreted.  The forward model employs a simple Gaussian for the intensity profile of individual pattern spots. The backprojected Laue patterns can also be stored on a square Lambert grid; this is sometimes useful for testing purposes in the context of spherical indexing.
+The examples below show the input files for transmission and reflection Laue patterns for the standard [10.0] zone axis orientation of trigonal calcite, using an x-ray tube voltage of 30 kV and a low energy cutoff at 15 kV
 
 ```fortran
  xtalname = 'Calcite.xtal',
@@ -53,6 +58,7 @@ Most of the parameters are easily interpreted.  The forward model employs a simp
  maxVoltage = 30.0,
  minVoltage = 15.0,
  SDdistance = 12500.0,
+ backprojection = 'No',
  Lauemode = 'reflection',
  orientationfile = 'path/eulers.txt'
  tiffprefix = 'path/Calcite-reflection_',
