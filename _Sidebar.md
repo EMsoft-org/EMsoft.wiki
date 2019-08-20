@@ -40,6 +40,7 @@
 	&nbsp; &nbsp; - [[EMcuboMK]]<br>
 	&nbsp; &nbsp; - [[EMdrawcell]]<br>
 	&nbsp; &nbsp; - [[EMdpextract]]<br>
+	&nbsp; &nbsp; - [[EMdpmerge]]<br>
 	&nbsp; &nbsp; - [[EMeqvPS]]<br>
 	&nbsp; &nbsp; - [[EMeqvrot]]<br>
 	&nbsp; &nbsp; - [[EMfamily]]<br>
