@@ -70,6 +70,9 @@
     &nbsp; &nbsp; - [[Efit]]<br>
     &nbsp; &nbsp; - [[CBEDDisplay]]<br>
 </details>
+<details><summary>[[python wrappers]]</summary>
+    &nbsp; &nbsp; - [[python examples]]<br>
+</details>
 
 <br>
 
@@ -91,5 +94,6 @@
 * [[Package Compilation]]
 * [[Package Configuration]]
 * [[GPU Information]]
+* [[python wrapper installation]]
 * [[Running Programs]]
 * [[Successful Installation Examples]]
