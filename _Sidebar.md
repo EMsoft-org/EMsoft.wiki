@@ -45,6 +45,8 @@
 	&nbsp; &nbsp; - [[EMeqvPS]]<br>
 	&nbsp; &nbsp; - [[EMeqvrot]]<br>
 	&nbsp; &nbsp; - [[EMfamily]]<br>
+	&nbsp; &nbsp; - [[EMGBO]]<br>
+	&nbsp; &nbsp; - [[EMGBOdm]]<br>
 	&nbsp; &nbsp; - [[EMgetEulers]]<br>
 	&nbsp; &nbsp; - [[EMgetOSM]]<br>
 	&nbsp; &nbsp; - [[EMlatgeom]]<br>

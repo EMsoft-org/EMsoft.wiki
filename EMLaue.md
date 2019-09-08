@@ -57,7 +57,7 @@ The examples below show the input files for transmission and reflection Laue pat
  gammavalue = 0.33333,
  maxVoltage = 30.0,
  minVoltage = 15.0,
- SDdistance = 12500.0,
+ SDdistance = 12.5,
  backprojection = 'No',
  Lauemode = 'reflection',
  orientationfile = 'path/eulers.txt'
