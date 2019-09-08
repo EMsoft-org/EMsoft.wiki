@@ -1,4 +1,4 @@
-## Program: EMgGBOdm
+## Program: EMGBOdm
 This program generates a text file that contains a pairwise distance matrix for a set of octonions (pairs of quaternions) provided by the user. There are three different metrics available for the distance computation: octonion, Olmsted, and Riemannian; the first and third are geodesic distances (arc lengths) whereas the Olmsted metric is an approximation to the Riemannian metric. The underlying theory can be found in the following papers: 
 
 - 	T. Francis, I. Chesser, S. Singh, E.A. Holm and M. De Graef. "A New Octonion Metric for Grain Boundary Interpolations". Acta Materialia, 166:135-147 (2019) [DOI](http://doi.org/10.1016/j.actamat.2018.12.034); 

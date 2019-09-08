@@ -1,4 +1,4 @@
-## Program: EMgGBO
+## Program: EMGBO
 This program generates a text file that contains a histogram of misorientation angles for either a set of random octonions (pairs of quaternions) of for a fixed CSL boundary with the second boundary random. The underlying theory can be found in the following paper: T. Francis, I. Chesser, S. Singh, E.A. Holm and M. De Graef. "A New Octonion Metric for Grain Boundary Interpolations". Acta Materialia, 166:135-147 (2019) [DOI](http://doi.org/10.1016/j.actamat.2018.12.034). This program was used to generate the misorientation plots in Figs. 2 and 3 of this paper.
 
 The program uses a template file in the usual way:
