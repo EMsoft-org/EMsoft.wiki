@@ -20,6 +20,11 @@ This will generate a template file in your folder: *EMEBSDoverlap.template* whic
 ! name of EBSD master files
  masterfileA = 'undefined',
  masterfileB = 'undefined',
+!   - for EMsoft developers who have the EMsoft_SDK installed, 
+!     the following parameter will be ignored;
+!   - all other users will need to provide the full path to the 
+!     h5copy program here
+ h5copypath = 'undefined',
 ! name of HDF5 output file (either a small file containing the series or a full master pattern file)
  datafile = 'undefined',
 ! orientation relation vectors:
@@ -48,6 +53,7 @@ The program can be operated in two modes: *series* mode will generate 21 overlap
 
 In *full* mode, the output file *datafile* will be a full-blown master pattern file useable by other programs.  The user must define the master pattern files for phase A and B (could be the same master pattern file) as well as the orientation relation: the planes gA and gB are parallel, and the directions tA and tB are also parallel.  Make sure that gA is normal to tA, and gB normal to tB.  The resulting overlap pattern computed for a phase A volume fraction of *fracA*, can optionally be rotated by defining *PatternAxisA*, the normal to the pattern and *HoriozontalAxisA*, the horizontal direction (both in crystal components).  Since the symmetry of an overlap pattern is usually lower than that of the constituent patterns, the user can optionally define the overlap pattern point group symmetry *newpgnum*; the template file provides the list of point groups for convenience. Leave this parameter set to -1 if you want the use the symmetry group of master pattern A.
 
+The *h5copypath* parameter should only be set if you do not have the EMsoft_SDK (software developer toolkit) installed on your machine.  You should search for the h5copy program, which is part of an HDF5 installation.  This could be present, for instance, in a python anaconda package (typically in anaconda3/bin); in that case, the full path, including the program name, should be given as follows:  *h5copypath = '/fullpath/anaconda3/bin/h5copy'*.
 
 Once you have completed editing the parameters, save the namelist file and execute the following command:
 
