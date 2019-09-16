@@ -3,10 +3,12 @@ On this page, we cover an explicit example of an ECP pattern simulation, from th
 
 ### Monte Carlo Simulation
 To set up the simulation parameters, go to the folder where you wish to keep the data and type
+
 ```fortran
 EMMCOpenCL -t
 ```
 Rename the resulting template file to whatever name you prefer to use, and make sure to use the extension *.nml*. Edit the *filename.nml* file with the correct parameters for a Ni ECP run: the majority of tje parameters are the same as for the EBSD example, with the following exceptions:
+
 - set the *mode* to *bse1*;
 - set the sample tilt angle *sigstart* to 0° (the *sig* angle does not matter for ECP mode);
 - set *sigend* to the largest sample tilt angle you expect to need, say 10°
@@ -16,10 +18,12 @@ Rename the resulting template file to whatever name you prefer to use, and make 
 Make sure that you follow the convention for file pathnames followed in *EMsoft*.  Save the namelist file. It is recommended that output filenames have the form *Ni-ECPmaster-20kV.h5*, i.e., the compound name followed by master and the microscope accelerating voltage.
 
 Then execute the program as follows:
+
 ```fortran
 EMMCOpenCL filename.nml
 ```
 This will produce a lot of output; after the standard program header and information about the crystal structure, the OpenCL portion of the program will start with the following output (the numbers are just examples and do not necessarily represent the output for the Ni run):
+
 ```fortran
 Electron Wavelength [nm] 0.8582E-02
 Interaction constant [V nm]^(-1) 0.1863E-01
@@ -53,18 +57,20 @@ Total number of BSE1 electrons =         810750
 Backscatter yield =       0.000405
 Total execution time [s] =                   75
 ```
-The **EMMCOpenCL** program creates an HDF5-formatted output file that contains the Monte Carlo depth and directional histograms  in square Lambert equal-area projection format. You can use any other program with HDF5 capability (Matlab, IDL, HDFview, ...) to analyze the contents of the output file.
+The **EMMCOpenCL** program creates an HDF5-formatted output file that contains the Monte Carlo depth and directional histograms in square Lambert equal-area projection format. You can use any other program with HDF5 capability (Matlab, IDL, HDFview, ...) to analyze the contents of the output file.
 
-As an example, here are the Monte Carlo output profiles for the top kV energy bin, displayed as a square Lambert projection and the corresponding stereographic projection.
+As an example, here are the Monte Carlo output profiles for the top kV energy bin, displayed as a square Lambert projection.
 
-
+![Square Lambert projection of the ECP Monte Carlo intensity profile](images/Ni-ECP-Lambert.jpeg)
 
 ### ECP Master Pattern Computation
 Generate the template files:
+
 ```fortran
 EMECPmaster -t
 ```
 rename the files with the *.nml* extension, and edit the contents; the default values are reasonable, and you can use as many threads as you have available.  For the *energyfile* parameter, you should use the name of the Monte Carlo output file, i.e., *Ni-ECPmaster-20kV.h5*. You should also rename the *BetheParameters.template* file to *BetheParameters.nml*. Upon executing the program (in this case with 12 threads), you should see the following output:
+
 ```fortran
 ...
 # independent beam directions to be considered =  125752
@@ -83,5 +89,8 @@ Setting number of threads to      12
 ```
 Below is an example master pattern in both the square Lambert projection (equal area) and a stereographic projection (equal angle).
 
+![Square Lambert projection of the Nickel ECP master pattern](images/Ni-mLPNH.jpeg)
+
+![Stereographic projection of the Nickel ECP master pattern](images/Ni-masterSPNH.jpeg)
 
 

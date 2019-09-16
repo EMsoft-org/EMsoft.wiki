@@ -2,10 +2,12 @@
 Once you have a complete ECP master pattern simulation, the next step is to set up your detector parameters and grain orientations to compute actual patterns. For this help page, we will assume that you already know the relevant parameters, and you simply want to compute the patterns. 
 
 The relevant program is called **EMECP**, and you generate the name list file template by typing:
+
 ```fortran
 EMECP -t
 ```
 This generates a namelist template file which you need to rename to something like *EMECP.nml*.  The content of this file is as follows:
+
 ```fortran
  &ECPlist
 ! The line above must not be changed
@@ -75,3 +77,9 @@ This generates a namelist template file which you need to rename to something li
  /
 ```
 For most of the parameters above, the one-liner explaining things should be sufficient.  This program is scheduled to be updated with additional options in the next version of *EMsoft*.  The *outputformat* parameter should always be set to *bin* to generate an HDF5 output file.
+
+Example ECPs for Ni using some random orientations are shown below:
+
+![ECP example 1](images/ECP1.jpeg) ![ECP example 2](images/ECP2.jpeg)
+![ECP example 3](images/ECP3.jpeg) ![ECP example 4](images/ECP4.jpeg)
+
