@@ -1,7 +1,7 @@
 ## EBSD Master Pattern Simulations
 The master pattern simulation is typically the most time consuming part of an EBSD pattern simulation sequence, but this has to be carried out only once for a given crystal structure, microscope voltage and sample tilt angle; the master file can be reused often, regardless of the detector parameters.
 
-As of *EMsoft* release 4.3, this program can also be used to compute a second type of master pattern file that contains the spherical harmonic transform of the energy-weighted master pattern; this SHT master pattern is used by the new spherical indexing program (this program can also employ the standard master pattern file).  Generating an SHT transform is covered in the final section of this wiki page.
+As of *EMsoft* release 5.0, this program can also be used to compute a second type of master pattern file that contains the spherical harmonic transform of the energy-weighted master pattern; this SHT master pattern is used by the new spherical indexing program (this program can also employ the standard master pattern file).  Generating an SHT transform is covered in the final section of this wiki page.
 
 To set up the simulation parameters, enter the following command:
 
@@ -79,7 +79,7 @@ The second template file, *EMEBSDmaster.template*, contains the following parame
 ! name of the SHTmaster pattern file (Legendre latgridtype only)
 ! we suggest that these files be given names of the following type:
 !
-!  material-SHTmaster-##kV.spx
+!  material-info-##kV.sht
 !
  SHTfile = 'undefined',
  /
@@ -98,7 +98,7 @@ The program begins with the highest energy level; the time it takes to complete 
 You can use the **EMsoftWorkbench** program to display the master pattern in either the internal square Lambert projection format or as a stereographic projection.
 
 ### Generating SHT master patterns for Spherical Indexing
-The spherical indexing program can use the standard master pattern file, but also a second type of file that contains the spherical harmonic transform of the energy-weighted master pattern; this is a much smaller output file that can be considered to be a compressed version of the original master pattern, using a band width of 384.  The spherical indexing wizard program (*EBSDwizard*) scans for this type of file (with extension .spx).
+The spherical indexing program can use the standard master pattern file, but also a second type of file that contains the spherical harmonic transform of the energy-weighted master pattern; this is a much smaller output file that can be considered to be a compressed version of the original master pattern, using a band width of 384.  The spherical indexing wizard program (*EBSDwizard*) scans for this type of file (with extension .sht).
 
-To compute the SHT master pattern, simply set the *latgridtype* parameter to *Legendre* and fill in the output filename in the *SHTfile* variable.  Run the program in the same way as the standard master pattern run described above.  Note that, at the moment, the .spx files can not be used by any of the other *EMsoft* programs.
+To compute the SHT master pattern, simply set the *latgridtype* parameter to *Legendre* and fill in the output filename in the *SHTfile* variable.  Run the program in the same way as the standard master pattern run described above.  Note that, at the moment, the .sht files can not be used by any of the other *EMsoft* programs; they are only used by the programs on the EMSphInx site.
 
