@@ -12,6 +12,9 @@ This document is an edited MarkDown version of an article published in *Integrat
 
 **Abstract:** Dictionary indexing of electron back-scatter patterns was  recently proposed as an alternative to the commercially available indexing packages. In this tutorial paper, we describe in detail the various steps that need to be taken to successfully complete an indexing run on an arbitrary data set. We provide three toy data sets for the reader to experiment with: poly-crystalline Nickel with several different acquisition conditions, orthorhombic forsterite, and a single slice from a large serial sectioning experiment on a Ni-base superalloy.  The data files and all files produced by the indexing routine are made available as Supplementary Material.
 
+**NOTE THAT SOME ITEMS HAVE CHANGED STARTING IN EMsoft VERSION 5.0.3**
+
+**Check the wiki page for EBSD Dictionary Indexing for details**
 
 # 1. What is Dictionary Indexing?
 -------------------------------
