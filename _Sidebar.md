@@ -20,7 +20,8 @@
     &nbsp; &nbsp; - [[HH4]]<br>
     &nbsp; &nbsp; - PED<br>
     &nbsp; &nbsp; - [[CBED Pattern Simulations]]<br>
-    &nbsp; &nbsp; - STEM-DCI<br>
+    &nbsp; &nbsp; - [[STEM-DCI Image Simulations]]<br>
+    &nbsp; &nbsp; - [[EMIntegrateSTEM]] utility<br>
 </details>
 <details><summary>XRD Modalities</summary>
     &nbsp; &nbsp; - [[Laue Master Pattern Simulation]]<br>
