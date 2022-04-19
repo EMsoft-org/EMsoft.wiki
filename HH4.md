@@ -108,7 +108,7 @@ First execute the *EMhh4 -t* command, which will place a *EMhh4.template* file i
  LTEST = 0,
  /
 ```
-The first parameter block asks for the crystal structure file name, an HDF5 output filename, and (optionally) the prefix and extension for image files that will contain brigh field/dark field image pairs (both tiff and bmp are available).  The image size in pixels is defined using *IROW* and *ICOL*; the original program was designed for a 4/3 ratio of image width to height, so we recommend that this ratio be maintained.  Finally, the accelerating voltage must be given in kV.  Note that the original hh.f program required that user specify the extinction distance (XIGEE) and the absorption ratio (ANO); these are now computed directly from the crystal structure and the accelerating voltage.
+The first parameter block asks for the crystal structure file name, an HDF5 output filename, and (optionally) the prefix and extension for image files that will contain bright field/dark field image pairs (both tiff and bmp are available).  The image size in pixels is defined using *IROW* and *ICOL*; the original program was designed for a 4/3 ratio of image width to height, so we recommend that this ratio be maintained.  Finally, the accelerating voltage must be given in kV.  Note that the original hh.f program required that the user specify the extinction distance (XIGEE) and the absorption ratio (ANO); these are now computed directly from the crystal structure and the accelerating voltage.
 
 The second parameter block labeled *defect parameters* contains the Burgers vectors for up to 4 dislocations; the first Burgers vector is given by LB/LD, with LB a list of three integers and LD the denominator.  For instance, for a [211]/6 partial dislocation in fcc, the correct entry would be LB = 2, 1, 1 and LD = 6.  The same goes for three additional dislocations with the LBi and LDi variables.  The line direction LU and the diffraction vector LG conclude this parameter section.  Note that all four dislocations have the same line direction, but they may have different Burgers vectors.
 
@@ -158,7 +158,7 @@ Consider two basic examples: a perfect [110]/2 dislocation in fcc Al, and a pair
  LTEST = 0,
  /
 ```
-The result of this simulation is shown below for the three diffraction conditions, brigh field images on the left, dark field on the right for w = -0.5, 0.0, and 0.5 from top to bottom.
+The result of this simulation is shown below for the three diffraction conditions, bright field images on the left, dark field on the right for w = -0.5, 0.0, and 0.5 from top to bottom.
 
 ![BF/DF pairs for perfect dislocation in Al](images/Al001.jpeg)
 ![BF/DF pairs for perfect dislocation in Al](images/Al002.jpeg)
@@ -219,7 +219,7 @@ The second example has the following input file:
  LTEST = 0,
  /
 ```
-The resulst of this simulation are shown below for the five diffraction conditions, bright field images on the left, dark field on the right for w = -0.5, -0.25, 0.0, 0.25 and 0.5 from top to bottom.
+The results of this simulation are shown below for the five diffraction conditions, bright field images on the left, dark field on the right for w = -0.5, -0.25, 0.0, 0.25 and 0.5 from top to bottom.
 
 ![BF/DF pairs for stacking fault in Cu](images/Cu001.jpeg)
 ![BF/DF pairs for stacking fault in Cu](images/Cu002.jpeg)
