@@ -10,12 +10,12 @@
     &nbsp; &nbsp; - [[EBSD Dictionary Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Spherical Indexing]]<br>
     &nbsp; &nbsp; - [[EBSD Reflector Ranking]]<br>
+	 &nbsp; &nbsp; - [[EBSD HREBSD]]<br>
     &nbsp; &nbsp; - [[ECP Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[ECP Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[TKD Master Pattern Simulations]]<br>
     &nbsp; &nbsp; - [[TKD Pattern Simulations]]<br>
-    &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>
-</details>
+    &nbsp; &nbsp; - [[ECCI Defect Image Simulations]]<br>     </details>
 <details><summary>TEM Modalities</summary>
     &nbsp; &nbsp; - [[HH4]]<br>
     &nbsp; &nbsp; - PED<br>
