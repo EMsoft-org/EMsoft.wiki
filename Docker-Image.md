@@ -22,9 +22,9 @@ docker pull marcdegraef/emsoft:buildx-latest
 ```
 docker run --rm -it -v /fullpath/EMPlay:/home/EMuser/EMPlay -v /fullpath/XtalFolder:/home/EMuser/XtalFolder --platform=linux/arm64 marcdegraef/emsoftbuildx-latest
 ```
-On a Linux playform, simply replace *arm64* in the --platform option by *amd64*.
+On a Linux platform, simply replace *arm64* in the --platform option by *amd64*.
+Note that on the arm64 platform, programs that need OpenCL access to the GPU currently do not work; we are looking into that issue...
 
 * This should start up the container and you will be logged in as the **EMuser** user in the **/home/EMuser** folder.  The shell *PATH* variable is already set up to include the EMsoft executable folder, so you can simply type the name of an EMsoft program to execute it.  The *EMPlay* and *XtalFolder* folders will be symbolic links to the corresponding folders in your file system; this way, you will not lose any data when you quit the container.
 
 * If you want to see all the EMsoft global variables, execute the **EMsoftConfigTest** program. While working in the container, you can change some of these parameters by editing the **EMsoftConfig.json** file in the **/home/.config/EMsoft** folder; note that your changes will disappear when you quit the container.
-
